@@ -120,10 +120,12 @@ function renderClarification(payload) {
 
   document.querySelectorAll(".chip").forEach((chip) => {
     chip.addEventListener("click", () => {
-      const input = $(`answer-${chip.dataset.target}`);
+      const target = chip.dataset.target;
+      const input = $(`answer-${target}`);
       if (input) input.value = chip.dataset.value;
-      document.querySelectorAll(`.chip[data-target="${chip.dataset.target}"]`)
-        .forEach((sibling) => sibling.classList.remove("selected"));
+      document.querySelectorAll(".chip").forEach((sibling) => {
+        if (sibling.dataset.target === target) sibling.classList.remove("selected");
+      });
       chip.classList.add("selected");
     });
   });

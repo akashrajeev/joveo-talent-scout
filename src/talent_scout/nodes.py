@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from typing import Any
@@ -37,6 +38,8 @@ from .store import load_preferences, save_preferences
 from .tools import fetch_job_postings, take_tool_results
 
 MAX_TOOL_TURNS = 2
+MAX_PLAN_TITLES = 6
+PLAN_BOUNDS = {"days_back": (1, 365), "target_postings": (5, 300)}
 
 
 def debug(message: str) -> None:
@@ -71,6 +74,37 @@ def _answers_from_resume(value: Any, questions: list[ClarifyingQuestion]) -> dic
     if isinstance(value, list):
         return {q.id: str(v) for q, v in zip(questions, value, strict=False)}
     return {}
+
+
+def _bounded_plan_edit(edited: dict[str, Any], plan: SearchPlan) -> SearchPlan | None:
+    """Apply a user's edits to the plan, inside bounds the search can survive.
+
+    The edit arrives from a browser form or an answers file, so it is checked here
+    rather than trusted: an unbounded title list would be pasted into the next
+    prompt, and an unbounded date window would be sent to the jobs API. Values
+    outside the bounds are clamped; a value that is not a valid plan at all
+    returns None and the caller keeps the plan it had.
+    """
+    merged = plan.model_dump()
+    titles = edited.get("titles")
+    if isinstance(titles, list):
+        cleaned = [str(title).strip() for title in titles if str(title).strip()]
+        if cleaned:
+            merged["titles"] = cleaned[:MAX_PLAN_TITLES]
+    location = edited.get("location")
+    if isinstance(location, str) and location.strip():
+        merged["location"] = location.strip()[:120]
+    for key, (low, high) in PLAN_BOUNDS.items():
+        value = edited.get(key)
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            merged[key] = max(low, min(int(value), high))
+    country = edited.get("country_code")
+    if isinstance(country, str) and re.fullmatch(r"[A-Za-z]{2}", country.strip()):
+        merged["country_code"] = country.strip().lower()
+    try:
+        return SearchPlan.model_validate(merged)
+    except Exception:
+        return None
 
 
 class Nodes:
@@ -216,12 +250,7 @@ class Nodes:
         updated = plan
         edited = decision.get("plan")
         if isinstance(edited, dict) and edited:
-            merged = plan.model_dump()
-            merged.update({k: v for k, v in edited.items() if v not in (None, "", [])})
-            try:
-                updated = SearchPlan.model_validate(merged)
-            except Exception:
-                updated = plan
+            updated = _bounded_plan_edit(edited, plan) or plan
         out: dict[str, Any] = {
             "plan": updated,
             "plan_approved": approved,

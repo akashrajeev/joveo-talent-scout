@@ -12,11 +12,12 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from talent_scout.config import Settings
 from talent_scout.render import brief_to_markdown
@@ -33,18 +34,33 @@ app = FastAPI(title="Talent Market Scout", version="0.1.0")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
+# A user id becomes a namespace in the preference store, so it is kept to a
+# shape that is safe to use as a key and short enough not to grow the store file.
+UserId = Annotated[str, Field(default="web", max_length=64, pattern=r"^[A-Za-z0-9_.-]+$")]
+
+
 class RunRequest(BaseModel):
     request: str = Field(min_length=3, max_length=400)
     review_plan: bool = False
-    user_id: str = "web"
+    user_id: UserId
 
 
 class ResumeRequest(BaseModel):
     answers: dict[str, str] | None = None
     approved: bool | None = None
-    feedback: str | None = None
+    feedback: str | None = Field(default=None, max_length=500)
     plan: dict | None = None
-    user_id: str = "web"
+    user_id: UserId
+
+    @field_validator("answers")
+    @classmethod
+    def _bounded_answers(cls, value: dict[str, str] | None) -> dict[str, str] | None:
+        """Answers go straight into a prompt, so cap how much one request can carry."""
+        if value is None:
+            return None
+        if len(value) > 10:
+            raise ValueError("at most 10 answers")
+        return {str(key)[:64]: str(answer)[:500] for key, answer in value.items()}
 
 
 def _resume_value(body: ResumeRequest) -> dict:

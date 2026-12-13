@@ -243,3 +243,42 @@ def test_a_source_that_raises_is_recorded_not_fatal(settings):
 
     assert view.brief is not None
     assert any("upstream board exploded" in error for error in view.brief.run_notes.api_errors)
+
+
+def test_an_edited_plan_is_clamped_to_bounds_the_search_can_survive(settings):
+    from dataclasses import replace
+
+    from talent_scout.models import SearchPlan
+    from talent_scout.nodes import MAX_PLAN_TITLES, _bounded_plan_edit
+
+    base = SearchPlan(titles=["Data Analyst"], location="Bangalore, Karnataka, India", country_code="in")
+    clamped = _bounded_plan_edit(
+        {
+            "titles": [f"Title {index}" for index in range(40)],
+            "days_back": 99_999,
+            "target_postings": 100_000,
+            "country_code": "IN",
+        },
+        base,
+    )
+    assert clamped is not None
+    assert len(clamped.titles) == MAX_PLAN_TITLES
+    assert clamped.days_back == 365
+    assert clamped.target_postings == 300
+    assert clamped.country_code == "in"
+    # An edit that is not a plan at all keeps the plan the agent had.
+    assert _bounded_plan_edit({"titles": "not a list"}, base).titles == ["Data Analyst"]
+
+    review_settings = replace(settings, review_plan=True)
+    service = ScoutService(review_settings, store=JsonFileStore(review_settings.store_path))
+    view = service.start("Data Analyst, Bangalore", review_plan=True)
+    view = service.resume(
+        view.thread_id,
+        {
+            "approved": True,
+            "plan": {"titles": ["Data Analyst"], "days_back": 99_999, "target_postings": 100_000},
+        },
+    )
+    plan = view.brief.run_notes.plan
+    assert plan.days_back == 365 and plan.target_postings == 300
+    assert plan.titles == ["Data Analyst"]
