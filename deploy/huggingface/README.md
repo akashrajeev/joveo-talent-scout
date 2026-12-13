@@ -32,3 +32,9 @@ With no variables set the Space still runs: postings come from the key-free
 boards (Remotive, Jobicy, Himalayas, Arbeitnow and a few company career boards)
 and every model stage falls back to the deterministic rules. Every screen works,
 including both pauses.
+
+The app has no sign-in and the preference store is one JSON file shared by every
+visitor, holding the last role searched, its location, the currency and a run
+count. That is the point of the demo - it shows the agent remembering between
+runs - but it means a request is not private, and anyone who finds the Space can
+start runs against your key. Keep it to a demo.
