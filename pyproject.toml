@@ -16,10 +16,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+groq = ["langchain-groq>=1.1"]
 openai = ["langchain-openai>=0.3"]
 anthropic = ["langchain-anthropic>=0.3"]
 google = ["langchain-google-genai>=2.0"]
-web = ["streamlit>=1.40"]
+web = ["fastapi>=0.115", "uvicorn[standard]>=0.30"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]
