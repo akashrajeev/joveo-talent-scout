@@ -6,9 +6,9 @@ Himalayas and Arbeitnow) and real model prose from Groq `openai/gpt-oss-120b`. E
 
 | Folder | Request | Real figures from the run |
 |---|---|---|
-| `clear_request_data_analyst_bangalore` | "Data Analyst, Bangalore" | 15 postings, 14 employers, no clarifying pause, 1 batch, 62.7s. Band not quoted: 1 of 15 postings stated pay. Outlook Favourable (`healthy_supply`). Skills led by SQL, Data visualisation, Python, ETL, Power BI. Served by adzuna 14, jobicy 1, arbeitnow 14. |
-| `ambiguous_request_engineer_texas` | "Engineer, Texas" | Paused with two questions ("Which engineering discipline", "Which city in Texas"), resumed on the same thread to "Software Engineer, Austin, Texas, United States". 15 postings, 9 employers, 1 batch, 124.9s. Band $151,659 to $226,149 from the job board's own estimates (3 of 15 employers stated pay). Outlook Competitive (`concentrated_demand`). |
-| `plan_review_edited_plan` | "Data Analyst, Bangalore" with the plan pause on | Plan edited to a 45-day window and three title variants before approval; the run notes show the edited plan. 12 postings, 11 employers, 64.7s. One 429 from the provider was retried and appears in the run notes. |
+| `clear_request_data_analyst_bangalore` | "Data Analyst, Bangalore" | 15 postings, 14 employers, no clarifying pause, 1 batch, 62.7s. Served by adzuna 14, jobicy 1, arbeitnow 14. Band not quoted: 1 of 15 postings stated pay. Outlook Favourable (`healthy_supply`). Skills: SQL 27%, Data visualisation 20%, Python 20%, ETL 13%, Spark 13%. |
+| `ambiguous_request_engineer_texas` | "Engineer, Texas" | Paused with two questions ("Which engineering discipline", "Which city in Texas"), resumed on the same thread to "Software Engineer, Austin, Texas, United States". 15 postings, 9 employers, 123.4s. Served by adzuna 23, himalayas 2, arbeitnow 20. Band $165,636 to $238,051 from the job board's own estimates (3 of 15 employers stated pay). Outlook Competitive (`concentrated_demand`). Skills: Python 20%, BigQuery 13%, CI/CD 13%, JavaScript 13%, Kubernetes 13%. |
+| `plan_review_edited_plan` | "Data Analyst, Bangalore" with the plan pause on | Plan edited to a 45-day window and three title variants before approval; the run notes show the edited plan. 12 postings, 11 employers, 61.4s. Served by adzuna 11, jobicy 1. One 429 from the provider was retried and appears in the run notes. Skills: SQL 33%, Data visualisation 25%, Python 25%, ETL 17%, Spark 17%. |
 
 Reproduce them:
 
@@ -29,7 +29,16 @@ On Groq's free tier (8,000 tokens/minute) a run of 12 to 15 postings takes about
 ambiguous run takes about two because the extra question-and-answer round uses another call. Most of that
 is waiting for the token window, and the wait is printed in each brief's run notes.
 
-Two things worth knowing when reading the numbers: pay disclosure is thin in Indian postings (1 of 15
-for the Bangalore runs), so no band is quoted rather than inventing one; and skill counts are low
-because most of the corpus comes from Adzuna, whose descriptions are short snippets, while the key-free
-boards carry much longer text.
+Two things worth knowing when reading the numbers.
+
+Pay disclosure is thin in Indian postings: 1 of 15 for the Bangalore runs, so no band is quoted rather
+than inventing one. The Austin run had 3 of 15 employers stating pay, so its band is the job board's own
+estimate and is labelled as such.
+
+Skill counts are low because of where the text comes from, not because extraction failed. The jobs layer
+now interleaves its sources round-robin, so each corpus mixes Adzuna's city-accurate postings with the
+key-free boards' full descriptions. That lifted the Austin run from one posting with extractable skills
+to three (Python, BigQuery, CI/CD, JavaScript, Kubernetes). For the Bangalore data-analyst query the
+key-free boards returned almost nothing eligible for India (Remotive 0, Arbeitnow 0, Jobicy 1), so those
+corpora are still Adzuna-dominated and carry four postings with extractable skills. Adzuna returns short
+snippets, so there is little to extract; the number is honest about the text, not about the market.

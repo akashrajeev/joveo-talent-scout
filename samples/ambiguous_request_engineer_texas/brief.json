@@ -1,10 +1,10 @@
 {
   "role_title": "Software Engineer",
   "location": "Austin, Texas, United States",
-  "generated_at": "2026-12-13T04:23:59.742324Z",
+  "generated_at": "2026-12-13T04:29:03.691132Z",
   "currency": "USD",
   "postings_analysed": 15,
-  "summary": "There are 15 relevant postings for Software Engineer in Austin, Texas, United States, posted by 9 distinct employers, indicating a modest pool of opportunities. All 15 postings were created in the last 14 days, showing an active market.",
+  "summary": "There are 15 relevant postings for Software Engineer in Austin, Texas, United States, posted by 9 distinct employers. All 15 postings were created in the last 14 days, indicating an active market.",
   "insights": [
     {
       "id": "demand_volume",
@@ -27,7 +27,7 @@
     {
       "id": "demand_employers",
       "dimension": "demand",
-      "text": "The three largest hirers (Oracle (5), Cisco (2), Amazon (2)) account for 60% of postings across 9 employers.",
+      "text": "The three largest hirers (Oracle (5), mozilla (3), Purdue University (1)) account for 60% of postings across 9 employers.",
       "confidence": "Medium",
       "evidence_count": 15,
       "agreement": 0.6,
@@ -36,51 +36,62 @@
     {
       "id": "compensation_band",
       "dimension": "compensation",
-      "text": "Too few employers state pay (3 of 15), so the indicative band comes from the job board's own estimates: median $172,446, middle 50% $151,659 to $226,149.",
-      "confidence": "Medium",
-      "evidence_count": 11,
+      "text": "Too few employers state pay (2 of 15), so the indicative band comes from the job board's own estimates: median $218,679, middle 50% $165,636 to $238,051.",
+      "confidence": "Low",
+      "evidence_count": 7,
       "agreement": 1.0,
-      "confidence_reason": "11 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High; the band is the job board's estimate, not employer-stated pay"
+      "confidence_reason": "7 postings, 100% consistency: below the Medium threshold, directional only; the band is the job board's estimate, not employer-stated pay"
     },
     {
       "id": "compensation_disclosure",
       "dimension": "compensation",
-      "text": "3 of 15 postings (20%) state pay; 11 carry only an estimate by the job board.",
+      "text": "2 of 15 postings (13%) state pay; 7 carry only an estimate by the job board.",
       "confidence": "Low",
       "evidence_count": 15,
-      "agreement": 0.2,
-      "confidence_reason": "15 postings, 20% consistency: below the Medium threshold, directional only"
+      "agreement": 0.133,
+      "confidence_reason": "15 postings, 13% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_top",
       "dimension": "skills",
-      "text": "Most requested skills: AWS (7%), Data visualisation (7%), Kubernetes (7%), counted once per posting across 15 postings.",
+      "text": "Most requested skills: Python (20%), BigQuery (13%), CI/CD (13%), JavaScript (13%), Kubernetes (13%), counted once per posting across 15 postings.",
       "confidence": "Low",
-      "evidence_count": 1,
-      "agreement": 0.067,
-      "confidence_reason": "1 postings, 7% consistency: below the Medium threshold, directional only"
+      "evidence_count": 3,
+      "agreement": 0.2,
+      "confidence_reason": "3 postings, 20% consistency: below the Medium threshold, directional only"
+    },
+    {
+      "id": "skills_differentiators",
+      "dimension": "skills",
+      "text": "Skills that separate candidates without being universal: Python (20%), BigQuery (13%), CI/CD (13%), JavaScript (13%), Kubernetes (13%).",
+      "confidence": "Low",
+      "evidence_count": 15,
+      "agreement": 0.146,
+      "confidence_reason": "15 postings, 15% consistency: below the Medium threshold, directional only"
     }
   ],
   "recommendations": {
-    "job_title": "Software Engineer – Austin (mid‑senior level) – because the market is concentrated among a few large employers.",
+    "job_title": "Software Engineer – focus on senior/lead level to match employer seniority mix.",
     "salary_band": {
       "currency": "USD",
       "period": "year",
-      "low": 151658.9,
-      "high": 226149.43,
-      "display": "$151,659 to $226,149 a year",
-      "note": "Band built from the job board's own salary estimates: too few employers stated pay for a disclosed band, so treat it as indicative. Offer within the $151,659–$226,149 range, centred on the median $172,446, to stay competitive."
+      "low": 165635.98,
+      "high": 238050.53,
+      "display": "$165,636 to $238,051 a year",
+      "note": "Band built from the job board's own salary estimates: too few employers stated pay for a disclosed band, so treat it as indicative. The recommended band aligns with the job board's median estimate of $218,679, within the $165,636–$238,051 range."
     },
     "skills_to_lead": [
-      "AWS",
-      "Kubernetes",
-      "Data visualisation"
+      "Python",
+      "BigQuery",
+      "CI/CD",
+      "JavaScript",
+      "Kubernetes"
     ],
-    "rationale": "The band reflects the job board's median estimate and the top‑50% range, while the three skills appear in the only identified skill evidence."
+    "rationale": "The band reflects the median estimate from the limited disclosed data, and the skills list captures the most frequently requested capabilities."
   },
   "hiring_outlook": {
     "outlook": "Competitive",
-    "reason": "60% of postings come from three employers (Oracle (5), Cisco (2), Amazon (2)), so the same handful of buyers are competing for the profile; pay and ad quality decide.",
+    "reason": "60% of postings come from three employers (Oracle (5), mozilla (3), Purdue University (1)), so the same handful of buyers are competing for the profile; pay and ad quality decide.",
     "rule": "concentrated_demand (top-3 share >= 60%)"
   },
   "run_notes": {
@@ -94,7 +105,7 @@
         "arbeitnow": 20
       },
       "skipped": {},
-      "cache_hits": 33,
+      "cache_hits": 32,
       "remote_first": false
     },
     "llm_provider": "model",
@@ -102,7 +113,7 @@
     "questions_asked": [
       {
         "id": "q1",
-        "question": "Which engineering discipline are you hiring for?",
+        "question": "Which engineering discipline are you looking for?",
         "answer": "Software engineer"
       },
       {
@@ -114,7 +125,7 @@
     "answers_given": [
       {
         "id": "q1",
-        "question": "Which engineering discipline are you hiring for?",
+        "question": "Which engineering discipline are you looking for?",
         "answer": "Software engineer"
       },
       {
@@ -131,7 +142,7 @@
     "broaden_notes": [],
     "assumptions": [
       "pacing: waited 59s for the 8000 tokens/minute window (5263 tokens requested)",
-      "pacing: waited 59s for the 8000 tokens/minute window (3216 tokens requested)"
+      "pacing: waited 59s for the 8000 tokens/minute window (4123 tokens requested)"
     ],
     "api_errors": [],
     "model_retries": [],
@@ -139,7 +150,7 @@
     "preferences_saved": {
       "currency": "USD",
       "default_location": "Austin, Texas, United States",
-      "run_count": 1
+      "run_count": 2
     },
     "plan": {
       "titles": [
@@ -155,6 +166,6 @@
       "rationale": "These titles cover common synonyms and related engineering roles recruiters search for in Austin.",
       "broaden_level": 0
     },
-    "duration_seconds": 124.86
+    "duration_seconds": 123.39
   }
 }

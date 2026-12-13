@@ -629,10 +629,15 @@ class SourceReport:
 
 
 class MultiSource:
-    """Try each source in order until enough postings, then dedupe across them.
+    """Ask every source, then interleave their results round-robin.
 
-    Order is a preference, not a filter: every source that answers contributes,
-    and a source that fails is recorded rather than fatal.
+    Why interleave rather than exhaust one source first: the sources are good at
+    different things. Adzuna searches a city directly but returns short snippets;
+    the key-free boards return full descriptions but are remote-first. Taking one
+    from each in turn gives a corpus that is both city-accurate and text-rich, and
+    it stops any single source from dominating the market picture. A source that
+    returns nothing simply contributes nothing, and every source's contribution is
+    reported for the run notes.
     """
 
     name = "multi"
@@ -643,12 +648,9 @@ class MultiSource:
         self.report = SourceReport()
 
     def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
-        collected: list[Posting] = []
         report = SourceReport()
-        seen: set[tuple[str, str, str]] = set()
+        buckets: list[list[Posting]] = []
         for source in self.sources:
-            if len(collected) >= limit:
-                break
             try:
                 found = source.search(
                     query=query,
@@ -664,15 +666,31 @@ class MultiSource:
                 report.skipped[source.name] = f"{type(exc).__name__}: {exc}"[:160]
                 continue
             report.served[source.name] = len(found)
-            for posting in found:
-                key = posting.dedupe_key()
-                if key in seen:
-                    continue
-                seen.add(key)
-                collected.append(posting)
+            if found:
+                buckets.append(list(found))
+
+        collected: list[Posting] = []
+        seen: set[tuple[str, str, str]] = set()
+        while len(collected) < limit and buckets:
+            progressed = False
+            for bucket in list(buckets):
+                while bucket and len(collected) < limit:
+                    posting = bucket.pop(0)
+                    key = posting.dedupe_key()
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    collected.append(posting)
+                    progressed = True
+                    break
+            buckets = [b for b in buckets if b]
+            if not progressed:
+                break
+
         if self.cache is not None:
             report.cache_hits = self.cache.hits
-        report.remote_first = all(s.name in {"remotive", "jobicy", "himalayas", "arbeitnow"}
-                                  for s in self.sources if s.name in report.served)
+        report.remote_first = bool(report.served) and all(
+            name in {"remotive", "jobicy", "himalayas", "arbeitnow"} for name in report.served
+        )
         self.report = report
         return collected[:limit]

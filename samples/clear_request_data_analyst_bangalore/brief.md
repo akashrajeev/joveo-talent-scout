@@ -1,10 +1,10 @@
 # Talent market brief: Data Analyst, Bangalore, India
 
-*Generated 13 Dec 2026 04:15 UTC from 15 job postings. All pay figures in INR, annualised.*
+*Generated 13 Dec 2026 04:31 UTC from 15 job postings. All pay figures in INR, annualised.*
 
 ## Summary
 
-There are 15 relevant postings for Data Analyst in Bangalore, India, posted by 14 distinct employers. All postings are recent, with the newest on 2026-12-12, indicating an active market.
+There are 15 relevant postings for Data Analyst in Bangalore, India, posted by 14 distinct employers. This volume indicates a healthy supply of opportunities, with all postings created in the last 14 days, suggesting an active market.
 
 ## Insights
 
@@ -12,11 +12,11 @@ There are 15 relevant postings for Data Analyst in Bangalore, India, posted by 1
 |---|---|---|---|---|
 | 1 | 15 relevant postings for Data Analyst in Bangalore, India, posted by 14 distinct employers. | **Medium** | 15 | 100% |
 | 2 | 15 of 15 postings (100%) were created in the last 14 days, so the market is active. | **Medium** | 15 | 100% |
-| 3 | The three largest hirers (BlackRock (2), Cisco (1), Future Standard (1)) account for 27% of postings across 14 employers. | **Low** | 15 | 27% |
+| 3 | The three largest hirers (BlackRock (2), Cisco (1), Motive (1)) account for 27% of postings across 14 employers. | **Low** | 15 | 27% |
 | 4 | Too few postings stated pay to quote a band; the brief recommends a band only when at least 4 postings disclose it (found 1). | **Low** | 1 | 0% |
 | 5 | 1 of 15 postings (7%) state pay; 0 carry only an estimate by the job board. | **Low** | 15 | 7% |
-| 6 | Most requested skills: SQL (33%), Data visualisation (20%), Python (20%), ETL (13%), Power BI (13%), counted once per posting across 15 postings. | **Low** | 5 | 33% |
-| 7 | Skills that separate candidates without being universal: SQL (33%), Data visualisation (20%), Python (20%), ETL (13%), Power BI (13%). | **Low** | 15 | 20% |
+| 6 | Most requested skills: SQL (27%), Data visualisation (20%), Python (20%), ETL (13%), Spark (13%), counted once per posting across 15 postings. | **Low** | 4 | 27% |
+| 7 | Skills that separate candidates without being universal: SQL (27%), Data visualisation (20%), Python (20%), ETL (13%), Spark (13%). | **Low** | 15 | 19% |
 
 Why each tag:
 
@@ -25,16 +25,16 @@ Why each tag:
 - 3. 15 postings, 27% consistency: below the Medium threshold, directional only.
 - 4. 1 postings, 0% consistency: below the Medium threshold, directional only.
 - 5. 15 postings, 7% consistency: below the Medium threshold, directional only.
-- 6. 5 postings, 33% consistency: below the Medium threshold, directional only.
-- 7. 15 postings, 20% consistency: below the Medium threshold, directional only.
+- 6. 4 postings, 27% consistency: below the Medium threshold, directional only.
+- 7. 15 postings, 19% consistency: below the Medium threshold, directional only.
 
 ## Recommendations
 
-- **Job title to advertise:** Data Analyst – Bangalore, India; aligns with the observed role title and location.
+- **Job title to advertise:** Data Analyst – Bangalore, India (highlighting strong demand)
 - **Salary band:** not recommended (too little disclosed pay)
   No band recommended: neither employers nor the job board supplied enough pay data.
-- **Lead the job description with:** SQL, Data visualisation, Python, ETL, Power BI
-- **Why:** The recommended band reflects the lack of disclosed pay data, and the skill list mirrors the most frequently mentioned requirements.
+- **Lead the job description with:** SQL, Data visualisation, Python, ETL, Spark
+- **Why:** The band aligns with the sole disclosed figure, and the listed skills reflect the most frequently mentioned requirements.
 
 ## Hiring outlook
 

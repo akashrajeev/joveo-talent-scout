@@ -25,8 +25,9 @@ Point at the pipeline strip moving to Brief, then at the insights table.
 
 > "Every insight carries a confidence tag, the number of postings behind it, and a one-line reason for
 > the tag. The thresholds are 20 postings and 70 percent consistency for High, 8 and 45 for Medium. This
-> run found fifteen real postings from fourteen employers, and it declines to quote a salary band because
-> only one of them stated pay, which is the honest answer rather than an invented one."
+> run found fifteen real postings from fourteen employers, with SQL in 27 percent of them, and it declines
+> to quote a salary band because only one of them stated pay, which is the honest answer rather than an
+> invented one."
 
 **Shot 3 - 0:55 to 1:35. The ambiguous request and the pause.**
 Back to the request field, type `Engineer, Texas`, tick "pause for plan approval", click Run.
@@ -38,7 +39,7 @@ Answer: pick "Software engineer", pick "Austin", click Continue. The plan screen
 
 > "This is the second pause. Nothing has been fetched yet. I can edit the titles, the window, the target
 > volume, or send it back with feedback. The Austin run ended at fifteen postings from nine employers,
-> with a band of 151 to 226 thousand dollars built from the job board's estimates, because only three of
+> with a band of 165 to 238 thousand dollars built from the job board's estimates, because only three of
 > the fifteen employers stated pay."
 
 Change the days back to 45, click Approve plan. Wait for the brief.

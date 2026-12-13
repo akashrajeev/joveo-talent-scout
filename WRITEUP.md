@@ -66,9 +66,11 @@ These are the ones I know about, not a theoretical list.
 - **Pay disclosure is thin outside the US.** In the live Bangalore runs one posting in fifteen stated
   pay, so the brief declined to quote a band rather than inventing one. For the Austin run three in
   fifteen stated pay, so the band is the job board's own estimate and is labelled as such.
-- **Skill counts are limited by the corpus.** Adzuna returns short description snippets, so a corpus that
-  is mostly Adzuna yields few extractable skills; the key-free boards carry much longer text and more
-  skills. The count is honest about what was in the text, not about what the market wants.
+- **Skill counts are limited by the corpus, and the fix only partly worked.** Sources are interleaved
+  round-robin so no single one dominates, which lifted the Austin run from one posting with extractable
+  skills to three. For the Bangalore data-analyst query the key-free boards returned almost nothing
+  eligible for India, so the corpus stayed Adzuna-dominated and only four of fifteen postings yielded
+  skills. Adzuna returns short snippets; the number is honest about the text, not about the market.
 - **Free-tier pacing dominates wall clock.** A 15-posting run takes about a minute on Groq's 8,000
   tokens/minute tier and the ambiguous run about two, most of it waiting for the token window rather
   than thinking.

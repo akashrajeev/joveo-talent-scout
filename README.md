@@ -89,8 +89,10 @@ which sources served each run.
 | Himalayas | none | structured salary, filtered client-side by title and country |
 | Arbeitnow | none | a full European board, filtered client-side |
 
-Every response is cached under `JOBS_CACHE_DIR` keyed by the query, so a re-run
-or a demo replay costs no calls. `data/fixtures/` and the fixture adapter remain
+Every source is asked on every search and the results are interleaved round-robin,
+so a corpus mixes Adzuna's city-accurate postings with the boards' full
+descriptions and no single source dominates. Every response is cached under
+`JOBS_CACHE_DIR` keyed by the query, so a re-run or a demo replay costs no calls. `data/fixtures/` and the fixture adapter remain
 for the test suite only; the live path never falls back to them.
 
 The bundled clear-request sample was recorded live: real postings from those
