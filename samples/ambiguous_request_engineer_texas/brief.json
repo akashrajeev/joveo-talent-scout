@@ -1,0 +1,160 @@
+{
+  "role_title": "Software Engineer",
+  "location": "Austin, Texas, United States",
+  "generated_at": "2026-12-13T04:23:59.742324Z",
+  "currency": "USD",
+  "postings_analysed": 15,
+  "summary": "There are 15 relevant postings for Software Engineer in Austin, Texas, United States, posted by 9 distinct employers, indicating a modest pool of opportunities. All 15 postings were created in the last 14 days, showing an active market.",
+  "insights": [
+    {
+      "id": "demand_volume",
+      "dimension": "demand",
+      "text": "15 relevant postings for Software Engineer in Austin, Texas, United States, posted by 9 distinct employers.",
+      "confidence": "Medium",
+      "evidence_count": 15,
+      "agreement": 1.0,
+      "confidence_reason": "15 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+    },
+    {
+      "id": "demand_recency",
+      "dimension": "demand",
+      "text": "15 of 15 postings (100%) were created in the last 14 days, so the market is active.",
+      "confidence": "Medium",
+      "evidence_count": 15,
+      "agreement": 1.0,
+      "confidence_reason": "15 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+    },
+    {
+      "id": "demand_employers",
+      "dimension": "demand",
+      "text": "The three largest hirers (Oracle (5), Cisco (2), Amazon (2)) account for 60% of postings across 9 employers.",
+      "confidence": "Medium",
+      "evidence_count": 15,
+      "agreement": 0.6,
+      "confidence_reason": "15 postings, 60% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+    },
+    {
+      "id": "compensation_band",
+      "dimension": "compensation",
+      "text": "Too few employers state pay (3 of 15), so the indicative band comes from the job board's own estimates: median $172,446, middle 50% $151,659 to $226,149.",
+      "confidence": "Medium",
+      "evidence_count": 11,
+      "agreement": 1.0,
+      "confidence_reason": "11 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High; the band is the job board's estimate, not employer-stated pay"
+    },
+    {
+      "id": "compensation_disclosure",
+      "dimension": "compensation",
+      "text": "3 of 15 postings (20%) state pay; 11 carry only an estimate by the job board.",
+      "confidence": "Low",
+      "evidence_count": 15,
+      "agreement": 0.2,
+      "confidence_reason": "15 postings, 20% consistency: below the Medium threshold, directional only"
+    },
+    {
+      "id": "skills_top",
+      "dimension": "skills",
+      "text": "Most requested skills: AWS (7%), Data visualisation (7%), Kubernetes (7%), counted once per posting across 15 postings.",
+      "confidence": "Low",
+      "evidence_count": 1,
+      "agreement": 0.067,
+      "confidence_reason": "1 postings, 7% consistency: below the Medium threshold, directional only"
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer – Austin (mid‑senior level) – because the market is concentrated among a few large employers.",
+    "salary_band": {
+      "currency": "USD",
+      "period": "year",
+      "low": 151658.9,
+      "high": 226149.43,
+      "display": "$151,659 to $226,149 a year",
+      "note": "Band built from the job board's own salary estimates: too few employers stated pay for a disclosed band, so treat it as indicative. Offer within the $151,659–$226,149 range, centred on the median $172,446, to stay competitive."
+    },
+    "skills_to_lead": [
+      "AWS",
+      "Kubernetes",
+      "Data visualisation"
+    ],
+    "rationale": "The band reflects the job board's median estimate and the top‑50% range, while the three skills appear in the only identified skill evidence."
+  },
+  "hiring_outlook": {
+    "outlook": "Competitive",
+    "reason": "60% of postings come from three employers (Oracle (5), Cisco (2), Amazon (2)), so the same handful of buyers are competing for the profile; pay and ad quality decide.",
+    "rule": "concentrated_demand (top-3 share >= 60%)"
+  },
+  "run_notes": {
+    "source_mode": "multi",
+    "sources": {
+      "served": {
+        "adzuna": 23,
+        "remotive": 0,
+        "jobicy": 0,
+        "himalayas": 2,
+        "arbeitnow": 20
+      },
+      "skipped": {},
+      "cache_hits": 33,
+      "remote_first": false
+    },
+    "llm_provider": "model",
+    "llm_model": "openai/gpt-oss-120b",
+    "questions_asked": [
+      {
+        "id": "q1",
+        "question": "Which engineering discipline are you hiring for?",
+        "answer": "Software engineer"
+      },
+      {
+        "id": "q2",
+        "question": "Which city in Texas should the role be based in?",
+        "answer": "Austin"
+      }
+    ],
+    "answers_given": [
+      {
+        "id": "q1",
+        "question": "Which engineering discipline are you hiring for?",
+        "answer": "Software engineer"
+      },
+      {
+        "id": "q2",
+        "question": "Which city in Texas should the role be based in?",
+        "answer": "Austin"
+      }
+    ],
+    "postings_fetched": 15,
+    "postings_after_dedupe": 15,
+    "duplicates_removed": 0,
+    "batches": 1,
+    "fetch_attempts": 1,
+    "broaden_notes": [],
+    "assumptions": [
+      "pacing: waited 59s for the 8000 tokens/minute window (5263 tokens requested)",
+      "pacing: waited 59s for the 8000 tokens/minute window (3216 tokens requested)"
+    ],
+    "api_errors": [],
+    "model_retries": [],
+    "preferences_used": {},
+    "preferences_saved": {
+      "currency": "USD",
+      "default_location": "Austin, Texas, United States",
+      "run_count": 1
+    },
+    "plan": {
+      "titles": [
+        "Software Engineer",
+        "Software Developer",
+        "Backend Engineer",
+        "Full Stack Engineer"
+      ],
+      "location": "Austin, Texas, United States",
+      "country_code": "in",
+      "days_back": 30,
+      "target_postings": 50,
+      "rationale": "These titles cover common synonyms and related engineering roles recruiters search for in Austin.",
+      "broaden_level": 0
+    },
+    "duration_seconds": 124.86
+  }
+}

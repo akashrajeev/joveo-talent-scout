@@ -1,0 +1,60 @@
+{
+  "questions_asked": [
+    {
+      "id": "q1",
+      "question": "Which engineering discipline are you hiring for?",
+      "answer": "Software engineer"
+    },
+    {
+      "id": "q2",
+      "question": "Which city in Texas should the role be based in?",
+      "answer": "Austin"
+    }
+  ],
+  "answers_given": [
+    {
+      "id": "q1",
+      "question": "Which engineering discipline are you hiring for?",
+      "answer": "Software engineer"
+    },
+    {
+      "id": "q2",
+      "question": "Which city in Texas should the role be based in?",
+      "answer": "Austin"
+    }
+  ],
+  "interrupts": [
+    {
+      "type": "clarification",
+      "request_summary": "Engineer in Texas",
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which engineering discipline are you hiring for?",
+          "why_it_matters": "Different disciplines (e.g., software, mechanical) require different talent pools.",
+          "options": [
+            "Software",
+            "Mechanical",
+            "Electrical",
+            "Civil",
+            "Other"
+          ],
+          "default_if_unanswered": "Software"
+        },
+        {
+          "id": "q2",
+          "question": "Which city in Texas should the role be based in?",
+          "why_it_matters": "City determines local talent market and salary expectations.",
+          "options": [
+            "Austin",
+            "Dallas",
+            "Houston",
+            "San Antonio",
+            "Other"
+          ],
+          "default_if_unanswered": "Austin"
+        }
+      ]
+    }
+  ]
+}

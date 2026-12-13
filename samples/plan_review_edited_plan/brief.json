@@ -1,0 +1,156 @@
+{
+  "role_title": "Data Analyst",
+  "location": "Bangalore, India",
+  "generated_at": "2026-12-13T04:25:05.797698Z",
+  "currency": "INR",
+  "postings_analysed": 12,
+  "summary": "There are 12 relevant postings for Data Analyst in Bangalore, India, posted by 11 distinct employers. All postings are recent, with the newest on 2026-12-12, indicating an active market.",
+  "insights": [
+    {
+      "id": "demand_volume",
+      "dimension": "demand",
+      "text": "12 relevant postings for Data Analyst in Bangalore, India, posted by 11 distinct employers.",
+      "confidence": "Medium",
+      "evidence_count": 12,
+      "agreement": 1.0,
+      "confidence_reason": "12 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+    },
+    {
+      "id": "demand_recency",
+      "dimension": "demand",
+      "text": "12 of 12 postings (100%) were created in the last 14 days, so the market is active.",
+      "confidence": "Medium",
+      "evidence_count": 12,
+      "agreement": 1.0,
+      "confidence_reason": "12 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+    },
+    {
+      "id": "demand_employers",
+      "dimension": "demand",
+      "text": "The three largest hirers (BlackRock (2), Cisco (1), Future Standard (1)) account for 33% of postings across 11 employers.",
+      "confidence": "Low",
+      "evidence_count": 12,
+      "agreement": 0.333,
+      "confidence_reason": "12 postings, 33% consistency: below the Medium threshold, directional only"
+    },
+    {
+      "id": "compensation_band",
+      "dimension": "compensation",
+      "text": "Too few postings stated pay to quote a band; the brief recommends a band only when at least 4 postings disclose it (found 1).",
+      "confidence": "Low",
+      "evidence_count": 1,
+      "agreement": 0.0,
+      "confidence_reason": "1 postings, 0% consistency: below the Medium threshold, directional only"
+    },
+    {
+      "id": "compensation_disclosure",
+      "dimension": "compensation",
+      "text": "1 of 12 postings (8%) state pay; 0 carry only an estimate by the job board.",
+      "confidence": "Low",
+      "evidence_count": 12,
+      "agreement": 0.083,
+      "confidence_reason": "12 postings, 8% consistency: below the Medium threshold, directional only"
+    },
+    {
+      "id": "skills_top",
+      "dimension": "skills",
+      "text": "Most requested skills: SQL (33%), Data visualisation (25%), Python (25%), ETL (17%), Spark (17%), counted once per posting across 12 postings.",
+      "confidence": "Low",
+      "evidence_count": 4,
+      "agreement": 0.333,
+      "confidence_reason": "4 postings, 33% consistency: below the Medium threshold, directional only"
+    },
+    {
+      "id": "skills_differentiators",
+      "dimension": "skills",
+      "text": "Skills that separate candidates without being universal: SQL (33%), Data visualisation (25%), Python (25%), ETL (17%), Spark (17%).",
+      "confidence": "Low",
+      "evidence_count": 12,
+      "agreement": 0.233,
+      "confidence_reason": "12 postings, 23% consistency: below the Medium threshold, directional only"
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst – emphasise analytical and visualisation expertise to match market demand.",
+    "salary_band": {
+      "currency": "INR",
+      "period": "year",
+      "low": null,
+      "high": null,
+      "display": "not recommended",
+      "note": "No band recommended: neither employers nor the job board supplied enough pay data."
+    },
+    "skills_to_lead": [
+      "SQL",
+      "Data visualisation",
+      "Python",
+      "ETL",
+      "Spark"
+    ],
+    "rationale": "The recommended band reflects the lack of sufficient disclosed pay data, and the skills list mirrors the most frequently requested capabilities."
+  },
+  "hiring_outlook": {
+    "outlook": "Favourable",
+    "reason": "12 postings from 11 employers is enough depth for candidates to find the role, and no small group of employers dominates it.",
+    "rule": "healthy_supply (n >= 12)"
+  },
+  "run_notes": {
+    "source_mode": "multi",
+    "sources": {
+      "served": {
+        "adzuna": 11,
+        "remotive": 0,
+        "jobicy": 1,
+        "himalayas": 0,
+        "arbeitnow": 0
+      },
+      "skipped": {},
+      "cache_hits": 9,
+      "remote_first": false
+    },
+    "llm_provider": "model",
+    "llm_model": "openai/gpt-oss-120b",
+    "questions_asked": [],
+    "answers_given": [],
+    "postings_fetched": 12,
+    "postings_after_dedupe": 12,
+    "duplicates_removed": 0,
+    "batches": 1,
+    "fetch_attempts": 1,
+    "broaden_notes": [],
+    "assumptions": [
+      "tool_call: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per minu; deterministic fallback used",
+      "pacing: waited 55s for the 8000 tokens/minute window (2900 tokens requested)"
+    ],
+    "api_errors": [],
+    "model_retries": [
+      {
+        "stage": "analyse_batch_0",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 1,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5922, Requested 2631. Please try again in 4.1475s. Need more tokens? Upgr (retrying after 5.0s)"
+      }
+    ],
+    "preferences_used": {},
+    "preferences_saved": {
+      "currency": "INR",
+      "default_location": "Bangalore, India",
+      "run_count": 1
+    },
+    "plan": {
+      "titles": [
+        "Data Analyst",
+        "Business Intelligence Analyst",
+        "Analytics Engineer"
+      ],
+      "location": "Bangalore, Karnataka, India",
+      "country_code": "in",
+      "days_back": 45,
+      "target_postings": 40,
+      "rationale": "These titles cover common synonyms for data analysis roles recruiters use while staying specific to Bangalore.",
+      "broaden_level": 0
+    },
+    "duration_seconds": 64.72
+  }
+}

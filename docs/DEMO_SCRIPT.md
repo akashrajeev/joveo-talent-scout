@@ -24,7 +24,9 @@ Type `Data Analyst, Bangalore`, leave "pause for plan approval" off, click Run.
 Point at the pipeline strip moving to Brief, then at the insights table.
 
 > "Every insight carries a confidence tag, the number of postings behind it, and a one-line reason for
-> the tag. The thresholds are 20 postings and 70 percent consistency for High, 8 and 45 for Medium."
+> the tag. The thresholds are 20 postings and 70 percent consistency for High, 8 and 45 for Medium. This
+> run found fifteen real postings from fourteen employers, and it declines to quote a salary band because
+> only one of them stated pay, which is the honest answer rather than an invented one."
 
 **Shot 3 - 0:55 to 1:35. The ambiguous request and the pause.**
 Back to the request field, type `Engineer, Texas`, tick "pause for plan approval", click Run.
@@ -35,7 +37,9 @@ Back to the request field, type `Engineer, Texas`, tick "pause for plan approval
 Answer: pick "Software engineer", pick "Austin", click Continue. The plan screen appears.
 
 > "This is the second pause. Nothing has been fetched yet. I can edit the titles, the window, the target
-> volume, or send it back with feedback."
+> volume, or send it back with feedback. The Austin run ended at fifteen postings from nine employers,
+> with a band of 151 to 226 thousand dollars built from the job board's estimates, because only three of
+> the fifteen employers stated pay."
 
 Change the days back to 45, click Approve plan. Wait for the brief.
 
@@ -58,12 +62,13 @@ Switch to `models.py`, scroll to `ScoutState`.
 Back to the browser, scroll the brief to Run notes.
 
 > "The run notes carry what was asked, what was answered, how many postings were fetched and deduped,
-> whether the search was widened, every assumption, API errors, and any model retry, including retries
-> that succeeded. If a number is questioned, the answer is here."
+> which sources served the run, whether the search was widened, every assumption, API errors, and any
+> model retry, including retries that succeeded. One of my recorded runs hit a rate limit, retried and
+> recovered, and that record is in the brief. If a number is questioned, the answer is here."
 
-> "Two limitations worth naming. The sample runs use fixture postings, because the jobs API key was not
-> available when I built this. And the hiring outlook is a heuristic over demand volume and employer
-> concentration, not a measurement of talent supply."
+> "Two limitations worth naming. Pay disclosure is thin outside the US, so some briefs refuse to quote a
+> band. And the hiring outlook is a heuristic over demand volume and employer concentration, not a
+> measurement of talent supply."
 
 **Shot 6 - 2:40 to 2:55. Close.**
 > "Minimum bar is all there: typed state, both pauses with a checkpointer, both routing decisions, tool

@@ -56,13 +56,22 @@ These are the ones I know about, not a theoretical list.
   Each assumption is inside the noise of posting-level pay data, but it is an assumption.
 - **Offline extraction misses skills** outside the taxonomy, and the confidence tags do not know that, so
   a skill share can be confidently wrong about a skill the dictionary does not contain.
+- **A rate-limited call is retried, and the retry shows in the run notes.** One plan-review sample hit a
+  429 and recovered; the record is in that brief.
 - **Model output can be wrong in ways validation cannot catch.** A model that returns plausible but
   incorrect skill extraction passes the schema. The batch prompt constrains it to the posting text, and
   the numbers stay traceable to postings, but the extraction itself is not independently verified.
 - **Paused runs do not survive a restart** (`MemorySaver`). On a free Space the process can be recycled
   and the pause is lost; the user simply starts again.
-- **The samples use fixture postings.** No Adzuna key was available at build time, so the recorded runs
-  show the machinery on synthetic data. Every brief states its source in the run notes.
+- **Pay disclosure is thin outside the US.** In the live Bangalore runs one posting in fifteen stated
+  pay, so the brief declined to quote a band rather than inventing one. For the Austin run three in
+  fifteen stated pay, so the band is the job board's own estimate and is labelled as such.
+- **Skill counts are limited by the corpus.** Adzuna returns short description snippets, so a corpus that
+  is mostly Adzuna yields few extractable skills; the key-free boards carry much longer text and more
+  skills. The count is honest about what was in the text, not about what the market wants.
+- **Free-tier pacing dominates wall clock.** A 15-posting run takes about a minute on Groq's 8,000
+  tokens/minute tier and the ambiguous run about two, most of it waiting for the token window rather
+  than thinking.
 
 ## What's next
 
