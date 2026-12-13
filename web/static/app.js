@@ -178,7 +178,7 @@ function renderPlan(payload) {
               <input type="text" id="plan-country" value="${esc(plan.country_code || "in")}">
             </div>
             <div class="wide">
-              <p class="label">Why this plan</p>
+              <p class="label">Why the agent proposed this plan</p>
               <p class="rationale">${esc(plan.rationale || "")}</p>
             </div>
           </div>

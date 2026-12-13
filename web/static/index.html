@@ -53,9 +53,15 @@
     <div id="flow" class="flow">
       <div class="empty">
         <p class="empty-title">No run yet</p>
-        <p class="empty-body">Enter a hiring request on the left. The agent decides whether it needs to ask
-          you anything, plans the search, fetches postings through the jobs tool, analyses them in batches
-          and writes the brief here.</p>
+        <p class="empty-body">Enter a hiring request on the left. The graph decides what to do next, and
+          pauses only when it genuinely needs you.</p>
+        <dl class="empty-steps">
+          <div><dt>01</dt><dd>Intake parses the role, location and currency into typed state. <em>A vague title or a whole state pauses the run here.</em></dd></div>
+          <div><dt>02</dt><dd>Plan drafts title variants and a date window. <em>With the plan pause on, you approve or edit it before anything is fetched.</em></dd></div>
+          <div><dt>03</dt><dd>Fetch calls the jobs API through a bound tool, then dedupes. <em>Too few postings widens the search, at most twice.</em></dd></div>
+          <div><dt>04</dt><dd>Analyse splits the postings into batches and fans them out in parallel with the Send API.</dd></div>
+          <div><dt>05</dt><dd>Brief renders the numbers, the confidence tags and the run notes as a document.</dd></div>
+        </dl>
       </div>
     </div>
   </section>
