@@ -38,9 +38,9 @@ assumption, and a run that never starts is worse than both.
   conflates a rare role with one hired off job boards. The reason says so and the insight is tagged Low.
 - **The outlook is a proxy.** Demand volume, employer concentration and posting depth stand in for talent
   scarcity; without supply data it cannot see what it is named after.
-- **Pay disclosure is thin outside the US.** One Bangalore posting in 39 stated pay, so the brief refuses
-  a band rather than inventing one. For Austin, three in 40 did, so the band is the job board's estimate
-  and is labelled as such.
+- **Pay disclosure is thin outside the US.** Two of 31 Bangalore postings stated pay in one run and one
+  of 27 in the other, so those briefs refuse a band rather than inventing one. Five of 40 Austin postings
+  stated pay, and that band is built from them; the ten board estimates in the same corpus are left out.
 - **Skill counts are limited by the corpus.** Sources are interleaved round-robin, plus employers' own
   Greenhouse, Lever and Ashby boards, which lifted Austin to 16 of 40 postings with extractable skills.
   Bangalore stayed at 4 of 31: Indian data-analyst listings on free sources are mostly short Adzuna
