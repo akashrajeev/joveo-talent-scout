@@ -10,9 +10,9 @@ Himalayas and Arbeitnow) and real model prose from Groq `openai/gpt-oss-120b`. E
 | `ambiguous_request_engineer_texas` | "Engineer, Texas" | Paused with two questions ("Which engineering discipline", "Which city in Texas"), resumed on the same thread to "Software Engineer, Austin, Texas, United States". 40 postings, 2 batches, 302s. Served adzuna 23, company-boards 50, arbeitnow 38, himalayas 2. Band $165,538 to $232,552, labelled as the board's estimates. Competitive (`crowded_market`). Skills: Java, JavaScript, CI/CD, SQL, Git, extractable from 16 of 40 postings. 2 retries. |
 | `plan_review_edited_plan` | "Data Analyst, Bangalore" with the plan pause on | Plan approved after edit; the first fetch came back thin, so the broaden loop widened it to 60 days and 27 postings, which the run notes show. 2 batches, 478s, 10 provider retries recorded. Band refused. Competitive. Skills: Data visualisation, Python, SQL, ETL, Spark, extractable from 4 of 27 postings. |
 
-The first and third runs predate the model pool: their run notes show no per-batch routing. The second
-was recorded after the pool landed, so it shows routing. `scripts/record_samples.sh` re-records all
-three with the current code, which is the way to get a consistent set.
+Only the first run's notes carry per-batch routing, because it was re-recorded after the model pool
+landed; the second and third predate it and show none. `scripts/record_samples.sh` re-records all three
+with the current code, which is the way to get a consistent set.
 
 Reproduce them:
 
@@ -56,9 +56,8 @@ one the agent would build in normal use. Batch extraction is dispatched across a
 Run times of three to eight minutes are the free tier, not the agent: a 40-posting corpus needs two to
 four batches, and the binding limit is 200,000 tokens per day per model rather than tokens per minute.
 Late in a heavy day the primary model's daily cap is spent, stages fail over to the other models, and a
-run takes longer. `FETCH_LIMIT` trades corpus size for speed. Runs take three to eight minutes on Groq's free tier, and most
-of that is waiting for the 8,000 tokens/minute window; the waits and any rate-limit retries are printed
-in each brief's run notes.
+run takes longer. `FETCH_LIMIT` trades corpus size for speed. Every wait for the 8,000 tokens/minute
+window, and every rate-limit retry, is printed in the brief's run notes.
 
 What 40 postings showed: the Austin corpus reached 16 of 40 postings with extractable skills and a
 usable skills list. The Bangalore corpora did not improve with size, 5 of 39 and 4 of 27, because the

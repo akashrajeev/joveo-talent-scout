@@ -122,7 +122,7 @@ fit**. Every wait and every rate-limit retry appears in the brief's run notes.
 | `clarify` | `interrupt()` with 1-3 questions; on resume merges answers into state | `plan` |
 | `plan` | Title variants, location, date window, target volume | `plan_review` or `fetch` |
 | `plan_review` | Optional `interrupt()` showing the plan for approval or edit | `plan` or `fetch` |
-| `fetch` | Tool-calling loop (max 3 turns) over `fetch_job_postings`, then dedupe | `assess` |
+| `fetch` | Tool-calling loop (max 2 turns) over `fetch_job_postings`, then dedupe | `assess` |
 | `assess` | Compares postings against `MIN_POSTINGS` | `broaden` or `fan_out` |
 | `broaden` | Widens titles, then window, then geography; capped at 2 retries | `fetch` |
 | `fan_out` | Splits postings into batches and dispatches `Send` per batch | `analyse_batch` xN or `analyse_inline` |
@@ -267,14 +267,15 @@ set it serves the offline demo, which is fully interactive.
 ## Tests
 
 ```bash
-python -m pytest -q      # 30 tests
+python -m pytest -q      # 48 tests
 ```
 
 They cover: routing on a clear vs ambiguous request, both pauses and resume-on-the-same-thread, plan
-edits, the revision cap, 240-posting batching through `Send`, API failure degradation, the two-retry
-broaden loop, remembered preferences changing a second run, pay normalisation (hourly/monthly/annual,
-LPA, currency direction, predicted salaries), skill canonicalisation, and the model retry/fallback
-path including the run-notes record of it.
+edits and their bounds, the revision cap, 240-posting batching through `Send`, API failure degradation,
+a rejected tool call and a source that raises (both recorded, neither fatal), the two-retry broaden
+loop, one graph per run, remembered preferences changing a second run, pay normalisation
+(hourly/monthly/annual, LPA, currency direction, predicted salaries), skill canonicalisation, and the
+model retry/fallback path including the run-notes record of every attempt.
 
 ## Layout
 
@@ -287,7 +288,7 @@ src/talent_scout/
   brain.py       every model-shaped decision, with an offline fallback
   llm.py         provider construction, structured output, retries, fallback model
   offline.py     deterministic stand-in used by the demo and the tests
-  sources.py     JobsSource interface: Adzuna and fixtures
+  sources.py     every jobs source: Adzuna, the key-free boards, company boards, fixtures
   tools.py       the jobs API as a LangChain @tool
   analysis.py    demand, pay and skill statistics
   insights.py    confidence thresholds and the outlook decision table

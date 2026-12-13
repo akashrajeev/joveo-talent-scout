@@ -19,12 +19,16 @@ To create the Space:
 2. Push this repository to the Space remote, with this file as the Space's
    `README.md` (the assessment README is for GitHub; the Space needs the YAML
    block above).
-3. Optional variables in the Space settings, if you want live data instead of
-   the bundled fixtures:
-   - `LLM_PROVIDER` = `openai` | `anthropic` | `google`
-   - `LLM_MODEL` = e.g. `gpt-4o-mini`
-   - the matching key: `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `GOOGLE_API_KEY`
-   - `JOBS_SOURCE` = `adzuna`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `ADZUNA_COUNTRY`
+3. Variables in the Space settings. The image defaults to Groq for the model
+   and to `JOBS_SOURCE=multi` for postings, so the useful ones are:
+   - `GROQ_API_KEY` = your key; without it every model stage degrades to the
+     deterministic rules and the brief says so
+   - `LLM_MODEL` = e.g. `openai/gpt-oss-120b` (the default), `LLM_BATCH_MODELS`
+   - `LLM_PROVIDER` = `groq` (default) | `openai` | `anthropic` | `google`
+   - `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` / `ADZUNA_COUNTRY`, if you have them;
+     the key-free boards serve the run without them
 
-With no variables set the Space runs the offline demo: fixture postings and a
-deterministic stand-in for the model. Every screen works, including both pauses.
+With no variables set the Space still runs: postings come from the key-free
+boards (Remotive, Jobicy, Himalayas, Arbeitnow and a few company career boards)
+and every model stage falls back to the deterministic rules. Every screen works,
+including both pauses.
