@@ -275,9 +275,12 @@ class Nodes:
         existing = state.get("postings", [])
         errors: list[str] = []
 
+        # The model needs its role and its rules on every fetch turn. Intake always
+        # leaves a HumanMessage in state, so the list is never empty: the guard is
+        # for the system prompt itself, not for the list.
         messages: list[Any] = list(state.get("messages", []))
-        if not messages:
-            messages = [SystemMessage(content=SCOUT_SYSTEM)]
+        if not any(isinstance(message, SystemMessage) and message.content == SCOUT_SYSTEM for message in messages):
+            messages = [SystemMessage(content=SCOUT_SYSTEM), *messages]
         messages.append(
             SystemMessage(
                 content=(

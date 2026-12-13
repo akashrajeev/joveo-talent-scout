@@ -282,3 +282,31 @@ def test_an_edited_plan_is_clamped_to_bounds_the_search_can_survive(settings):
     plan = view.brief.run_notes.plan
     assert plan.days_back == 365 and plan.target_postings == 300
     assert plan.titles == ["Data Analyst"]
+
+
+def test_the_fetch_turn_sends_its_system_prompt_to_the_model(settings, monkeypatch):
+    """SCOUT_SYSTEM used to be dead code: intake's HumanMessage made the old guard false every time."""
+    from dataclasses import replace
+
+    from langchain_core.messages import AIMessage, SystemMessage
+
+    from talent_scout.llm import ScoutLLM
+    from talent_scout.nodes import SCOUT_SYSTEM
+
+    seen: list[list] = []
+
+    class _BoundModel:
+        def invoke(self, messages):
+            seen.append(list(messages))
+            return AIMessage(content="Enough postings collected.")
+
+    model_settings = replace(settings, llm_provider="groq", llm_model="test-model")
+    monkeypatch.setattr(ScoutLLM, "bind_tools", lambda self, tools: _BoundModel())
+    service = ScoutService(model_settings, store=JsonFileStore(model_settings.store_path))
+    view, _ = run_to_completion(service, "Data Analyst, Bangalore")
+
+    assert seen, "the model path was never exercised"
+    system_prompts = [message.content for message in seen[0] if isinstance(message, SystemMessage)]
+    assert SCOUT_SYSTEM in system_prompts
+    assert system_prompts.count(SCOUT_SYSTEM) == 1
+    assert view.brief is not None
