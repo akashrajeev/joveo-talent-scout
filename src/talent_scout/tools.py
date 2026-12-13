@@ -79,6 +79,8 @@ def fetch_job_postings(
         )
     except JobsAPIError as exc:
         return json.dumps({"error": str(exc), "postings": [], "count": 0})
+    except Exception as exc:  # a broken board must degrade, not end the run
+        return json.dumps({"error": f"{type(exc).__name__}: {exc}"[:200], "postings": [], "count": 0})
 
     cache = _RESULT_CACHE.get()
     if cache is not None:

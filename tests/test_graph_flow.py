@@ -199,3 +199,47 @@ def test_each_run_gets_its_own_graph(service):
     # Each thread still resolves to its own graph, so both can be resumed.
     assert service._find(first.thread_id)[0] is service._runs[first.thread_id]
     assert service._find(second.thread_id)[0] is service._runs[second.thread_id]
+
+
+def test_a_rejected_tool_call_does_not_end_the_run(settings, monkeypatch):
+    """A model that sends an argument the tool cannot accept gets an error back, not a crash."""
+    from langchain_core.messages import AIMessage
+
+    from talent_scout.brain import Brain
+
+    def decide(self, messages, plan, turn):
+        if turn == 0:
+            return AIMessage(
+                content="",
+                tool_calls=[
+                    {
+                        "name": "fetch_job_postings",
+                        "args": {"query": "Data Analyst", "location": "Bangalore", "limit": "lots"},
+                        "id": "call_bad",
+                        "type": "tool_call",
+                    }
+                ],
+            )
+        return AIMessage(content="Enough postings collected.")
+
+    monkeypatch.setattr(Brain, "decide", decide)
+    service = ScoutService(settings, store=JsonFileStore(settings.store_path))
+    view, _ = run_to_completion(service, "Data Analyst, Bangalore")
+
+    assert view.brief is not None
+    assert any("tool call rejected" in error for error in view.brief.run_notes.api_errors)
+
+
+def test_a_source_that_raises_is_recorded_not_fatal(settings):
+    class _ExplodingSource:
+        name = "exploding"
+
+        def search(self, *, query, location, country_code, days_back, limit):
+            raise RuntimeError("upstream board exploded")
+
+    service = ScoutService(settings, store=JsonFileStore(settings.store_path))
+    service.source = lambda: _ExplodingSource()
+    view, _ = run_to_completion(service, "Data Analyst, Bangalore")
+
+    assert view.brief is not None
+    assert any("upstream board exploded" in error for error in view.brief.run_notes.api_errors)

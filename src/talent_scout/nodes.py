@@ -95,6 +95,22 @@ class Nodes:
         base.update(extra)
         return base
 
+    @staticmethod
+    def _call_jobs_tool(args: dict, errors: list[str]) -> str:
+        """Run the jobs tool, returning a result the model can read either way.
+
+        A model can send an argument the tool cannot accept (``"limit": "lots"``).
+        Letting that raise would end a run that has already planned its search, so
+        the rejection goes back to the model as the tool result - it gets another
+        turn to correct itself - and into the run notes.
+        """
+        try:
+            return fetch_job_postings.invoke(args)
+        except Exception as exc:
+            message = f"{type(exc).__name__}: {exc}"[:200]
+            errors.append(f"tool call rejected: {message}")
+            return json.dumps({"error": message, "postings": [], "count": 0})
+
     # -- 1. intake ---------------------------------------------------------
     def intake(self, state: ScoutState, runtime: Runtime) -> dict:
         debug("intake: parsing request")
@@ -255,7 +271,7 @@ class Nodes:
             tool_messages: list[ToolMessage] = []
             for call in reply.tool_calls:
                 args = call.get("args") or {}
-                result = fetch_job_postings.invoke(args)
+                result = self._call_jobs_tool(args, errors)
                 tool_messages.append(
                     ToolMessage(content=result, tool_call_id=call.get("id", ""), name="fetch_job_postings")
                 )
