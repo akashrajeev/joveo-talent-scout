@@ -5,6 +5,8 @@
 # Needs:   GROQ_API_KEY, and optionally ADZUNA_APP_ID / ADZUNA_APP_KEY.
 #          Put them in .env (cp .env.example .env) and this script loads them.
 # Log:     logs/record_samples.log  (the whole run), plus one log per sample in logs/.
+# State:   the three runs share .data/store.json, so run_count climbs 1, 2, 3 across
+#          the set. Delete it first if each brief should start from a fresh profile.
 #
 # Cost:    roughly 15,000 to 20,000 Groq tokens per run, so about 45,000 to 60,000
 #          for the set. A model's free tier allows 200,000 tokens a day, and the
@@ -13,9 +15,20 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
+# requirements.txt does not install the package, so src/ has to be on the path for
+# `python -m talent_scout.cli` to import.
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
 if [ -z "${GROQ_API_KEY:-}" ]; then
   echo "GROQ_API_KEY is not set. Put it in .env or export it first." >&2
+  exit 1
+fi
+
+PY=python
+[ -x .venv/bin/python ] && PY=.venv/bin/python
+if ! "$PY" -c "import talent_scout" 2>/dev/null; then
+  echo "Cannot import talent_scout with $PY. Run this from the repository root." >&2
   exit 1
 fi
 
@@ -31,9 +44,6 @@ run() {
   echo "=== $(date +%T) ${name} exit=${code} ===" | tee -a "$LOG"
   return $code
 }
-
-PY=python
-[ -x .venv/bin/python ] && PY=.venv/bin/python
 
 run clear "$PY" -m talent_scout.cli run \
   --request "Data Analyst, Bangalore" --user sample \
