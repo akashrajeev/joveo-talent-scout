@@ -39,8 +39,8 @@ Answer: pick "Software engineer", pick "Austin", click Continue. The plan screen
 
 > "This is the second pause. Nothing has been fetched yet. I can edit the titles, the window, the target
 > volume, or send it back with feedback. The Austin run ended at fifteen postings from nine employers,
-> with a band of 165 to 238 thousand dollars built from the job board's estimates, because only three of
-> the fifteen employers stated pay."
+> with a band of 198 to 242 thousand dollars built from the job board's estimates, because too few of
+> the employers stated pay."
 
 Change the days back to 45, click Approve plan. Wait for the brief.
 

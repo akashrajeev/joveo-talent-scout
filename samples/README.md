@@ -7,7 +7,7 @@ Himalayas and Arbeitnow) and real model prose from Groq `openai/gpt-oss-120b`. E
 | Folder | Request | Real figures from the run |
 |---|---|---|
 | `clear_request_data_analyst_bangalore` | "Data Analyst, Bangalore" | 15 postings, 14 employers, no clarifying pause, 1 batch, 62.7s. Served by adzuna 14, jobicy 1, arbeitnow 14. Band not quoted: 1 of 15 postings stated pay. Outlook Favourable (`healthy_supply`). Skills: SQL 27%, Data visualisation 20%, Python 20%, ETL 13%, Spark 13%. |
-| `ambiguous_request_engineer_texas` | "Engineer, Texas" | Paused with two questions ("Which engineering discipline", "Which city in Texas"), resumed on the same thread to "Software Engineer, Austin, Texas, United States". 15 postings, 9 employers, 123.4s. Served by adzuna 23, himalayas 2, arbeitnow 20. Band $165,636 to $238,051 from the job board's own estimates (3 of 15 employers stated pay). Outlook Competitive (`concentrated_demand`). Skills: Python 20%, BigQuery 13%, CI/CD 13%, JavaScript 13%, Kubernetes 13%. |
+| `ambiguous_request_engineer_texas` | "Engineer, Texas" | Paused with two questions ("Which engineering discipline", "Which city in Texas"), resumed on the same thread to "Software Engineer, Austin, Texas, United States". 15 postings, 125.5s. Served by adzuna 23, company-boards 50, himalayas 2, arbeitnow 38. Band $197,725 to $242,482 from the job board's own estimates (employer-stated pay was too thin). Outlook Competitive (`concentrated_demand`). Skills: Machine learning 27%, CI/CD 13%, Java 13%, JavaScript 13%, Python 13%. |
 | `plan_review_edited_plan` | "Data Analyst, Bangalore" with the plan pause on | Plan edited to a 45-day window and three title variants before approval; the run notes show the edited plan. 12 postings, 11 employers, 61.4s. Served by adzuna 11, jobicy 1. One 429 from the provider was retried and appears in the run notes. Skills: SQL 33%, Data visualisation 25%, Python 25%, ETL 17%, Spark 17%. |
 
 Reproduce them:
@@ -44,3 +44,8 @@ company-board source added one Bengaluru posting (Stripe), so those corpora are 
 carry four postings with extractable skills. Those employers' India roles are mostly engineering, not
 analytics. Adzuna returns short
 snippets, so there is little to extract; the number is honest about the text, not about the market.
+
+The bigger reason the skill counts look thin is the corpus size. These recordings use `FETCH_LIMIT=15`
+so that each one finishes inside a minute of free-tier tokens; the product default is 40 postings, which
+puts two to three times more descriptions in front of the extractor and takes two to four minutes of
+pacing. The samples show the machinery working, not the best corpus the agent can build.

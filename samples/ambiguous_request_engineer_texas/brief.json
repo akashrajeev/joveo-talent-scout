@@ -1,15 +1,15 @@
 {
   "role_title": "Software Engineer",
   "location": "Austin, Texas, United States",
-  "generated_at": "2026-12-13T04:29:03.691132Z",
+  "generated_at": "2026-12-13T04:37:21.953123Z",
   "currency": "USD",
   "postings_analysed": 15,
-  "summary": "There are 15 relevant postings for Software Engineer in Austin, Texas, United States, posted by 9 distinct employers. All 15 postings were created in the last 14 days, indicating an active market.",
+  "summary": "There are 15 relevant Software Engineer postings in Austin, Texas, United Kingdom, indicating a modest pool of opportunities. With 12 postings created in the last 14 days, the market is currently active.",
   "insights": [
     {
       "id": "demand_volume",
       "dimension": "demand",
-      "text": "15 relevant postings for Software Engineer in Austin, Texas, United States, posted by 9 distinct employers.",
+      "text": "15 relevant postings for Software Engineer in Austin, Texas, United States, posted by 7 distinct employers.",
       "confidence": "Medium",
       "evidence_count": 15,
       "agreement": 1.0,
@@ -18,34 +18,34 @@
     {
       "id": "demand_recency",
       "dimension": "demand",
-      "text": "15 of 15 postings (100%) were created in the last 14 days, so the market is active.",
+      "text": "12 of 15 postings (80%) were created in the last 14 days, so the market is active.",
       "confidence": "Medium",
       "evidence_count": 15,
-      "agreement": 1.0,
-      "confidence_reason": "15 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+      "agreement": 0.8,
+      "confidence_reason": "15 postings, 80% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
     },
     {
       "id": "demand_employers",
       "dimension": "demand",
-      "text": "The three largest hirers (Oracle (5), mozilla (3), Purdue University (1)) account for 60% of postings across 9 employers.",
+      "text": "The three largest hirers (Oracle (5), Stripe (4), mozilla (2)) account for 73% of postings across 7 employers.",
       "confidence": "Medium",
       "evidence_count": 15,
-      "agreement": 0.6,
-      "confidence_reason": "15 postings, 60% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+      "agreement": 0.733,
+      "confidence_reason": "15 postings, 73% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
     },
     {
       "id": "compensation_band",
       "dimension": "compensation",
-      "text": "Too few employers state pay (2 of 15), so the indicative band comes from the job board's own estimates: median $218,679, middle 50% $165,636 to $238,051.",
+      "text": "Too few employers state pay (2 of 15), so the indicative band comes from the job board's own estimates: median $218,679, middle 50% $197,725 to $242,482.",
       "confidence": "Low",
-      "evidence_count": 7,
+      "evidence_count": 5,
       "agreement": 1.0,
-      "confidence_reason": "7 postings, 100% consistency: below the Medium threshold, directional only; the band is the job board's estimate, not employer-stated pay"
+      "confidence_reason": "5 postings, 100% consistency: below the Medium threshold, directional only; the band is the job board's estimate, not employer-stated pay"
     },
     {
       "id": "compensation_disclosure",
       "dimension": "compensation",
-      "text": "2 of 15 postings (13%) state pay; 7 carry only an estimate by the job board.",
+      "text": "2 of 15 postings (13%) state pay; 5 carry only an estimate by the job board.",
       "confidence": "Low",
       "evidence_count": 15,
       "agreement": 0.133,
@@ -54,44 +54,44 @@
     {
       "id": "skills_top",
       "dimension": "skills",
-      "text": "Most requested skills: Python (20%), BigQuery (13%), CI/CD (13%), JavaScript (13%), Kubernetes (13%), counted once per posting across 15 postings.",
+      "text": "Most requested skills: Machine learning (27%), CI/CD (13%), Java (13%), JavaScript (13%), Python (13%), counted once per posting across 15 postings.",
       "confidence": "Low",
-      "evidence_count": 3,
-      "agreement": 0.2,
-      "confidence_reason": "3 postings, 20% consistency: below the Medium threshold, directional only"
+      "evidence_count": 4,
+      "agreement": 0.267,
+      "confidence_reason": "4 postings, 27% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_differentiators",
       "dimension": "skills",
-      "text": "Skills that separate candidates without being universal: Python (20%), BigQuery (13%), CI/CD (13%), JavaScript (13%), Kubernetes (13%).",
+      "text": "Skills that separate candidates without being universal: Machine learning (27%), CI/CD (13%), Java (13%), JavaScript (13%), Python (13%).",
       "confidence": "Low",
       "evidence_count": 15,
-      "agreement": 0.146,
-      "confidence_reason": "15 postings, 15% consistency: below the Medium threshold, directional only"
+      "agreement": 0.16,
+      "confidence_reason": "15 postings, 16% consistency: below the Medium threshold, directional only"
     }
   ],
   "recommendations": {
-    "job_title": "Software Engineer – focus on senior/lead level to match employer seniority mix.",
+    "job_title": "Software Engineer – Machine Learning (Austin) – because machine learning appears in 27% of postings.",
     "salary_band": {
       "currency": "USD",
       "period": "year",
-      "low": 165635.98,
-      "high": 238050.53,
-      "display": "$165,636 to $238,051 a year",
-      "note": "Band built from the job board's own salary estimates: too few employers stated pay for a disclosed band, so treat it as indicative. The recommended band aligns with the job board's median estimate of $218,679, within the $165,636–$238,051 range."
+      "low": 197724.83,
+      "high": 242481.5,
+      "display": "$197,725 to $242,482 a year",
+      "note": "Band built from the job board's own salary estimates: too few employers stated pay for a disclosed band, so treat it as indicative. The recommended band of $197,725‑$242,482 aligns with the job board's median estimate of $218,679."
     },
     "skills_to_lead": [
-      "Python",
-      "BigQuery",
+      "Machine learning",
       "CI/CD",
-      "JavaScript",
-      "Kubernetes"
+      "Java",
+      "Python",
+      "JavaScript"
     ],
-    "rationale": "The band reflects the median estimate from the limited disclosed data, and the skills list captures the most frequently requested capabilities."
+    "rationale": "The band reflects the median estimate from the limited disclosed data, and the skills list mirrors the most frequently cited requirements."
   },
   "hiring_outlook": {
     "outlook": "Competitive",
-    "reason": "60% of postings come from three employers (Oracle (5), mozilla (3), Purdue University (1)), so the same handful of buyers are competing for the profile; pay and ad quality decide.",
+    "reason": "73% of postings come from three employers (Oracle (5), Stripe (4), mozilla (2)), so the same handful of buyers are competing for the profile; pay and ad quality decide.",
     "rule": "concentrated_demand (top-3 share >= 60%)"
   },
   "run_notes": {
@@ -99,13 +99,14 @@
     "sources": {
       "served": {
         "adzuna": 23,
+        "company-boards": 50,
         "remotive": 0,
         "jobicy": 0,
         "himalayas": 2,
-        "arbeitnow": 20
+        "arbeitnow": 38
       },
       "skipped": {},
-      "cache_hits": 32,
+      "cache_hits": 18,
       "remote_first": false
     },
     "llm_provider": "model",
@@ -141,8 +142,8 @@
     "fetch_attempts": 1,
     "broaden_notes": [],
     "assumptions": [
-      "pacing: waited 59s for the 8000 tokens/minute window (5263 tokens requested)",
-      "pacing: waited 59s for the 8000 tokens/minute window (4123 tokens requested)"
+      "pacing: waited 58s for the 8000 tokens/minute window (6515 tokens requested)",
+      "pacing: waited 57s for the 8000 tokens/minute window (4276 tokens requested)"
     ],
     "api_errors": [],
     "model_retries": [],
@@ -150,7 +151,7 @@
     "preferences_saved": {
       "currency": "USD",
       "default_location": "Austin, Texas, United States",
-      "run_count": 2
+      "run_count": 1
     },
     "plan": {
       "titles": [
@@ -160,12 +161,12 @@
         "Full Stack Engineer"
       ],
       "location": "Austin, Texas, United States",
-      "country_code": "in",
+      "country_code": "US",
       "days_back": 30,
       "target_postings": 50,
-      "rationale": "These titles cover common synonyms and related engineering roles recruiters search for in Austin.",
+      "rationale": "These titles capture common variations recruiters use for software engineering roles in Austin.",
       "broaden_level": 0
     },
-    "duration_seconds": 123.39
+    "duration_seconds": 125.52
   }
 }
