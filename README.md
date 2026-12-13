@@ -88,6 +88,7 @@ which sources served each run.
 | Jobicy | none | geo-filtered remote roles |
 | Himalayas | none | structured salary, filtered client-side by title and country |
 | Arbeitnow | none | a full European board, filtered client-side |
+| Company boards | none | employers' own Greenhouse, Lever and Ashby boards: full descriptions and real India locations, which the remote-only aggregators lack |
 
 Every source is asked on every search and the results are interleaved round-robin,
 so a corpus mixes Adzuna's city-accurate postings with the boards' full

@@ -55,3 +55,56 @@ def test_duplicates_across_sources_are_dropped():
     multi = MultiSource([_Stub("adzuna", [same]), _Stub("remotive", [same2])])
     result = multi.search(query="Data Analyst", location="Bangalore", country_code="in", days_back=30, limit=10)
     assert len(result) == 1
+
+
+def test_company_board_records_normalise_across_providers():
+    from talent_scout.sources import _normalise_board_posting
+
+    gh = _normalise_board_posting(
+        "greenhouse", "databricks",
+        {"id": 1, "title": "Data Analyst", "company_name": "Databricks",
+         "location": {"name": "Bengaluru, India"}, "content": "<p>SQL &amp; Python</p>",
+         "absolute_url": "https://x/1", "updated_at": "2026-12-01T10:00:00-05:00"},
+        "in",
+    )
+    assert gh is not None and gh.source == "company-boards"
+    assert gh.company == "Databricks" and "Bengaluru" in gh.location
+    assert "SQL" in gh.description and "<p>" not in gh.description
+
+    lever = _normalise_board_posting(
+        "lever", "meesho",
+        {"id": "abc", "text": "Business Analyst",
+         "categories": {"location": "Bangalore, India", "commitment": "Full Time"},
+         "descriptionPlain": "SQL and Tableau", "createdAt": "1757916149833",
+         "hostedUrl": "https://jobs.lever.co/meesho/abc"},
+        "in",
+    )
+    assert lever is not None and lever.title == "Business Analyst"
+    assert lever.created_at is not None and lever.contract_time == "Full Time"
+
+    ashby = _normalise_board_posting(
+        "ashby", "atlan",
+        {"id": "z", "title": "Analytics Engineer", "location": "India",
+         "descriptionPlain": "dbt and Snowflake", "publishedAt": "2026-10-26T09:57:21+00:00",
+         "jobUrl": "https://jobs.ashbyhq.com/atlan/z"},
+        "in",
+    )
+    assert ashby is not None and ashby.location == "India"
+
+    # A posting outside the target country is dropped.
+    assert _normalise_board_posting(
+        "greenhouse", "stripe",
+        {"id": 2, "title": "Data Analyst", "location": {"name": "Tokyo, Japan"}, "content": "SQL"},
+        "in",
+    ) is None
+
+
+def test_remote_alone_does_not_make_a_us_role_eligible_for_india():
+    from talent_scout.sources import eligible_for_country
+
+    assert not eligible_for_country("Chicago, US Remote, SF, NY", "in")
+    assert eligible_for_country("Bengaluru, India", "in")
+    assert eligible_for_country("APAC", "in")
+    assert eligible_for_country("Worldwide", "in")
+    assert eligible_for_country("", "in")
+    assert eligible_for_country("Austin, Texas", "us")

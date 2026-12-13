@@ -21,6 +21,7 @@ from .models import Brief
 from .sources import (
     AdzunaSource,
     ArbeitnowSource,
+    CompanyBoardsSource,
     FixtureSource,
     HimalayasSource,
     JobicySource,
@@ -116,6 +117,14 @@ class ScoutService:
             )
 
         if mode in {"multi", "public"}:
+            boards = [b.strip() for b in (self.settings.company_boards or "").split(",") if b.strip()]
+            sources.append(
+                CompanyBoardsSource(
+                    boards=boards or None,
+                    cache=cache,
+                    timeout=self.settings.fetch_timeout_seconds,
+                )
+            )
             sources.extend(
                 [
                     RemotiveSource(cache=cache, timeout=self.settings.fetch_timeout_seconds),

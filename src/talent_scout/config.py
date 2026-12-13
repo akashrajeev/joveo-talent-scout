@@ -45,6 +45,7 @@ class Settings:
     adzuna_app_id: str = ""
     adzuna_app_key: str = ""
     adzuna_country: str = "in"
+    company_boards: str = ""
 
     min_postings: int = 15
     max_postings: int = 300
@@ -73,6 +74,7 @@ class Settings:
             adzuna_app_id=_str("ADZUNA_APP_ID"),
             adzuna_app_key=_str("ADZUNA_APP_KEY"),
             adzuna_country=_str("ADZUNA_COUNTRY", "in"),
+            company_boards=_str("COMPANY_BOARDS"),
             min_postings=_int("MIN_POSTINGS", 15),
             max_postings=_int("MAX_POSTINGS", 300),
             batch_size=_int("BATCH_SIZE", 25),

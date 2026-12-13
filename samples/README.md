@@ -39,6 +39,8 @@ Skill counts are low because of where the text comes from, not because extractio
 now interleaves its sources round-robin, so each corpus mixes Adzuna's city-accurate postings with the
 key-free boards' full descriptions. That lifted the Austin run from one posting with extractable skills
 to three (Python, BigQuery, CI/CD, JavaScript, Kubernetes). For the Bangalore data-analyst query the
-key-free boards returned almost nothing eligible for India (Remotive 0, Arbeitnow 0, Jobicy 1), so those
-corpora are still Adzuna-dominated and carry four postings with extractable skills. Adzuna returns short
+key-free boards returned almost nothing eligible for India (Remotive 0, Arbeitnow 0, Jobicy 1), and the
+company-board source added one Bengaluru posting (Stripe), so those corpora are still Adzuna-dominated and
+carry four postings with extractable skills. Those employers' India roles are mostly engineering, not
+analytics. Adzuna returns short
 snippets, so there is little to extract; the number is honest about the text, not about the market.

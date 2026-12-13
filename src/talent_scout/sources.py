@@ -47,15 +47,43 @@ COUNTRY_CURRENCY: dict[str, Currency] = {
 
 # Words that make a posting eligible for a country, used when a board reports a
 # free-text location instead of a country code.
+# Words that make a posting eligible for a country, used when a board reports a
+# free-text location instead of a country code. "remote" is deliberately absent:
+# a US-only remote role is not an India role.
 COUNTRY_ELIGIBILITY: dict[str, tuple[str, ...]] = {
-    "in": ("india", "apac", "asia", "worldwide", "anywhere", "global", "remote"),
-    "us": ("united states", "usa", "u.s.", "us only", "americas", "north america",
-           "worldwide", "anywhere", "global", "remote"),
-    "gb": ("united kingdom", "uk", "europe", "emea", "worldwide", "anywhere", "global", "remote"),
-    "de": ("germany", "europe", "emea", "worldwide", "anywhere", "global", "remote"),
-    "ae": ("uae", "united arab emirates", "middle east", "worldwide", "anywhere", "global", "remote"),
-    "sg": ("singapore", "apac", "asia", "worldwide", "anywhere", "global", "remote"),
+    "in": ("india", "apac", "asia", "bengaluru", "bangalore", "mumbai", "pune", "delhi",
+           "gurgaon", "noida", "hyderabad", "chennai"),
+    "us": ("united states", "usa", "u.s.", "us remote", "americas", "north america",
+           "new york", "san francisco", "austin", "seattle", "boston", "chicago"),
+    "gb": ("united kingdom", "uk", "london", "manchester", "edinburgh"),
+    "de": ("germany", "berlin", "munich"),
+    "ae": ("uae", "united arab emirates", "dubai", "abu dhabi"),
+    "sg": ("singapore",),
 }
+
+GLOBAL_ELIGIBILITY = ("worldwide", "anywhere", "global", "any location", "fully remote")
+
+# Country names, short codes and the cities that give a country away, matched with
+# word boundaries so "us" does not match "Austria" and "ny" does not match "many".
+OTHER_PLACES = (
+    "united states", "usa", "canada", "united kingdom", "germany", "japan", "singapore",
+    "australia", "france", "netherlands", "poland", "brazil", "mexico", "spain", "ireland",
+    "israel", "uae", "sweden", "switzerland", "india", "china", "korea", "argentina", "colombia",
+    "dublin", "london", "tokyo", "sao paulo", "berlin", "sydney", "toronto", "vancouver",
+    "paris", "amsterdam", "warsaw", "tel aviv", "madrid", "milan", "zurich", "stockholm",
+    # US metros, so a bare city list is not read as "unknown, therefore eligible"
+    "new york", "seattle", "san francisco", "south san francisco", "chicago", "boston",
+    "austin", "dallas", "houston", "denver", "atlanta", "los angeles", "mountain view",
+    "palo alto", "sunnyvale", "redwood city", "bellevue", "taipei", "tokyo", "seoul",
+)
+_OTHER_PLACE_PATTERNS = tuple(
+    re.compile(rf"(?<![\w.]){re.escape(place)}(?![\w])", re.IGNORECASE) for place in OTHER_PLACES
+) + (
+    re.compile(r"(?<![\w.])u\.?s\.?(?![\w])", re.IGNORECASE),
+    re.compile(r"(?<![\w.])u\.?k\.?(?![\w])", re.IGNORECASE),
+    re.compile(r"(?<![\w.])nyc?(?![\w])", re.IGNORECASE),
+    re.compile(r"(?<![\w.])sf(?![\w])", re.IGNORECASE),
+)
 
 
 class JobsAPIError(RuntimeError):
@@ -108,14 +136,21 @@ def _date_from_iso(value: Any) -> date | None:
 def eligible_for_country(place_text: str, country_code: str) -> bool:
     """True when a posting's own location text does not exclude the target country.
 
-    Boards that do not report a location return True: unknown is not a reason to
-    drop a posting, and the run notes say which boards were remote-first.
+    Order matters: a named target country or region wins, then a genuinely global
+    posting, then any explicitly different country excludes it. Text that names no
+    country at all is kept, because unknown is not the same as excluded.
     """
     text = (place_text or "").strip().lower()
     if not text:
         return True
-    words = COUNTRY_ELIGIBILITY.get(country_code.lower(), ("worldwide", "anywhere", "global"))
-    return any(word in text for word in words)
+    target_words = COUNTRY_ELIGIBILITY.get(country_code.lower(), ())
+    if any(word in text for word in target_words):
+        return True
+    if any(word in text for word in GLOBAL_ELIGIBILITY):
+        return True
+    if any(pattern.search(text) for pattern in _OTHER_PLACE_PATTERNS):
+        return False
+    return True
 
 
 _TITLE_STOPWORDS = {"the", "and", "for", "with", "job", "role", "remote"}
@@ -454,6 +489,124 @@ class ArbeitnowSource(HttpSource):
                 break
         postings.sort(key=lambda p: -relevance(p.title, query))
         return postings[:limit]
+
+
+class CompanyBoardsSource(HttpSource):
+    """Company career boards on Greenhouse, Lever and Ashby (no key, no card).
+
+    These are the employers' own public job-board APIs, not a scraper: full
+    descriptions, real India locations, and no account needed. A handful of boards
+    covers a city better than any remote-only aggregator, which is why this source
+    exists: the Indian data-analyst query was thin on skill text before it.
+    """
+
+    name = "company-boards"
+    # provider:slug. Override with COMPANY_BOARDS=a,b,c
+    DEFAULT_BOARDS: tuple[str, ...] = (
+        "greenhouse:stripe",
+        "greenhouse:databricks",
+        "greenhouse:gitlab",
+        "greenhouse:twilio",
+        "lever:meesho",
+        "lever:cred",
+        "ashby:atlan",
+    )
+    URLS = {
+        "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs",
+        "lever": "https://api.lever.co/v0/postings/{slug}",
+        "ashby": "https://api.ashbyhq.com/posting-api/job-board/{slug}",
+    }
+
+    def __init__(self, boards: list[str] | None = None, cache: ResponseCache | None = None, *,
+                 timeout: int = 20, max_attempts: int = 2, client: httpx.Client | None = None):
+        super().__init__(cache=cache, timeout=timeout, max_attempts=max_attempts, client=client)
+        self.boards = boards or list(self.DEFAULT_BOARDS)
+
+    def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
+        postings: list[Posting] = []
+        for entry in self.boards:
+            provider, _, slug = entry.partition(":")
+            if not slug:
+                continue
+            url = self.URLS.get(provider)
+            if url is None:
+                continue
+            params = {"content": "true"} if provider == "greenhouse" else (
+                {"mode": "json"} if provider == "lever" else {"includeCompensation": "true"}
+            )
+            try:
+                payload = self._get_json(url.format(slug=slug), params)
+            except JobsAPIError:
+                continue  # one dead board must not stop the others
+            jobs = payload.get("jobs") if isinstance(payload, dict) else payload
+            if not isinstance(jobs, list):
+                continue
+            for raw in jobs:
+                posting = _normalise_board_posting(provider, slug, raw, country_code)
+                if posting is None:
+                    continue
+                if not title_matches(posting.title, query):
+                    continue
+                postings.append(posting)
+            if len(postings) >= limit * 3:
+                break
+        postings.sort(key=lambda p: -relevance(p.title, query))
+        return postings[:limit]
+
+
+def _normalise_board_posting(provider: str, slug: str, raw: dict, country_code: str) -> Posting | None:
+    """One board record -> one Posting. Returns None when it is not in the target country."""
+    if provider == "greenhouse":
+        title = (raw.get("title") or "").strip()
+        place = ((raw.get("location") or {}).get("name") or "").strip()
+        description = strip_html(html.unescape(raw.get("content") or ""))
+        company = (raw.get("company_name") or slug).strip()
+        url = raw.get("absolute_url")
+        created = _date_from_iso(raw.get("updated_at"))
+        contract = None
+        job_id = f"gh-{slug}-{raw.get('id')}"
+    elif provider == "lever":
+        title = (raw.get("text") or "").strip()
+        categories = raw.get("categories") or {}
+        place = (categories.get("location") or "").strip()
+        description = (raw.get("descriptionPlain") or strip_html(raw.get("description") or "")).strip()
+        company = slug.capitalize()
+        url = raw.get("hostedUrl")
+        created = _date_from_epoch(int(raw["createdAt"]) // 1000) if str(raw.get("createdAt") or "").isdigit() else None
+        contract = categories.get("commitment")
+        job_id = f"lever-{slug}-{raw.get('id')}"
+    elif provider == "ashby":
+        title = (raw.get("title") or "").strip()
+        secondary = raw.get("secondaryLocations") or []
+        places = [str(raw.get("location") or "")] + [
+            str(item.get("location") or item) for item in secondary if item
+        ]
+        place = ", ".join(p for p in places if p).strip(", ")
+        description = (raw.get("descriptionPlain") or strip_html(raw.get("descriptionHtml") or "")).strip()
+        company = slug.capitalize()
+        url = raw.get("jobUrl")
+        created = _date_from_iso(raw.get("publishedAt"))
+        contract = raw.get("employmentType")
+        job_id = f"ashby-{slug}-{raw.get('id')}"
+    else:  # pragma: no cover - unknown provider
+        return None
+
+    if not title:
+        return None
+    if not eligible_for_country(place, country_code):
+        return None
+    return Posting(
+        id=job_id,
+        source="company-boards",
+        title=title,
+        company=company,
+        location=place or "Unspecified",
+        description=description,
+        url=url,
+        created_at=created,
+        contract_time=contract,
+        salary_text=description if parse_pay_text(description[:4000], COUNTRY_CURRENCY.get(country_code, Currency.USD)) else None,
+    )
 
 
 # ---------------------------------------------------------------------------
