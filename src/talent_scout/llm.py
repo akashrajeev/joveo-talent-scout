@@ -270,6 +270,11 @@ class ScoutLLM:
         candidates: list[tuple[str, str, BaseChatModel, ModelBudget | None]] = [
             (p, m, c, b) for p, m, c, b in ordered
         ]
+        if not any(name == primary_model for _, name, _, _ in candidates):
+            # The pool could not be built (provider package missing, for example).
+            # The primary model must still be tried first, or a run would fail
+            # before it ever reached a model.
+            candidates.insert(0, (self.settings.llm_provider, primary_model, self.primary, None))
         fallback = self.fallback
         if fallback is not None:
             candidates.append(
