@@ -16,11 +16,26 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
 
+from . import models as scout_models
 from .brain import Brain
 from .config import Settings
 from .models import ScoutState
 from .nodes import Nodes
 from .store import JsonFileStore
+
+
+def allowed_checkpoint_types() -> list[tuple[str, str]]:
+    """Every model in this package, for the checkpointer's msgpack allow-list.
+
+    The checkpointer refuses to deserialise types it has not been told about, and
+    a blocked type silently drops state (a completed run would lose its brief).
+    Listing the package's own models keeps that strict without missing one.
+    """
+    return [
+        ("talent_scout.models", name)
+        for name, value in vars(scout_models).items()
+        if isinstance(value, type)
+    ]
 
 
 def build_graph(settings: Settings | None = None, *, store=None, brain: Brain | None = None, checkpointer=None):
@@ -71,17 +86,6 @@ def build_graph(settings: Settings | None = None, *, store=None, brain: Brain | 
 
     if checkpointer is None:
         checkpointer = MemorySaver(
-            serde=JsonPlusSerializer(
-                allowed_msgpack_modules=[
-                    ("talent_scout.models", "WorkMode"),
-                    ("talent_scout.models", "Currency"),
-                    ("talent_scout.models", "PayPeriod"),
-                    ("talent_scout.models", "HiringRequest"),
-                    ("talent_scout.models", "ClarifyingQuestion"),
-                    ("talent_scout.models", "SearchPlan"),
-                    ("talent_scout.models", "Posting"),
-                    ("talent_scout.models", "BatchSignals"),
-                ]
-            )
+            serde=JsonPlusSerializer(allowed_msgpack_modules=allowed_checkpoint_types())
         )
     return graph.compile(checkpointer=checkpointer, store=store)
