@@ -307,8 +307,12 @@ docs/            write-up, demo script, screenshots
 - **The Docker image has not been built.** Docker was not available in the build environment. The
   requirements file was verified by installing it into a clean virtualenv, and the app was run under
   uvicorn on port 7860 exactly as the image does.
-- **Free-tier pacing costs wall clock.** A run of 15 to 20 postings takes about a minute on Groq's
-  8,000 tokens/minute tier, and most of that is waiting for the token window rather than thinking.
+- **The free tier's binding limit is daily, not per minute.** Each Groq model allows 200,000 tokens a
+  day; the batch pool of three models gives 600,000. A 40-posting run costs 15,000 to 20,000 tokens, so
+  roughly 30 to 40 runs a day across the pool, and fewer after a day of testing. Late in a heavy day the
+  primary model's daily cap is spent, stages fail over to the other models, and a run takes longer: the
+  recorded runs range from 195s to 478s, most of it waiting rather than thinking. `FETCH_LIMIT` is the
+  knob that trades corpus size for speed, and the per-minute window is `TPM_LIMIT`.
 - **Pay disclosure is thin outside the US.** Most Indian postings in the sampled sources state no
   salary, so a Bangalore brief often reports a disclosure share of a few percent and declines to quote
   a band. That is the data, not a gap in the agent, and the brief says so.

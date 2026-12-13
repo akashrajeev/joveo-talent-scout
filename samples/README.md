@@ -6,9 +6,13 @@ Himalayas and Arbeitnow) and real model prose from Groq `openai/gpt-oss-120b`. E
 
 | Folder | Request | Real figures from the run |
 |---|---|---|
-| `clear_request_data_analyst_bangalore` | "Data Analyst, Bangalore" | 31 postings, 2 batches, 195s, no clarifying pause. Batch extraction routed across models (batch 0 to qwen/qwen3.8-27b, batch 1 to openai/gpt-oss-20b) because gpt-oss-120b had hit its daily token cap from earlier testing; the reroute is in the run notes. Band refused: too few postings stated pay. Competitive (`crowded_market`). Skills: Data visualisation, Python, SQL, ETL, SAS. |
-| `ambiguous_request_engineer_texas` | "Engineer, Texas" | Paused with two questions ("Which engineering discipline", "Which city in Texas"), resumed on the same thread to "Software Engineer, Austin, Texas, United States". 40 postings, 2 batches, 302s. Served adzuna 23, company-boards 50, arbeitnow 38, himalayas 2. Band $165,538 to $232,552, labelled as the board's estimates. Competitive (`crowded_market`). Skills: Java 40%, JavaScript 22%, CI/CD 15%, SQL 12%, Git 10%, extractable from 16 of 40 postings. Two provider retries recorded. |
-| `plan_review_edited_plan` | "Data Analyst, Bangalore" with the plan pause on | Plan approved after edit; the first fetch came back thin, so the broaden loop widened it to 60 days and 27 postings, which the run notes show. 2 batches, 478s, ten provider retries (rate limits) recorded. Band refused. Competitive. Skills: Data visualisation 15%, Python 15%, SQL 15%, ETL 7%, Spark 7%, extractable from 4 of 27 postings. |
+| `clear_request_data_analyst_bangalore` | "Data Analyst, Bangalore" | 31 postings, 2 batches, 195s, no clarifying pause. Served adzuna 11, arbeitnow 15, jobicy 1, company-boards 1. Batch routing recorded: batch 0 to qwen/qwen3.8-27b, batch 1 to openai/gpt-oss-20b, because gpt-oss-120b had hit its daily token cap from earlier testing. 8 provider retries. Band refused: too few postings stated pay. Competitive (`crowded_market`). Skills: Data visualisation, Python, SQL, ETL, SAS, extractable from 4 of 31 postings. |
+| `ambiguous_request_engineer_texas` | "Engineer, Texas" | Paused with two questions ("Which engineering discipline", "Which city in Texas"), resumed on the same thread to "Software Engineer, Austin, Texas, United States". 40 postings, 2 batches, 302s. Served adzuna 23, company-boards 50, arbeitnow 38, himalayas 2. Band $165,538 to $232,552, labelled as the board's estimates. Competitive (`crowded_market`). Skills: Java, JavaScript, CI/CD, SQL, Git, extractable from 16 of 40 postings. 2 retries. |
+| `plan_review_edited_plan` | "Data Analyst, Bangalore" with the plan pause on | Plan approved after edit; the first fetch came back thin, so the broaden loop widened it to 60 days and 27 postings, which the run notes show. 2 batches, 478s, 10 provider retries recorded. Band refused. Competitive. Skills: Data visualisation, Python, SQL, ETL, Spark, extractable from 4 of 27 postings. |
+
+The first and third runs predate the model pool: their run notes show no per-batch routing. The second
+was recorded after the pool landed, so it shows routing. `scripts/record_samples.sh` re-records all
+three with the current code, which is the way to get a consistent set.
 
 Reproduce them:
 
@@ -47,7 +51,12 @@ snippets, so there is little to extract; the number is honest about the text, no
 
 These recordings use the product defaults, `FETCH_LIMIT=40` and `MIN_POSTINGS=15`, so the corpus is the
 one the agent would build in normal use. Batch extraction is dispatched across a pool of Groq models
-(`LLM_BATCH_MODELS`), each with its own token window, and every batch's model is named in the run notes. Runs take three to eight minutes on Groq's free tier, and most
+(`LLM_BATCH_MODELS`), each with its own token window, and every batch's model is named in the run notes.
+
+Run times of three to eight minutes are the free tier, not the agent: a 40-posting corpus needs two to
+four batches, and the binding limit is 200,000 tokens per day per model rather than tokens per minute.
+Late in a heavy day the primary model's daily cap is spent, stages fail over to the other models, and a
+run takes longer. `FETCH_LIMIT` trades corpus size for speed. Runs take three to eight minutes on Groq's free tier, and most
 of that is waiting for the 8,000 tokens/minute window; the waits and any rate-limit retries are printed
 in each brief's run notes.
 

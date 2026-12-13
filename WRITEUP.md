@@ -74,9 +74,12 @@ These are the ones I know about, not a theoretical list.
   only 5 of 39 and 4 of 27 with extractable skills, while Austin reached 16 of 40. The difference is the
   corpus, not the pipeline: Indian data-analyst listings on these free sources are mostly short Adzuna
   snippets. Raising the posting count does not fix it.
-- **Free-tier pacing dominates wall clock.** A 15-posting run takes about a minute on Groq's 8,000
-  tokens/minute tier and the ambiguous run about two, most of it waiting for the token window rather
-  than thinking.
+- **Free-tier pacing dominates wall clock, and the binding limit is daily, not per minute.** Each Groq
+  model allows 200,000 tokens a day; the pool of three gives 600,000. A 40-posting run costs 15,000 to
+  20,000, so 30 to 40 runs a day across the pool, fewer after a day of testing. Once the primary model's
+  daily cap is spent, stages fail over to the other models and a run takes longer: the recorded runs
+  range from 195s to 478s, and most of that is waiting, not thinking. `FETCH_LIMIT` is the knob that
+  trades corpus size for speed.
 
 ## What's next
 
