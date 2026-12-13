@@ -187,3 +187,15 @@ def test_batches_are_sized_by_tokens_not_just_count(settings):
     wide.source = lambda: _StubSource(postings)
     view_wide, _ = run_to_completion(wide, "Data Analyst, Bangalore")
     assert view_wide.brief.run_notes.batches == 1, "a generous budget should keep one batch"
+
+
+def test_each_run_gets_its_own_graph(service):
+    """A run owns its graph, so one run's retries and waits cannot land in another's notes."""
+    first = service.start("Data Analyst, Bangalore")
+    second = service.start("Data Analyst, Bangalore")
+
+    assert first.thread_id != second.thread_id
+    assert service._runs[first.thread_id] is not service._runs[second.thread_id]
+    # Each thread still resolves to its own graph, so both can be resumed.
+    assert service._find(first.thread_id)[0] is service._runs[first.thread_id]
+    assert service._find(second.thread_id)[0] is service._runs[second.thread_id]

@@ -9,6 +9,7 @@ path serves the CLI, the tests and the browser.
 from __future__ import annotations
 
 import uuid
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -63,25 +64,40 @@ class RunView:
         return payload
 
 
+# A finished run is kept so its brief can still be read or downloaded, but the
+# process should not grow without limit while it serves a demo.
+MAX_RETAINED_RUNS = 200
+
+
 class ScoutService:
     def __init__(self, settings: Settings | None = None, store=None):
         self.settings = settings or Settings.from_env()
         self.store = store if store is not None else JsonFileStore(self.settings.store_path)
-        self._graphs: dict[bool, Any] = {}
+        # One compiled graph per run, keyed by thread id. A graph owns its
+        # checkpointer and its Brain, and the Brain keeps per-run bookkeeping
+        # (retries, degradations, pacing waits) in plain lists. Sharing one graph
+        # between runs would let two concurrent runs write into each other's notes,
+        # so every run gets its own.
+        self._runs: OrderedDict[str, Any] = OrderedDict()
 
     # -- graphs ------------------------------------------------------------
-    def graph(self, review_plan: bool):
-        if review_plan not in self._graphs:
-            settings = Settings(**{**self.settings.__dict__, "review_plan": review_plan})
-            self._graphs[review_plan] = build_graph(settings, store=self.store)
-        return self._graphs[review_plan]
+    def _build(self, review_plan: bool):
+        settings = Settings(**{**self.settings.__dict__, "review_plan": review_plan})
+        return build_graph(settings, store=self.store)
+
+    def _remember(self, thread_id: str, graph) -> None:
+        self._runs[thread_id] = graph
+        self._runs.move_to_end(thread_id)
+        while len(self._runs) > MAX_RETAINED_RUNS:
+            self._runs.popitem(last=False)
 
     def _find(self, thread_id: str):
-        config = {"configurable": {"thread_id": thread_id}}
-        for review_plan, graph in self._graphs.items():
-            snapshot = graph.get_state(config)
-            if snapshot and snapshot.values:
-                return review_plan, graph, snapshot
+        graph = self._runs.get(thread_id)
+        if graph is None:
+            return None
+        snapshot = graph.get_state({"configurable": {"thread_id": thread_id}})
+        if snapshot and snapshot.values:
+            return graph, snapshot
         return None
 
     # -- source ------------------------------------------------------------
@@ -143,7 +159,8 @@ class ScoutService:
     def start(self, request_text: str, *, user_id: str = "local", review_plan: bool | None = None) -> RunView:
         review_plan = self.settings.review_plan if review_plan is None else review_plan
         thread_id = uuid.uuid4().hex[:12]
-        graph = self.graph(review_plan)
+        graph = self._build(review_plan)
+        self._remember(thread_id, graph)
         try:
             activate_source(self.source())
             result = graph.invoke(
@@ -160,29 +177,29 @@ class ScoutService:
             )
         except Exception as exc:  # a broken run must return an error, not a stack trace
             return RunView(thread_id=thread_id, status="error", error=f"{type(exc).__name__}: {exc}")
-        return self._view(thread_id, result, graph)
+        return self._view(thread_id, result)
 
     def resume(self, thread_id: str, resume_value: Any) -> RunView:
         found = self._find(thread_id)
         if found is None:
             return RunView(thread_id=thread_id, status="error", error="unknown thread_id")
-        _, graph, _ = found
+        graph, _ = found
         try:
             activate_source(self.source())
             result = graph.invoke(Command(resume=resume_value), {"configurable": {"thread_id": thread_id}})
         except Exception as exc:
             return RunView(thread_id=thread_id, status="error", error=f"{type(exc).__name__}: {exc}")
-        return self._view(thread_id, result, graph)
+        return self._view(thread_id, result)
 
     def state(self, thread_id: str) -> RunView | None:
         found = self._find(thread_id)
         if found is None:
             return None
-        _, graph, snapshot = found
-        return self._view(thread_id, dict(snapshot.values), graph)
+        _, snapshot = found
+        return self._view(thread_id, dict(snapshot.values))
 
     @staticmethod
-    def _view(thread_id: str, result: dict[str, Any], graph) -> RunView:
+    def _view(thread_id: str, result: dict[str, Any]) -> RunView:
         interrupts = result.get("__interrupt__") or []
         if interrupts:
             payload = interrupts[0].value if hasattr(interrupts[0], "value") else interrupts[0]
