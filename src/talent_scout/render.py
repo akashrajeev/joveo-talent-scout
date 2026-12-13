@@ -85,6 +85,8 @@ def brief_to_markdown(brief: Brief) -> str:
             lines.append("- Sources skipped: " + "; ".join(f"{k}: {v}" for k, v in skipped.items()))
         if notes.sources.get("cache_hits"):
             lines.append(f"- Cached responses reused: {notes.sources['cache_hits']}")
+    if notes.batch_routing:
+        lines.append("- Batch routing: " + "; ".join(notes.batch_routing))
     lines.append(
         f"- Postings fetched: {notes.postings_fetched}; after dedupe: {notes.postings_after_dedupe}; "
         f"duplicates removed: {notes.duplicates_removed}; fetch attempts: {notes.fetch_attempts}"

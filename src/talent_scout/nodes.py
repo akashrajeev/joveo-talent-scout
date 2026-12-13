@@ -460,6 +460,9 @@ class Nodes:
             postings_after_dedupe=len(postings),
             duplicates_removed=state.get("duplicates_removed", 0),
             batches=len(batch_results),
+            batch_routing=[
+                f"batch {batch.batch_index}: {batch.model}" for batch in batch_results if batch.model
+            ],
             fetch_attempts=state.get("fetch_attempts", 0),
             broaden_notes=state.get("broaden_notes", []),
             assumptions=assumptions,

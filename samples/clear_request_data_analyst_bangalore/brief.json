@@ -1,79 +1,79 @@
 {
   "role_title": "Data Analyst",
-  "location": "Bangalore",
-  "generated_at": "2026-12-13T04:41:57.110200Z",
-  "currency": "INR",
-  "postings_analysed": 39,
-  "summary": "There are 39 relevant Data Analyst postings in Bangalore, posted by 27 distinct employers, indicating a sizeable pool of opportunities. All postings are recent, with the newest on 2026-12-12, so the market is actively hiring.",
+  "location": "Bangalore, Karnataka, India",
+  "generated_at": "2026-12-13T05:06:38.022992Z",
+  "currency": "USD",
+  "postings_analysed": 31,
+  "summary": "31 postings for Data Analyst in Bangalore, Karnataka, India were analysed, showing a high volume of demand. This level of activity indicates that many employers are actively seeking candidates, so a competitive advert is required to stand out.",
   "insights": [
     {
       "id": "demand_volume",
       "dimension": "demand",
-      "text": "39 relevant postings for Data Analyst in Bangalore, posted by 27 distinct employers.",
+      "text": "31 relevant postings for Data Analyst in Bangalore, Karnataka, India, posted by 23 distinct employers.",
       "confidence": "High",
-      "evidence_count": 39,
+      "evidence_count": 31,
       "agreement": 1.0,
-      "confidence_reason": "39 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
+      "confidence_reason": "31 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
     },
     {
       "id": "demand_recency",
       "dimension": "demand",
-      "text": "39 of 39 postings (100%) were created in the last 14 days, so the market is active.",
+      "text": "31 of 31 postings (100%) were created in the last 14 days, so the market is active.",
       "confidence": "High",
-      "evidence_count": 39,
+      "evidence_count": 31,
       "agreement": 1.0,
-      "confidence_reason": "39 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
+      "confidence_reason": "31 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
     },
     {
       "id": "demand_employers",
       "dimension": "demand",
-      "text": "The three largest hirers (capco (8), Cisco (2), BlackRock (2)) account for 31% of postings across 27 employers.",
+      "text": "The three largest hirers (capco (8), Cisco (2), Stripe (1)) account for 36% of postings across 23 employers.",
       "confidence": "Low",
-      "evidence_count": 39,
-      "agreement": 0.308,
-      "confidence_reason": "39 postings, 31% consistency: below the Medium threshold, directional only"
+      "evidence_count": 31,
+      "agreement": 0.355,
+      "confidence_reason": "31 postings, 36% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "compensation_band",
       "dimension": "compensation",
-      "text": "Too few postings stated pay to quote a band; the brief recommends a band only when at least 4 postings disclose it (found 1).",
+      "text": "Too few postings stated pay to quote a band; the brief recommends a band only when at least 4 postings disclose it (found 2).",
       "confidence": "Low",
-      "evidence_count": 1,
+      "evidence_count": 2,
       "agreement": 0.0,
-      "confidence_reason": "1 postings, 0% consistency: below the Medium threshold, directional only"
+      "confidence_reason": "2 postings, 0% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "compensation_disclosure",
       "dimension": "compensation",
-      "text": "1 of 39 postings (3%) state pay; 0 carry only an estimate by the job board.",
+      "text": "2 of 31 postings (6%) state pay; 0 carry only an estimate by the job board.",
       "confidence": "Low",
-      "evidence_count": 39,
-      "agreement": 0.026,
-      "confidence_reason": "39 postings, 3% consistency: below the Medium threshold, directional only"
+      "evidence_count": 31,
+      "agreement": 0.065,
+      "confidence_reason": "31 postings, 6% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_top",
       "dimension": "skills",
-      "text": "Most requested skills: SQL (13%), Data visualisation (10%), Python (10%), ETL (5%), Power BI (5%), counted once per posting across 39 postings.",
+      "text": "Most requested skills: Data visualisation (13%), Python (13%), SQL (13%), ETL (6%), SAS (6%), counted once per posting across 31 postings.",
       "confidence": "Low",
-      "evidence_count": 5,
-      "agreement": 0.128,
-      "confidence_reason": "5 postings, 13% consistency: below the Medium threshold, directional only"
+      "evidence_count": 4,
+      "agreement": 0.129,
+      "confidence_reason": "4 postings, 13% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_differentiators",
       "dimension": "skills",
-      "text": "Skills that separate candidates without being universal: SQL (13%), Data visualisation (10%), Python (10%).",
+      "text": "Skills that separate candidates without being universal: Data visualisation (13%), Python (13%), SQL (13%).",
       "confidence": "Low",
-      "evidence_count": 39,
-      "agreement": 0.111,
-      "confidence_reason": "39 postings, 11% consistency: below the Medium threshold, directional only"
+      "evidence_count": 31,
+      "agreement": 0.129,
+      "confidence_reason": "31 postings, 13% consistency: below the Medium threshold, directional only"
     }
   ],
   "recommendations": {
-    "job_title": "Data Analyst – Bangalore; use the standard title to match the majority of postings.",
+    "job_title": "Data Analyst – because it matches the role and location exactly.",
     "salary_band": {
-      "currency": "INR",
+      "currency": "USD",
       "period": "year",
       "low": null,
       "high": null,
@@ -81,24 +81,24 @@
       "note": "No band recommended: neither employers nor the job board supplied enough pay data."
     },
     "skills_to_lead": [
-      "SQL",
       "Data visualisation",
       "Python",
+      "SQL",
       "ETL",
-      "Power BI"
+      "SAS"
     ],
-    "rationale": "The band reflects the only disclosed figure, and the skill list mirrors the most frequently mentioned requirements. This aligns the advert with market expectations."
+    "rationale": "The band is suggested only when at least 4 postings disclose pay, which is not the case here. The selected skills are the most frequently requested and provide differentiation."
   },
   "hiring_outlook": {
     "outlook": "Competitive",
-    "reason": "39 postings from 27 employers means many buyers chasing the same profile, so a standard advert will not stand out.",
+    "reason": "31 postings from 23 employers means many buyers chasing the same profile, so a standard advert will not stand out.",
     "rule": "crowded_market (n >= 25 and employers >= 10)"
   },
   "run_notes": {
     "source_mode": "multi",
     "sources": {
       "served": {
-        "adzuna": 14,
+        "adzuna": 11,
         "company-boards": 1,
         "remotive": 0,
         "jobicy": 1,
@@ -106,30 +106,90 @@
         "arbeitnow": 15
       },
       "skipped": {},
-      "cache_hits": 54,
+      "cache_hits": 51,
       "remote_first": false
     },
     "llm_provider": "model",
     "llm_model": "openai/gpt-oss-120b",
     "questions_asked": [],
     "answers_given": [],
-    "postings_fetched": 39,
-    "postings_after_dedupe": 39,
+    "postings_fetched": 31,
+    "postings_after_dedupe": 31,
     "duplicates_removed": 0,
     "batches": 2,
+    "batch_routing": [
+      "batch 0: groq:qwen/qwen3.8-27b",
+      "batch 1: groq:openai/gpt-oss-20b"
+    ],
     "fetch_attempts": 1,
     "broaden_notes": [],
     "assumptions": [
-      "pacing: waited 117s for the 8000 tokens/minute window (5521 tokens requested)",
-      "pacing: waited 57s for the 8000 tokens/minute window (3708 tokens requested)",
-      "pacing: waited 57s for the 8000 tokens/minute window (2538 tokens requested)"
+      "tool_call: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day ; deterministic fallback used",
+      "pacing: waited 60s for qwen/qwen3.8-27b's 8000 tokens/minute window"
     ],
     "api_errors": [],
-    "model_retries": [],
+    "model_retries": [
+      {
+        "stage": "intake",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 1,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199290, Requested 1179. Please try again in 3m22.607999999s. Need more tok (retrying after 60.0s)"
+      },
+      {
+        "stage": "intake",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 2,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199151, Requested 1005. Please try again in 1m7.391999999s. Need more toke (retrying after 60.0s)"
+      },
+      {
+        "stage": "intake",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "attempt": 1,
+        "error": "BadRequestError: Error code: 400 - {'error': {'message': 'Tool call validation failed: tool call validation failed: parameters for tool IntakeResult did not match schema: errors: [`/request/ambiguity_notes`: expected array, but got null]', 'type': 'invalid_request_error', 'code': 'tool_use_failed',  (retrying after 0.5s)"
+      },
+      {
+        "stage": "intake",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "attempt": 2,
+        "error": "ValueError: unparseable structured output: Unknown tool type: 'functions.IntakeResult'. Available tools: IntakeResult\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE  (retrying after 1.0s)"
+      },
+      {
+        "stage": "analyse_batch_1",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 1,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199513, Requested 1878. Please try again in 10m0.912s. Need more tokens? U (rerouted to another model)"
+      },
+      {
+        "stage": "analyse_batch_1",
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "attempt": 1,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': \"Request too large for model `qwen/qwen3.8-27b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 2207. The request's expected output tokens exceed the enforced l (rerouted to another model)"
+      },
+      {
+        "stage": "narrative",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 1,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199372, Requested 2681. Please try again in 14m46.896s. Need more tokens?  (retrying after 60.0s)"
+      },
+      {
+        "stage": "narrative",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 2,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199233, Requested 2780. Please try again in 14m29.616s. Need more tokens?  (retrying after 60.0s)"
+      }
+    ],
     "preferences_used": {},
     "preferences_saved": {
-      "currency": "INR",
-      "default_location": "Bangalore",
+      "currency": "USD",
+      "default_location": "Bangalore, Karnataka, India",
       "run_count": 1
     },
     "plan": {
@@ -139,13 +199,13 @@
         "BI Analyst",
         "Analytics Associate"
       ],
-      "location": "Bangalore",
-      "country_code": "IN",
+      "location": "Bangalore, Karnataka, India",
+      "country_code": "in",
       "days_back": 30,
       "target_postings": 50,
-      "rationale": "These titles cover common synonyms for data analysis roles recruiters use while staying specific to the requested function.",
+      "rationale": "These titles capture common synonyms for data analysis roles recruiters use while staying specific to the requested position.",
       "broaden_level": 0
     },
-    "duration_seconds": 180.94
+    "duration_seconds": 194.88
   }
 }

@@ -25,7 +25,7 @@ from pydantic import BaseModel
 from .config import Settings
 from .models import ModelRetry
 from .prompts import BRIEF_REPAIR_SYSTEM
-from .ratelimit import TokenWindow, estimate_tokens
+from .ratelimit import ModelBudget, TokenWindow, estimate_tokens
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -116,6 +116,36 @@ class ScoutLLM:
         # 429s that a slightly smaller local budget avoids.
         self.limiter = TokenWindow(max(1000, settings.tpm_limit - 500), settings.tpm_window_seconds)
         self.pacing: list[str] = []
+        self.last_model: str = ""
+        self.batch_routing: list[str] = []
+        self._slots: list[tuple[str, str, BaseChatModel, ModelBudget]] | None = None
+
+    # -- model pool --------------------------------------------------------
+    def slots(self) -> list[tuple[str, str, BaseChatModel, ModelBudget]]:
+        """One slot per model, each with its own token window.
+
+        Groq's rate limits are per model, so dispatching batches across models is
+        throughput on the same free tier: three windows instead of one.
+        """
+        if self._slots is not None:
+            return self._slots
+        names = [m.strip() for m in (self.settings.llm_batch_models or "").split(",") if m.strip()]
+        if not names:
+            names = [self.settings.llm_model]
+        slots = []
+        for name in names:
+            try:
+                client = _build_chat_model(self.settings.llm_provider, name, self.settings.llm_temperature)
+            except ModelUnavailable:
+                continue
+            budget = ModelBudget(name, max(1000, self.settings.tpm_limit - 500), self.settings.tpm_window_seconds)
+            slots.append((self.settings.llm_provider, name, client, budget))
+        self._slots = slots
+        return slots
+
+    def drain_batch_routing(self) -> list[str]:
+        out, self.batch_routing = self.batch_routing, []
+        return out
 
     # -- pacing ------------------------------------------------------------
     def pace(self, texts: list[str], output_tokens: int = 600) -> float:
@@ -171,6 +201,11 @@ class ScoutLLM:
         return out
 
     @staticmethod
+    def _is_rate_limit(exc: Exception) -> bool:
+        text = f"{type(exc).__name__}: {exc}".lower()
+        return "ratelimit" in text.replace("_", "") or "429" in text or "rate limit" in text
+
+    @staticmethod
     def _backoff_seconds(exc: Exception, attempt: int) -> float:
         """Rate limits get a real wait; other failures get a short one."""
         text = f"{type(exc).__name__}: {exc}".lower()
@@ -210,6 +245,7 @@ class ScoutLLM:
         user: str,
         *,
         stage: str,
+        pool: bool = False,
     ) -> StructuredResult:
         """Ask for ``schema`` back, retrying, then falling back to the second model.
 
@@ -217,43 +253,79 @@ class ScoutLLM:
         model produced usable output. Callers decide how to degrade; none of them
         crash the run.
         """
-        attempts: list[tuple[str, str, BaseChatModel]] = [(self.settings.llm_provider, self.settings.llm_model, self.primary)]
+        # Candidates, in the order they will be tried. The pool gives every stage
+        # somewhere to go when a model hits a limit: batch work starts with the
+        # model holding the most budget, everything else starts with the primary
+        # model so prose quality is predictable, then falls back across the pool
+        # and finally to the configured fallback provider. A 429 therefore reroutes
+        # instead of degrading a run to rule-based prose.
+        slots = self.slots()
+        primary_model = self.settings.llm_model
+        if pool:
+            ordered = sorted(slots, key=lambda slot: -slot[3].headroom())
+        else:
+            head = [slot for slot in slots if slot[1] == primary_model]
+            tail = sorted([slot for slot in slots if slot[1] != primary_model], key=lambda slot: -slot[3].headroom())
+            ordered = head + tail
+        candidates: list[tuple[str, str, BaseChatModel, ModelBudget | None]] = [
+            (p, m, c, b) for p, m, c, b in ordered
+        ]
         fallback = self.fallback
         if fallback is not None:
-            attempts.append(
+            candidates.append(
                 (
                     self.settings.llm_fallback_provider,
                     self.settings.llm_fallback_model or self.settings.llm_model,
                     fallback,
+                    None,
                 )
             )
 
         retries: list[ModelRetry] = []
         last_error: str = "no attempt made"
-        for provider, model_name, model in attempts:
+        for provider, model_name, model, budget in candidates:
             for attempt in range(1, self.settings.llm_attempts_per_model + 1):
                 messages: list[BaseMessage] = [SystemMessage(content=system), HumanMessage(content=user)]
                 if attempt > 1:
                     messages.append(HumanMessage(content=f"{BRIEF_REPAIR_SYSTEM}\n\nPrevious error: {last_error}"))
-                self.pace([m.content if isinstance(m.content, str) else str(m.content) for m in messages])
+                texts = [m.content if isinstance(m.content, str) else str(m.content) for m in messages]
+                needed = sum(estimate_tokens(t) for t in texts) + 600
+                waited = budget.reserve(needed) if budget is not None else self.pace(texts)
+                if budget is not None and waited >= 0.5:
+                    self.pacing.append(
+                        f"waited {waited:.0f}s for {model_name}'s {self.settings.tpm_limit} tokens/minute window"
+                    )
                 try:
                     value = self._invoke_structured(model, schema, messages)
                     self.retries.extend(retries)
-                    return StructuredResult(value=value, retries=retries, model_used=f"{provider}:{model_name}")
+                    self.last_model = f"{provider}:{model_name}"
+                    if pool:
+                        self.batch_routing.append(f"{stage} -> {model_name}")
+                    return StructuredResult(value=value, retries=retries, model_used=self.last_model)
                 except Exception as exc:  # malformed output, rate limit, timeout
+                    rate_limited = self._is_rate_limit(exc)
                     delay = self._backoff_seconds(exc, attempt)
                     last_error = f"{type(exc).__name__}: {exc}"[:300]
-                    record = ModelRetry(
-                        stage=stage,
-                        provider=provider,
-                        model=model_name,
-                        attempt=attempt,
-                        error=f"{last_error} (retrying after {delay:.1f}s)" if delay else last_error,
+                    retries.append(
+                        ModelRetry(
+                            stage=stage,
+                            provider=provider,
+                            model=model_name,
+                            attempt=attempt,
+                            error=(
+                                f"{last_error} (rerouted to another model)"
+                                if rate_limited and pool
+                                else f"{last_error} (retrying after {delay:.1f}s)"
+                            ),
+                        )
                     )
-                    retries.append(record)
+                    if rate_limited and budget is not None and pool:
+                        # Put this model in cooldown and try the next one now, rather
+                        # than sleeping through its window.
+                        budget.cool(delay)
+                        break
                     if delay:
                         time.sleep(delay)
-        self.retries.extend(retries)
         raise StructuredOutputError(f"{stage}: no parseable output after {len(retries)} attempts", retries)
 
     @staticmethod

@@ -36,6 +36,7 @@ class Settings:
     llm_model: str = "openai/gpt-oss-120b"
     llm_fallback_provider: str = ""
     llm_fallback_model: str = ""
+    llm_batch_models: str = "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b"
     llm_base_url: str = ""
     llm_api_key: str = ""
     llm_temperature: float = 0.0
@@ -68,6 +69,7 @@ class Settings:
             llm_model=_str("LLM_MODEL", "openai/gpt-oss-120b"),
             llm_fallback_provider=_str("LLM_FALLBACK_PROVIDER").lower(),
             llm_fallback_model=_str("LLM_FALLBACK_MODEL"),
+            llm_batch_models=_str("LLM_BATCH_MODELS", "openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b"),
             llm_base_url=_str("LLM_BASE_URL"),
             llm_api_key=_str("LLM_API_KEY"),
             jobs_source=_str("JOBS_SOURCE", "adzuna").lower(),

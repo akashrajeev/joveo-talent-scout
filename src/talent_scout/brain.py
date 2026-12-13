@@ -74,12 +74,12 @@ class Brain:
         if message not in self.degradations:
             self.degradations.append(message)
 
-    def _structured(self, schema, system: str, user: str, stage: str):
+    def _structured(self, schema, system: str, user: str, stage: str, pool: bool = False):
         """Return parsed output, or None when the model could not deliver."""
         if self.llm is None:
             return None
         try:
-            result = self.llm.structured(schema, system, user, stage=stage)
+            result = self.llm.structured(schema, system, user, stage=stage, pool=pool)
             self.retries.extend(self.llm.drain_retries())
             return result.value
         except StructuredOutputError as exc:
@@ -200,7 +200,9 @@ class Brain:
             SIGNALS_SYSTEM,
             json.dumps({"batch_index": batch_index, "postings": compact}, ensure_ascii=False),
             f"analyse_batch_{batch_index}",
+            pool=True,
         )
+        model_used = self.llm.last_model if self.llm is not None else "offline-rules"
         if isinstance(parsed, BatchSignals) and parsed.postings:
             known = {p.id for p in postings}
             signals = [s for s in parsed.postings if s.posting_id in known]
@@ -220,10 +222,12 @@ class Brain:
                 signal.skills = merged
             parsed.postings = signals
             parsed.batch_index = batch_index
+            parsed.model = model_used
             return parsed
 
         fallback = BatchSignals(
             batch_index=batch_index,
+            model=model_used,
             postings=[offline.signals(p) for p in postings],
             notes=["extracted with offline rules"],
         )

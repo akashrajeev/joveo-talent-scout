@@ -189,6 +189,7 @@ class BatchSignals(BaseModel):
     """Structured output of one analysis batch."""
 
     batch_index: int = 0
+    model: str = Field(default="", description="Which model extracted this batch")
     postings: list[PostingSignal] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
 
@@ -306,6 +307,7 @@ class RunNotes(BaseModel):
     postings_after_dedupe: int = 0
     duplicates_removed: int = 0
     batches: int = 0
+    batch_routing: list[str] = Field(default_factory=list)
     fetch_attempts: int = 0
     broaden_notes: list[str] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)

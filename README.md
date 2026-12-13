@@ -104,7 +104,13 @@ live and how to reproduce the rest.
 ## Free-tier shaping (Groq: 8,000 tokens/minute)
 
 Batches are sized by estimated tokens, not by a fixed posting count, and calls are
-paced through a rolling one-minute window. A large corpus becomes more, smaller
+paced through a rolling one-minute window. Groq's limits are per model, so batch
+extraction is dispatched across a pool (`LLM_BATCH_MODELS`, default
+`openai/gpt-oss-120b,openai/gpt-oss-20b,qwen/qwen3.8-27b`): each batch goes to the
+model with the most budget left, and a 429 puts that model in cooldown and reroutes
+the work immediately instead of sleeping. The final brief synthesis stays on
+`LLM_MODEL` so prose quality is predictable. Every batch's model appears in the run
+notes. A large corpus becomes more, smaller
 batches that wait their turn; **no posting, insight or dimension is dropped to
 fit**. Every wait and every rate-limit retry appears in the brief's run notes.
 

@@ -29,6 +29,38 @@ def estimate_tokens(text: str) -> int:
     return max(1, len(text) // 4) + 4
 
 
+class ModelBudget:
+    """A token window plus a cooldown, for one model.
+
+    Groq's limits are per model, not per account, so several models can work at
+    once. A model that answers 429 is put in cooldown for the provider's stated
+    retry window and the run moves to another model instead of sleeping.
+    """
+
+    def __init__(self, model: str, tpm_limit: int, window_seconds: float = 60.0, *, sleep=time.sleep,
+                 clock=time.monotonic):
+        self.model = model
+        self.window = TokenWindow(tpm_limit, window_seconds, sleep=sleep, clock=clock)
+        self._clock = clock
+        self.cooldown_until = 0.0
+        self.requests = 0
+
+    def cooling(self) -> bool:
+        return self._clock() < self.cooldown_until
+
+    def headroom(self) -> int:
+        if self.cooling():
+            return 0
+        return max(0, self.window.limit - self.window.used())
+
+    def reserve(self, tokens: int) -> float:
+        self.requests += 1
+        return self.window.reserve(tokens)
+
+    def cool(self, seconds: float) -> None:
+        self.cooldown_until = max(self.cooldown_until, self._clock() + max(1.0, seconds))
+
+
 class TokenWindow:
     """A rolling token budget per minute, safe to share across parallel branches."""
 
@@ -48,6 +80,11 @@ class TokenWindow:
 
     def _used(self) -> int:
         return sum(tokens for _, tokens in self._events)
+
+    def used(self) -> int:
+        with self._lock:
+            self._prune(self._clock())
+            return self._used()
 
     def reserve(self, tokens: int) -> float:
         """Block until ``tokens`` fit in the window, then record them. Returns seconds waited."""
