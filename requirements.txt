@@ -1,0 +1,16 @@
+# Deployment requirements (Hugging Face Docker Space, or any host).
+# These are the exact versions this build was tested against.
+langgraph==1.2.25
+langchain==1.4.10
+langchain-core==1.7.7
+pydantic==2.14.4
+httpx==0.29.0
+python-dotenv==1.2.4
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+
+# Provider package: install the one you use. The app boots without any of them
+# in offline mode, which is the default for the deployed demo.
+# langchain-openai==0.3.2
+# langchain-anthropic==0.3.2
+# langchain-google-genai==2.0.9
