@@ -1,0 +1,629 @@
+{
+  "_note": "Synthetic fixture imitating an Adzuna search response. Not real job postings.",
+  "count": 31,
+  "query": "Software Engineer",
+  "location": "Austin, Texas, United States",
+  "country": "us",
+  "results": [
+    {
+      "id": "se0000",
+      "title": "Software Development Engineer",
+      "company": {
+        "display_name": "Brightline Systems"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Software Development Engineer - Brightline Systems, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with TypeScript, Git, Java, machine learning, AWS and Kubernetes. We care about clear written communication more than tool trivia. Base salary $95,000 - $125,000 per year plus equity.",
+      "created": "2026-12-02T07:26:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0000",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 95000.0,
+      "salary_max": 125000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0001",
+      "title": "Software Development Engineer",
+      "company": {
+        "display_name": "Atlassian"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "We are looking for a Software Development Engineer to join Atlassian in Austin, Texas. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Kafka, Kubernetes, Node.js, Go and Kubernetes. Experience with large datasets and a bias for shipping is a plus. Contract: $45 - $60 per hour, 6 month engagement.",
+      "created": "2026-11-26T05:41:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0001",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0002",
+      "title": "Software Engineer",
+      "company": {
+        "display_name": "Riverbed Labs"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Riverbed Labs is hiring a Software Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Docker, Python and Go. Experience with large datasets and a bias for shipping is a plus. Base salary $95,000 - $130,000 per year plus equity.",
+      "created": "2026-12-08T05:54:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0002",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 95000.0,
+      "salary_max": 130000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0003",
+      "title": "Software Development Engineer",
+      "company": {
+        "display_name": "Expedia Group"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "We are looking for a Software Development Engineer to join Expedia Group in Austin, Texas. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Python, CI/CD, AWS, Go, AWS and Docker. We care about clear written communication more than tool trivia. Contract: $55 - $70 per hour, 6 month engagement.",
+      "created": "2026-12-02T05:56:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0003",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0004",
+      "title": "Backend Engineer",
+      "company": {
+        "display_name": "IBM"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "We are looking for a Backend Engineer to join IBM in Austin, Texas. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with React, Java, TypeScript, LLM integration and AWS. Experience with large datasets and a bias for shipping is a plus. Base salary $90,000 - $115,000 per year plus equity.",
+      "created": "2026-11-21T05:46:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0004",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 90000.0,
+      "salary_max": 115000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0005",
+      "title": "Software Engineer II",
+      "company": {
+        "display_name": "IBM"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "We are looking for a Software Engineer II to join IBM in Austin, Texas. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with React, GCP, Python and TypeScript. You will partner with engineering and finance on shared metrics. Base salary $110,000 - $150,000 per year plus equity.",
+      "created": "2026-11-24T05:32:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0005",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 110000.0,
+      "salary_max": 150000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0006",
+      "title": "Full Stack Engineer",
+      "company": {
+        "display_name": "IBM"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Full Stack Engineer - IBM, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with TypeScript, TypeScript, Python, React, PostgreSQL and Git. We care about clear written communication more than tool trivia. Compensation: DOE, full benefits from day one.",
+      "created": "2026-12-05T05:57:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0006",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0007",
+      "title": "Software Engineer",
+      "company": {
+        "display_name": "Oracle"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Oracle is hiring a Software Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Java, machine learning, AWS, AWS, React and Kafka. Experience with large datasets and a bias for shipping is a plus. Base salary $95,000 - $125,000 per year plus equity.",
+      "created": "2026-12-06T08:27:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0007",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 95000.0,
+      "salary_max": 125000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0008",
+      "title": "Full Stack Engineer",
+      "company": {
+        "display_name": "Expedia Group"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Full Stack Engineer - Expedia Group, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with CI/CD, Kafka, AWS and Java. You will partner with engineering and finance on shared metrics.",
+      "created": "2026-11-21T07:29:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0008",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0009",
+      "title": "Software Engineer",
+      "company": {
+        "display_name": "Tesla"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Software Engineer - Tesla, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Java, LLM integration, Kafka and Go. Experience with large datasets and a bias for shipping is a plus. Compensation: DOE, full benefits from day one.",
+      "created": "2026-12-02T02:14:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0009",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0010",
+      "title": "Software Engineer",
+      "company": {
+        "display_name": "Atlassian"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "We are looking for a Software Engineer to join Atlassian in Austin, Texas. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with machine learning, Java, Python, Java, AWS and Node.js. You will partner with engineering and finance on shared metrics. Compensation: DOE, full benefits from day one.",
+      "created": "2026-11-28T08:32:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0010",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0011",
+      "title": "Software Development Engineer",
+      "company": {
+        "display_name": "Riverbed Labs"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "We are looking for a Software Development Engineer to join Riverbed Labs in Austin, Texas. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Python, AWS, React and CI/CD. You will partner with engineering and finance on shared metrics. Compensation: DOE, full benefits from day one.",
+      "created": "2026-11-24T05:29:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0011",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0012",
+      "title": "Full Stack Engineer",
+      "company": {
+        "display_name": "Saxon AI"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Saxon AI is hiring a Full Stack Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Python, CI/CD, GraphQL, Java and Git. You will partner with engineering and finance on shared metrics. Base salary $95,000 - $115,000 per year plus equity.",
+      "created": "2026-11-29T07:23:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0012",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 95000.0,
+      "salary_max": 115000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0013",
+      "title": "Backend Engineer",
+      "company": {
+        "display_name": "Nexus Freight"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Nexus Freight is hiring a Backend Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with LLM integration, Java, React, AWS and Node.js. We care about clear written communication more than tool trivia. Base salary $90,000 - $115,000 per year plus equity.",
+      "created": "2026-12-08T01:31:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0013",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 90000.0,
+      "salary_max": 115000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0014",
+      "title": "Backend Engineer",
+      "company": {
+        "display_name": "Whole Foods Market Tech"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Whole Foods Market Tech is hiring a Backend Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with React, GraphQL, TypeScript, React, Python, Docker and LLM integration. You will partner with engineering and finance on shared metrics. Base salary $135,000 - $165,000 per year plus equity.",
+      "created": "2026-12-11T06:38:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0014",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 135000.0,
+      "salary_max": 165000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0015",
+      "title": "Backend Engineer",
+      "company": {
+        "display_name": "Oracle"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Backend Engineer - Oracle, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with React, GCP, TypeScript, Spark and Kafka. We care about clear written communication more than tool trivia.",
+      "created": "2026-11-23T04:44:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0015",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0016",
+      "title": "Full Stack Engineer",
+      "company": {
+        "display_name": "Expedia Group"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Full Stack Engineer - Expedia Group, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with LLM integration, AWS, Java, TypeScript, Java, Go and Python. Experience with large datasets and a bias for shipping is a plus. Base salary $135,000 - $175,000 per year plus equity.",
+      "created": "2026-11-29T05:56:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0016",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 135000.0,
+      "salary_max": 175000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0017",
+      "title": "Full Stack Engineer",
+      "company": {
+        "display_name": "Oracle"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Oracle is hiring a Full Stack Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Git, GCP, Spark, Python, AWS, AWS and Python. Experience with large datasets and a bias for shipping is a plus.",
+      "created": "2026-12-08T05:41:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0017",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0018",
+      "title": "Full Stack Engineer",
+      "company": {
+        "display_name": "Atlassian"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Full Stack Engineer - Atlassian, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with TypeScript, Git, Docker, Python, React, Spark and PostgreSQL. You will partner with engineering and finance on shared metrics. Compensation: DOE, full benefits from day one.",
+      "created": "2026-12-04T05:45:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0018",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0019",
+      "title": "Software Development Engineer",
+      "company": {
+        "display_name": "IBM"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "We are looking for a Software Development Engineer to join IBM in Austin, Texas. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with LLM integration, Python and Java. We care about clear written communication more than tool trivia. Base salary $110,000 - $145,000 per year plus equity.",
+      "created": "2026-11-28T04:40:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0019",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 110000.0,
+      "salary_max": 145000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0020",
+      "title": "Platform Engineer",
+      "company": {
+        "display_name": "Indeed"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Platform Engineer - Indeed, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Python, PostgreSQL and TypeScript. We care about clear written communication more than tool trivia. Base salary $100,000 - $115,000 per year plus equity.",
+      "created": "2026-12-12T05:17:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0020",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 100000.0,
+      "salary_max": 115000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0021",
+      "title": "Backend Engineer",
+      "company": {
+        "display_name": "Indeed"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Indeed is hiring a Backend Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Docker, Spark, Java, CI/CD and AWS. Experience with large datasets and a bias for shipping is a plus.",
+      "created": "2026-12-09T02:40:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0021",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0022",
+      "title": "Senior Software Engineer",
+      "company": {
+        "display_name": "Atlassian"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Atlassian is hiring a Senior Software Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Go, PostgreSQL, Python and GraphQL. We care about clear written communication more than tool trivia. Contract: $55 - $70 per hour, 6 month engagement.",
+      "created": "2026-12-12T07:31:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0022",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0023",
+      "title": "Software Engineer",
+      "company": {
+        "display_name": "Dell Technologies"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Dell Technologies is hiring a Software Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with LLM integration, PostgreSQL, AWS and Java. Experience with large datasets and a bias for shipping is a plus. Compensation: DOE, full benefits from day one.",
+      "created": "2026-12-04T05:17:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0023",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0024",
+      "title": "Backend Engineer",
+      "company": {
+        "display_name": "Kestra Health"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Backend Engineer - Kestra Health, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with GCP, Go, machine learning, Kubernetes and Kubernetes. You will partner with engineering and finance on shared metrics. Base salary $110,000 - $140,000 per year plus equity.",
+      "created": "2026-11-21T04:17:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0024",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 110000.0,
+      "salary_max": 140000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0025",
+      "title": "Staff Software Engineer",
+      "company": {
+        "display_name": "Saxon AI"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Saxon AI is hiring a Staff Software Engineer for our Austin, Texas office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Kubernetes, Java, Go, CI/CD, Node.js, Python and React. You will partner with engineering and finance on shared metrics. Base salary $90,000 - $130,000 per year plus equity.",
+      "created": "2026-12-01T03:17:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0025",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 90000.0,
+      "salary_max": 130000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0026",
+      "title": "Software Engineer",
+      "company": {
+        "display_name": "Dell Technologies"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Software Engineer - Dell Technologies, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Kafka, GraphQL, machine learning, Go, Go and Kubernetes. You will partner with engineering and finance on shared metrics. Base salary $95,000 - $125,000 per year plus equity.",
+      "created": "2026-12-03T02:20:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0026",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 95000.0,
+      "salary_max": 125000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0027",
+      "title": "Backend Engineer",
+      "company": {
+        "display_name": "Whole Foods Market Tech"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "We are looking for a Backend Engineer to join Whole Foods Market Tech in Austin, Texas. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Python, machine learning, Node.js, LLM integration and Python. You will partner with engineering and finance on shared metrics. Compensation: DOE, full benefits from day one.",
+      "created": "2026-11-25T04:51:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0027",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0028",
+      "title": "Software Engineer II",
+      "company": {
+        "display_name": "Indeed"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Software Engineer II - Indeed, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with AWS, Spark, Python, GCP and CI/CD. Experience with large datasets and a bias for shipping is a plus. Base salary $105,000 - $155,000 per year plus equity.",
+      "created": "2026-12-08T06:23:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0028",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 105000.0,
+      "salary_max": 155000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "se0029",
+      "title": "Software Engineer II",
+      "company": {
+        "display_name": "Atlassian"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "Software Engineer II - Atlassian, Austin, Texas. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Kubernetes, CI/CD, Docker, Kafka, Java and Go. We care about clear written communication more than tool trivia. Compensation: DOE, full benefits from day one.",
+      "created": "2026-12-01T04:54:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0029",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "se0030",
+      "title": "Software Engineer",
+      "company": {
+        "display_name": "Indeed"
+      },
+      "location": {
+        "display_name": "Austin, Texas"
+      },
+      "description": "We are looking for a Software Engineer to join Indeed in Austin, Texas. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with GCP, machine learning, React and TypeScript. Experience with large datasets and a bias for shipping is a plus. Contract: $55 - $70 per hour, 6 month engagement.",
+      "created": "2026-12-04T05:56:00Z",
+      "redirect_url": "https://www.adzuna.example/details/se0030",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    }
+  ]
+}

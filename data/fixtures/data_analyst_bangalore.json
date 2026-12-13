@@ -1,0 +1,769 @@
+{
+  "_note": "Synthetic fixture imitating an Adzuna search response. Not real job postings.",
+  "count": 38,
+  "query": "Data Analyst",
+  "location": "Bangalore, Karnataka, India",
+  "country": "in",
+  "results": [
+    {
+      "id": "da0000",
+      "title": "Data Analyst",
+      "company": {
+        "display_name": "HexaPay"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a Data Analyst to join HexaPay in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Looker, ETL, stakeholder communication and SQL. We care about clear written communication more than tool trivia. CTC: Rs 880,000 - Rs 1,470,000 per annum.",
+      "created": "2026-11-27T03:27:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0000",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 880000.0,
+      "salary_max": 1470000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0001",
+      "title": "Data Analyst",
+      "company": {
+        "display_name": "Nimbus Retail Tech"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Nimbus Retail Tech is hiring a Data Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with pandas, Excel, SQL, dbt, Python and stakeholder communication. You will partner with engineering and finance on shared metrics.",
+      "created": "2026-11-22T07:40:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0001",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0002",
+      "title": "Junior Data Analyst",
+      "company": {
+        "display_name": "Fintrail Systems"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Junior Data Analyst - Fintrail Systems, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with A/B testing, Looker, SQL, AWS, pandas and Tableau. We care about clear written communication more than tool trivia. CTC: Rs 915,000 - Rs 1,375,000 per annum.",
+      "created": "2026-12-09T07:13:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0002",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 915000.0,
+      "salary_max": 1375000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0003",
+      "title": "BI Analyst",
+      "company": {
+        "display_name": "HexaPay"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "HexaPay is hiring a BI Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with SQL, Looker, Python, Excel, Python, Power BI and stakeholder communication. Experience with large datasets and a bias for shipping is a plus. CTC: Rs 1,200,000 - Rs 1,925,000 per annum.",
+      "created": "2026-11-21T08:10:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0003",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1200000.0,
+      "salary_max": 1925000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0004",
+      "title": "Analytics Associate",
+      "company": {
+        "display_name": "Meesho"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Analytics Associate - Meesho, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Snowflake, Tableau, Power BI, dbt, Excel, Airflow and SQL. Experience with large datasets and a bias for shipping is a plus. CTC: Rs 900,000 - Rs 1,495,000 per annum.",
+      "created": "2026-11-30T06:16:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0004",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 900000.0,
+      "salary_max": 1495000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0005",
+      "title": "Analytics Associate",
+      "company": {
+        "display_name": "Infosys"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Infosys is hiring a Analytics Associate for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Excel, AWS, PostgreSQL and SQL. You will partner with engineering and finance on shared metrics. Contract role, Rs 600 per hour.",
+      "created": "2026-11-22T04:28:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0005",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "da0006",
+      "title": "Insights Analyst",
+      "company": {
+        "display_name": "Fintrail Systems"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a Insights Analyst to join Fintrail Systems in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with SQL, pandas and R. Experience with large datasets and a bias for shipping is a plus. Pay: Rs 73,000 - Rs 110,000 per month.",
+      "created": "2026-12-03T04:55:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0006",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0007",
+      "title": "Data Analyst",
+      "company": {
+        "display_name": "Fractal Analytics"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Data Analyst - Fractal Analytics, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Power BI, Snowflake, data visualisation, PostgreSQL, R, SQL and ETL. We care about clear written communication more than tool trivia. CTC: 7.6-12.1 LPA depending on experience.",
+      "created": "2026-11-30T08:54:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0007",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 760000.0,
+      "salary_max": 1205000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0008",
+      "title": "Business Data Analyst",
+      "company": {
+        "display_name": "Mu Sigma"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Mu Sigma is hiring a Business Data Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with AWS, pandas, Spark, SQL, Excel, Excel and dbt. We care about clear written communication more than tool trivia. Compensation: negotiable, discussed at interview.",
+      "created": "2026-12-03T03:35:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0008",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0009",
+      "title": "Analytics Associate",
+      "company": {
+        "display_name": "Fractal Analytics"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Fractal Analytics is hiring a Analytics Associate for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with data visualisation, AWS, SQL and PostgreSQL. You will partner with engineering and finance on shared metrics. CTC: 11.8-17.7 LPA depending on experience.",
+      "created": "2026-11-21T05:33:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0009",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1185000.0,
+      "salary_max": 1770000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0010",
+      "title": "Insights Analyst",
+      "company": {
+        "display_name": "Veritas Health"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Veritas Health is hiring a Insights Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Tableau, SQL, Power BI, data visualisation and Python. Experience with large datasets and a bias for shipping is a plus. CTC: Rs 855,000 - Rs 1,480,000 per annum.",
+      "created": "2026-12-10T06:17:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0010",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 855000.0,
+      "salary_max": 1480000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0011",
+      "title": "Business Data Analyst",
+      "company": {
+        "display_name": "Cult.fit"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Cult.fit is hiring a Business Data Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Snowflake, Excel, Looker, SQL and pandas. You will partner with engineering and finance on shared metrics. Pay: Rs 36,000 - Rs 50,000 per month.",
+      "created": "2026-11-20T08:44:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0011",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0012",
+      "title": "Analytics Associate",
+      "company": {
+        "display_name": "Fractal Analytics"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Fractal Analytics is hiring a Analytics Associate for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Looker, SQL, Airflow, Excel, A/B testing and PostgreSQL. We care about clear written communication more than tool trivia. CTC: 5.9-9.2 LPA depending on experience.",
+      "created": "2026-11-24T03:39:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0012",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 590000.0,
+      "salary_max": 920000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0013",
+      "title": "BI Analyst",
+      "company": {
+        "display_name": "HexaPay"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "BI Analyst - HexaPay, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Excel, dbt, SQL, A/B testing and R. You will partner with engineering and finance on shared metrics. CTC: Rs 1,225,000 - Rs 1,880,000 per annum.",
+      "created": "2026-12-11T06:21:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0013",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1225000.0,
+      "salary_max": 1880000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0014",
+      "title": "Insights Analyst",
+      "company": {
+        "display_name": "CloudKite Labs"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "CloudKite Labs is hiring a Insights Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Python, AWS, SQL and Snowflake. Experience with large datasets and a bias for shipping is a plus. CTC: 6.2-9.1 LPA depending on experience.",
+      "created": "2026-11-26T06:55:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0014",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 615000.0,
+      "salary_max": 910000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0015",
+      "title": "BI Analyst",
+      "company": {
+        "display_name": "Mu Sigma"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Mu Sigma is hiring a BI Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Snowflake, Python, R, Excel, SQL, Excel and ETL. We care about clear written communication more than tool trivia. CTC: Rs 915,000 - Rs 1,480,000 per annum.",
+      "created": "2026-12-09T07:31:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0015",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 915000.0,
+      "salary_max": 1480000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0016",
+      "title": "BI Analyst",
+      "company": {
+        "display_name": "Meesho"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Meesho is hiring a BI Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with stakeholder communication, Excel, dbt and SQL. You will partner with engineering and finance on shared metrics. CTC: Rs 1,210,000 - Rs 1,905,000 per annum.",
+      "created": "2026-12-01T08:37:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0016",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1210000.0,
+      "salary_max": 1905000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0017",
+      "title": "Business Data Analyst",
+      "company": {
+        "display_name": "HexaPay"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Business Data Analyst - HexaPay, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with SQL, Looker, Excel, Excel and Tableau. Experience with large datasets and a bias for shipping is a plus. CTC: 11.4-18.7 LPA depending on experience.",
+      "created": "2026-11-22T01:10:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0017",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1145000.0,
+      "salary_max": 1870000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0018",
+      "title": "Data Analyst",
+      "company": {
+        "display_name": "Infosys"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a Data Analyst to join Infosys in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with SQL, Looker, Excel, Python, Tableau, data visualisation and A/B testing. We care about clear written communication more than tool trivia.",
+      "created": "2026-11-29T08:34:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0018",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0019",
+      "title": "Data Analyst",
+      "company": {
+        "display_name": "Infosys"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Data Analyst - Infosys, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with SQL, Snowflake, dbt, Power BI, Tableau, Excel and Looker. You will partner with engineering and finance on shared metrics. Contract role, Rs 900 per hour.",
+      "created": "2026-12-05T02:27:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0019",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "da0020",
+      "title": "Data Analyst",
+      "company": {
+        "display_name": "HexaPay"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a Data Analyst to join HexaPay in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with SQL, Python, Power BI, Looker, R, Airflow and statistics. We care about clear written communication more than tool trivia. Contract role, Rs 900 per hour.",
+      "created": "2026-11-20T02:17:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0020",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "da0021",
+      "title": "Business Data Analyst",
+      "company": {
+        "display_name": "Tata Consultancy Services"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Business Data Analyst - Tata Consultancy Services, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with A/B testing, statistics, SQL, data visualisation, Spark and Power BI. You will partner with engineering and finance on shared metrics. CTC: Rs 1,215,000 - Rs 1,840,000 per annum.",
+      "created": "2026-11-28T04:56:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0021",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1215000.0,
+      "salary_max": 1840000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0022",
+      "title": "Product Analyst",
+      "company": {
+        "display_name": "Tata Consultancy Services"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Product Analyst - Tata Consultancy Services, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Airflow, AWS, SQL, Python and ETL. You will partner with engineering and finance on shared metrics. CTC: Rs 1,205,000 - Rs 1,810,000 per annum.",
+      "created": "2026-12-03T06:26:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0022",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1205000.0,
+      "salary_max": 1810000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0023",
+      "title": "Analytics Associate",
+      "company": {
+        "display_name": "Swiggy"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Swiggy is hiring a Analytics Associate for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Power BI, Airflow, A/B testing, Looker, SQL and Python. You will partner with engineering and finance on shared metrics. CTC: 7.5-12.6 LPA depending on experience.",
+      "created": "2026-12-02T03:30:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0023",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 755000.0,
+      "salary_max": 1255000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0024",
+      "title": "BI Analyst",
+      "company": {
+        "display_name": "BigBasket"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a BI Analyst to join BigBasket in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with statistics, Excel, Spark, SQL, Power BI and Tableau. You will partner with engineering and finance on shared metrics. Contract role, Rs 750 per hour.",
+      "created": "2026-11-28T01:55:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0024",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "1"
+    },
+    {
+      "id": "da0025",
+      "title": "Business Data Analyst",
+      "company": {
+        "display_name": "BigBasket"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a Business Data Analyst to join BigBasket in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Tableau, ETL, AWS, SQL and Excel. You will partner with engineering and finance on shared metrics. Compensation: negotiable, discussed at interview.",
+      "created": "2026-12-12T06:47:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0025",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0026",
+      "title": "Product Analyst",
+      "company": {
+        "display_name": "Cult.fit"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Cult.fit is hiring a Product Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with SQL, Power BI, Snowflake, Looker, Python and data visualisation. Experience with large datasets and a bias for shipping is a plus. CTC: 11.9-18.7 LPA depending on experience.",
+      "created": "2026-12-08T06:21:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0026",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1190000.0,
+      "salary_max": 1870000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0027",
+      "title": "Analytics Associate",
+      "company": {
+        "display_name": "Zeta Analytics"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Zeta Analytics is hiring a Analytics Associate for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with SQL, Excel, ETL and Excel. Experience with large datasets and a bias for shipping is a plus. Pay: Rs 59,000 - Rs 91,000 per month.",
+      "created": "2026-11-25T06:40:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0027",
+      "contract_time": "part_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0028",
+      "title": "Data Analyst",
+      "company": {
+        "display_name": "CloudKite Labs"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Data Analyst - CloudKite Labs, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Airflow, Power BI, SQL, stakeholder communication, Looker and Power BI. Experience with large datasets and a bias for shipping is a plus. Pay: Rs 46,000 - Rs 68,000 per month.",
+      "created": "2026-12-04T04:43:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0028",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0029",
+      "title": "Data Analyst II",
+      "company": {
+        "display_name": "Mu Sigma"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Mu Sigma is hiring a Data Analyst II for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with PostgreSQL, SQL and Python. We care about clear written communication more than tool trivia. CTC: 5.8-9.7 LPA depending on experience.",
+      "created": "2026-12-09T01:40:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0029",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 580000.0,
+      "salary_max": 965000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0030",
+      "title": "Junior Data Analyst",
+      "company": {
+        "display_name": "Tata Consultancy Services"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a Junior Data Analyst to join Tata Consultancy Services in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Airflow, Python, SQL and pandas. You will partner with engineering and finance on shared metrics. Pay: Rs 34,000 - Rs 50,000 per month.",
+      "created": "2026-11-30T08:20:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0030",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0031",
+      "title": "Analytics Associate",
+      "company": {
+        "display_name": "Veritas Health"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Analytics Associate - Veritas Health, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Power BI, Snowflake, Power BI, pandas, SQL, PostgreSQL and Looker. We care about clear written communication more than tool trivia. Pay: Rs 36,000 - Rs 50,000 per month.",
+      "created": "2026-11-26T06:43:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0031",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0032",
+      "title": "Product Analyst",
+      "company": {
+        "display_name": "Meesho"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Product Analyst - Meesho, Bangalore, Karnataka. Hybrid, three days in office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with SQL, Power BI, Looker, stakeholder communication, data visualisation, Excel and Tableau. Experience with large datasets and a bias for shipping is a plus. CTC: 7.8-12.4 LPA depending on experience.",
+      "created": "2026-11-29T08:30:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0032",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 785000.0,
+      "salary_max": 1240000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0033",
+      "title": "Insights Analyst",
+      "company": {
+        "display_name": "Cult.fit"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Cult.fit is hiring a Insights Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with ETL, SQL and stakeholder communication. Experience with large datasets and a bias for shipping is a plus. CTC: 8.3-12.8 LPA depending on experience.",
+      "created": "2026-12-10T06:56:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0033",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 830000.0,
+      "salary_max": 1280000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0034",
+      "title": "Insights Analyst",
+      "company": {
+        "display_name": "Veritas Health"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "Veritas Health is hiring a Insights Analyst for our Bangalore, Karnataka office. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with data visualisation, SQL, stakeholder communication and Power BI. Experience with large datasets and a bias for shipping is a plus. CTC: Rs 1,200,000 - Rs 1,905,000 per annum.",
+      "created": "2026-11-30T08:48:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0034",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1200000.0,
+      "salary_max": 1905000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0035",
+      "title": "BI Analyst",
+      "company": {
+        "display_name": "Tata Consultancy Services"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a BI Analyst to join Tata Consultancy Services in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Python, stakeholder communication, data visualisation, Excel, SQL, Excel and statistics. You will partner with engineering and finance on shared metrics.",
+      "created": "2026-12-03T06:27:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0035",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": null,
+      "salary_max": null,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0036",
+      "title": "BI Analyst",
+      "company": {
+        "display_name": "Swiggy"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a BI Analyst to join Swiggy in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with A/B testing, Excel, ETL, Python, SQL and Airflow. Experience with large datasets and a bias for shipping is a plus. CTC: Rs 680,000 - Rs 960,000 per annum.",
+      "created": "2026-12-06T03:39:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0036",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 680000.0,
+      "salary_max": 960000.0,
+      "salary_is_predicted": "0"
+    },
+    {
+      "id": "da0037",
+      "title": "Data Analyst II",
+      "company": {
+        "display_name": "Cult.fit"
+      },
+      "location": {
+        "display_name": "Bangalore, Karnataka"
+      },
+      "description": "We are looking for a Data Analyst II to join Cult.fit in Bangalore, Karnataka. You will own reporting and analysis for a product or business line: turn messy operational data into decisions leadership can act on. Day to day you will work with Looker, SQL, Python, Power BI, A/B testing, PostgreSQL and stakeholder communication. We care about clear written communication more than tool trivia. CTC: 11.3-17.4 LPA depending on experience.",
+      "created": "2026-12-06T06:23:00Z",
+      "redirect_url": "https://www.adzuna.example/details/da0037",
+      "contract_time": "full_time",
+      "category": {
+        "label": "IT Jobs"
+      },
+      "salary_min": 1130000.0,
+      "salary_max": 1745000.0,
+      "salary_is_predicted": "0"
+    }
+  ]
+}
