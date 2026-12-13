@@ -17,3 +17,7 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+
+# job-response cache: rebuilt on demand, never committed
+.cache/
+logs/
