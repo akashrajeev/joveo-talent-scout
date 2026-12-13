@@ -15,7 +15,6 @@ def settings(tmp_path) -> Settings:
         llm_provider="offline",
         jobs_source="fixture",
         min_postings=15,
-        max_postings=300,
         batch_size=25,
         # Tests must never pace: the token window would sleep for real.
         tpm_limit=10_000_000,

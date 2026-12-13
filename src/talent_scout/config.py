@@ -49,7 +49,6 @@ class Settings:
     company_boards: str = ""
 
     min_postings: int = 15
-    max_postings: int = 300
     batch_size: int = 25
     fetch_limit: int = 40
     batch_token_budget: int = 5000
@@ -63,7 +62,7 @@ class Settings:
     review_plan: bool = False
 
     @classmethod
-    def from_env(cls, **overrides) -> "Settings":
+    def from_env(cls, **overrides) -> Settings:
         base = dict(
             llm_provider=_str("LLM_PROVIDER", "groq").lower(),
             llm_model=_str("LLM_MODEL", "openai/gpt-oss-120b"),
@@ -78,7 +77,6 @@ class Settings:
             adzuna_country=_str("ADZUNA_COUNTRY", "in"),
             company_boards=_str("COMPANY_BOARDS"),
             min_postings=_int("MIN_POSTINGS", 15),
-            max_postings=_int("MAX_POSTINGS", 300),
             batch_size=_int("BATCH_SIZE", 25),
             fetch_limit=_int("FETCH_LIMIT", 40),
             batch_token_budget=_int("BATCH_TOKEN_BUDGET", 5000),
@@ -95,20 +93,3 @@ class Settings:
     @property
     def offline(self) -> bool:
         return self.llm_provider == "offline"
-
-    def describe(self) -> dict:
-        """Safe-to-log view of the settings. Never includes keys."""
-        return {
-            "llm_provider": self.llm_provider,
-            "llm_model": self.llm_model if not self.offline else "deterministic-offline",
-            "llm_fallback": f"{self.llm_fallback_provider}:{self.llm_fallback_model}"
-            if self.llm_fallback_provider
-            else None,
-            "jobs_source": self.jobs_source,
-            "min_postings": self.min_postings,
-            "batch_size": self.batch_size,
-            "fetch_limit": self.fetch_limit,
-            "batch_token_budget": self.batch_token_budget,
-            "tpm_limit": self.tpm_limit,
-            "max_broaden_retries": self.max_broaden_retries,
-        }

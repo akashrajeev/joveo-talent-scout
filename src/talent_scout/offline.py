@@ -15,18 +15,15 @@ code path end to end, and a fallback when a provider is down.
 from __future__ import annotations
 
 import re
-from datetime import date
 
 from .models import (
     BriefNarrative,
     ClarifyingQuestion,
-    Confidence,
     Currency,
     HiringRequest,
     IntakeResult,
     MarketAnalysis,
     OutlookDecision,
-    PayPeriod,
     Posting,
     PostingSignal,
     QA,

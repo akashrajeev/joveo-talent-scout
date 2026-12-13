@@ -345,7 +345,7 @@ def decide_outlook(analysis: MarketAnalysis) -> OutlookDecision:
     )
 
 
-def build_insights(analysis: MarketAnalysis, specs: list[dict], narrative_texts: dict[str, str]) -> list[Insight]:
+def build_insights(specs: list[dict], narrative_texts: dict[str, str]) -> list[Insight]:
     insights: list[Insight] = []
     for spec in specs:
         text = (narrative_texts.get(spec["id"]) or "").strip() or spec["fallback_text"]

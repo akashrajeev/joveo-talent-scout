@@ -9,8 +9,8 @@ arithmetic, so no number in the brief can be a hallucination.
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Iterable
 from datetime import date, timedelta
-from typing import Iterable
 
 from .models import (
     BatchSignals,
@@ -24,7 +24,7 @@ from .models import (
     PostingSignal,
     SkillStat,
 )
-from .pay import PERIODS_PER_YEAR, is_plausible_annual, parse_pay_text, posting_annual_range, quantile
+from .pay import is_plausible_annual, parse_pay_text, posting_annual_range, quantile
 from .skills import canonicalise, variants_for
 
 

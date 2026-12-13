@@ -34,7 +34,7 @@ def compose_brief(
 ) -> Brief:
     specs = specs if specs is not None else build_insight_specs(analysis, request)
     outlook = outlook if outlook is not None else decide_outlook(analysis)
-    insights = build_insights(analysis, specs, narrative.insight_texts)
+    insights = build_insights(specs, narrative.insight_texts)
 
     pay = analysis.pay
     low, high = (pay.p25, pay.p75) if pay.band_basis == "disclosed" else (pay.predicted_p25, pay.predicted_p75)

@@ -4,9 +4,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-import pytest
-
-from talent_scout.models import Currency, PayPeriod, Posting
+from talent_scout.models import Currency, Posting
 from talent_scout.service import ScoutService
 from talent_scout.sources import JobsAPIError
 from talent_scout.store import JsonFileStore

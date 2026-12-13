@@ -27,7 +27,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Callable, Protocol
+from typing import Any, Protocol
 
 import httpx
 
@@ -45,8 +45,6 @@ COUNTRY_CURRENCY: dict[str, Currency] = {
     "sg": Currency.SGD,
 }
 
-# Words that make a posting eligible for a country, used when a board reports a
-# free-text location instead of a country code.
 # Words that make a posting eligible for a country, used when a board reports a
 # free-text location instead of a country code. "remote" is deliberately absent:
 # a US-only remote role is not an India role.
@@ -148,9 +146,7 @@ def eligible_for_country(place_text: str, country_code: str) -> bool:
         return True
     if any(word in text for word in GLOBAL_ELIGIBILITY):
         return True
-    if any(pattern.search(text) for pattern in _OTHER_PLACE_PATTERNS):
-        return False
-    return True
+    return not any(pattern.search(text) for pattern in _OTHER_PLACE_PATTERNS)
 
 
 _TITLE_STOPWORDS = {"the", "and", "for", "with", "job", "role", "remote"}
@@ -385,7 +381,6 @@ class HimalayasSource(HttpSource):
     MAX_PAGES = 5
 
     def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
-        currency = COUNTRY_CURRENCY.get(country_code.lower(), Currency.USD)
         postings: list[Posting] = []
         for page in range(self.MAX_PAGES):
             payload = self._get_json(self.BASE, {"limit": self.PAGE, "offset": page * self.PAGE})

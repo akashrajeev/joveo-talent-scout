@@ -10,11 +10,10 @@ from __future__ import annotations
 import json
 import os
 import sys
-import time
 from datetime import datetime, timezone
 from typing import Any
 
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langgraph.runtime import Runtime
 from langgraph.types import Send, interrupt
 
@@ -25,19 +24,14 @@ from .config import Settings
 from .insights import build_insight_specs, decide_outlook
 from .models import (
     BatchSignals,
-    Brief,
     ClarifyingQuestion,
     Currency,
-    HiringRequest,
-    MarketAnalysis,
-    ModelRetry,
     Posting,
     QA,
     RunNotes,
     ScoutState,
     SearchPlan,
 )
-from .pay import format_money
 from .ratelimit import estimate_tokens
 from .store import load_preferences, save_preferences
 from .tools import fetch_job_postings, take_tool_results
@@ -75,7 +69,7 @@ def _answers_from_resume(value: Any, questions: list[ClarifyingQuestion]) -> dic
         by_text = {q.question: q.id for q in questions}
         return {by_text[k]: str(v) for k, v in value.items() if k in by_text}
     if isinstance(value, list):
-        return {q.id: str(v) for q, v in zip(questions, value)}
+        return {q.id: str(v) for q, v in zip(questions, value, strict=False)}
     return {}
 
 
@@ -86,7 +80,7 @@ class Nodes:
         self.store = store
 
     # -- helpers -----------------------------------------------------------
-    def _notes_from_brain(self, state_retries: list[ModelRetry] | None = None) -> dict:
+    def _notes_from_brain(self) -> dict:
         retries = self.brain.drain_retries()
         notes = self.brain.drain_degradations()
         notes += [f"pacing: {line}" for line in self.brain.drain_pacing()]

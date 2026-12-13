@@ -6,7 +6,6 @@ from dataclasses import replace
 
 import pytest
 
-from talent_scout.brain import Brain
 from talent_scout.llm import ScoutLLM, StructuredOutputError
 from talent_scout.models import BriefNarrative, ModelRetry
 from talent_scout.service import ScoutService
@@ -80,8 +79,6 @@ def test_model_failure_degrades_to_rules_and_the_brief_says_so(monkeypatch, sett
 
     llm_settings = _llm_settings(settings)
     service = ScoutService(llm_settings, store=JsonFileStore(llm_settings.store_path))
-    brain = Brain(llm_settings)
-    service.graph(False)  # built once so we can swap the brain's model in
     view, _ = run_to_completion(service, "Data Analyst, Bangalore")
 
     assert view.brief is not None

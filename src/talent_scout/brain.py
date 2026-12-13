@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, BaseMessage
 
 from . import offline
 from .config import Settings
@@ -30,7 +30,6 @@ from .models import (
     ModelRetry,
     OutlookDecision,
     Posting,
-    PostingSignal,
     QA,
     SearchPlan,
 )

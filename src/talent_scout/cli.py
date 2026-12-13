@@ -64,7 +64,7 @@ def _answer_clarification(payload: dict, preset: dict[str, str] | list[str] | No
     return {"answers": answers}
 
 
-def _answer_plan(payload: dict, preset: dict | None, auto_approve: bool) -> dict:
+def _answer_plan(preset: dict | None, auto_approve: bool) -> dict:
     if preset:
         return preset
     if auto_approve:
@@ -117,7 +117,7 @@ def run(args: argparse.Namespace) -> int:
         if payload.get("type") == "clarification":
             resume = _answer_clarification(payload, preset.get("answers"))
         elif payload.get("type") == "plan_review":
-            resume = _answer_plan(payload, preset.get("plan_review"), args.auto_approve)
+            resume = _answer_plan(preset.get("plan_review"), args.auto_approve)
         else:
             print(f"Unexpected interrupt: {payload}", file=sys.stderr)
             return 1

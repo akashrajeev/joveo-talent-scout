@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from typing import Any, TypeVar
 
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel
 
 from .config import Settings
@@ -117,7 +117,6 @@ class ScoutLLM:
         self.limiter = TokenWindow(max(1000, settings.tpm_limit - 500), settings.tpm_window_seconds)
         self.pacing: list[str] = []
         self.last_model: str = ""
-        self.batch_routing: list[str] = []
         self._slots: list[tuple[str, str, BaseChatModel, ModelBudget]] | None = None
 
     # -- model pool --------------------------------------------------------
@@ -142,10 +141,6 @@ class ScoutLLM:
             slots.append((self.settings.llm_provider, name, client, budget))
         self._slots = slots
         return slots
-
-    def drain_batch_routing(self) -> list[str]:
-        out, self.batch_routing = self.batch_routing, []
-        return out
 
     # -- pacing ------------------------------------------------------------
     def pace(self, texts: list[str], output_tokens: int = 600) -> float:
@@ -226,13 +221,6 @@ class ScoutLLM:
                         pass
         return min(2.0 ** attempt, 30.0)
 
-    # -- plain chat --------------------------------------------------------
-    def chat(self, messages: list[BaseMessage]) -> AIMessage:
-        result = self.primary.invoke(messages)
-        if not isinstance(result, AIMessage):  # pragma: no cover - defensive
-            raise ModelUnavailable(f"model returned {type(result).__name__}, expected AIMessage")
-        return result
-
     def bind_tools(self, tools: list[Any]) -> Any:
         """Bind the jobs tool so the model decides when to call it."""
         return self.primary.bind_tools(tools)
@@ -304,8 +292,6 @@ class ScoutLLM:
                     value = self._invoke_structured(model, schema, messages)
                     self.retries.extend(retries)
                     self.last_model = f"{provider}:{model_name}"
-                    if pool:
-                        self.batch_routing.append(f"{stage} -> {model_name}")
                     return StructuredResult(value=value, retries=retries, model_used=self.last_model)
                 except Exception as exc:  # malformed output, rate limit, timeout
                     rate_limited = self._is_rate_limit(exc)
