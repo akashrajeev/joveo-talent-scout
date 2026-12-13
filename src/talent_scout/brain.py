@@ -82,6 +82,10 @@ class Brain:
             self.retries.extend(self.llm.drain_retries())
             return result.value
         except StructuredOutputError as exc:
+            # Every model and every attempt failed. The exception carries each
+            # attempt, so keep them: the run notes should name the models that
+            # were tried and why they failed, not just the count.
+            self.retries.extend(exc.retries)
             self.retries.extend(self.llm.drain_retries())
             self._note_degradation(stage, f"no parseable output in {len(exc.retries)} attempt(s)")
             return None

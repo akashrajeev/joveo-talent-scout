@@ -84,3 +84,7 @@ def test_model_failure_degrades_to_rules_and_the_brief_says_so(monkeypatch, sett
     assert view.brief is not None
     assert view.brief.insights
     assert any("deterministic fallback used" in note for note in view.brief.run_notes.assumptions)
+    # The failed attempts themselves are kept, not just a count of them.
+    recorded = view.brief.run_notes.model_retries
+    assert recorded and recorded[0].stage == "intake"
+    assert {"provider", "model", "attempt", "error"} <= set(recorded[0].model_dump())
