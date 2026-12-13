@@ -43,8 +43,8 @@ assumption, and a run that never starts is worse than both.
   stated pay, and that band is built from them; the ten board estimates in the same corpus are left out.
 - **Skill counts are limited by the corpus.** Sources are interleaved round-robin, plus employers' own
   Greenhouse, Lever and Ashby boards, which lifted Austin to 16 of 40 postings with extractable skills.
-  Bangalore stayed at 4 of 31: Indian data-analyst listings on free sources are mostly short Adzuna
-  snippets. Raising the posting count does not fix it.
+  Bangalore sat at 4 of 31 and 4 of 27: Indian data-analyst listings on free sources are mostly short
+  Adzuna snippets. Raising the posting count does not fix it.
 - **Free-tier pacing dominates wall clock, and the binding limit is daily.** Each Groq model allows
   200,000 tokens a day, 600,000 across the pool; a 40-posting run costs 15,000 to 20,000. Late in a heavy
   day stages fail over and runs slow down: the recorded runs range from 195s to 478s. `FETCH_LIMIT`

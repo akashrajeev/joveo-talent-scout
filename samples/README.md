@@ -60,6 +60,6 @@ corpus size for speed. Every wait for the 8,000 tokens/minute window, and every 
 printed in the brief's run notes.
 
 What the larger corpus showed: the Austin run reached 16 of 40 postings with extractable skills and a
-usable skills list. The Bangalore corpora did not improve with size, 4 of 31 and 4 of 27, because the
-India-eligible postings there carry short Adzuna text more often than full adverts. That is a corpus
-fact about Indian data-analyst listings on free sources, not a limit the posting count can fix.
+usable skills list, while the two Bangalore corpora carried 4 of 31 and 4 of 27, because the India-
+eligible postings there carry short Adzuna text more often than full adverts. That is a corpus fact
+about Indian data-analyst listings on free sources, not a limit the posting count can fix.
