@@ -11,14 +11,14 @@
           "BI Analyst",
           "Analytics Associate"
         ],
-        "location": "Bangalore, India",
-        "country_code": "IN",
+        "location": "Bangalore",
+        "country_code": "in",
         "days_back": 30,
         "target_postings": 50,
-        "rationale": "These titles capture common synonyms for data analysis roles recruiters use in Bangalore.",
+        "rationale": "These titles cover common synonyms recruiters use for data analysis roles, ensuring a broader yet relevant search in Bangalore.",
         "broaden_level": 0
       },
-      "summary": "4 title variants, Bangalore, India, last 30 days, target 50 postings"
+      "summary": "4 title variants, Bangalore, last 30 days, target 50 postings"
     }
   ]
 }

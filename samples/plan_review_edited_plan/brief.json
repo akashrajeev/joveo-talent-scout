@@ -1,37 +1,37 @@
 {
   "role_title": "Data Analyst",
-  "location": "Bangalore, India",
-  "generated_at": "2026-12-13T04:30:12.587306Z",
+  "location": "Bangalore",
+  "generated_at": "2026-12-13T04:57:00.274849Z",
   "currency": "INR",
-  "postings_analysed": 12,
-  "summary": "There are 12 relevant Data Analyst postings in Bangalore, India, from 11 distinct employers, indicating a modest but active market. All postings were created within the last 14 days, so candidates can find opportunities quickly.",
+  "postings_analysed": 27,
+  "summary": "There are 27 relevant postings for Data Analyst in Bangalore, from 20 distinct employers. The middle 50% of disclosed pay runs ₹14.5L to ₹14.5L a year, with a median of ₹14.5L. Competitive market: 27 postings from 20 employers means many buyers chasing the same profile, so a standard advert will not stand out.",
   "insights": [
     {
       "id": "demand_volume",
       "dimension": "demand",
-      "text": "12 relevant postings for Data Analyst in Bangalore, India, posted by 11 distinct employers.",
-      "confidence": "Medium",
-      "evidence_count": 12,
+      "text": "27 relevant postings for Data Analyst in Bangalore, posted by 20 distinct employers.",
+      "confidence": "High",
+      "evidence_count": 27,
       "agreement": 1.0,
-      "confidence_reason": "12 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+      "confidence_reason": "27 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
     },
     {
       "id": "demand_recency",
       "dimension": "demand",
-      "text": "12 of 12 postings (100%) were created in the last 14 days, so the market is active.",
-      "confidence": "Medium",
-      "evidence_count": 12,
+      "text": "27 of 27 postings (100%) were created in the last 14 days, so the market is active.",
+      "confidence": "High",
+      "evidence_count": 27,
       "agreement": 1.0,
-      "confidence_reason": "12 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+      "confidence_reason": "27 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
     },
     {
       "id": "demand_employers",
       "dimension": "demand",
-      "text": "The three largest hirers (BlackRock (2), Cisco (1), Motive (1)) account for 33% of postings across 11 employers.",
+      "text": "The three largest hirers (capco (6), Cisco (2), BlackRock (2)) account for 37% of postings across 20 employers.",
       "confidence": "Low",
-      "evidence_count": 12,
-      "agreement": 0.333,
-      "confidence_reason": "12 postings, 33% consistency: below the Medium threshold, directional only"
+      "evidence_count": 27,
+      "agreement": 0.37,
+      "confidence_reason": "27 postings, 37% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "compensation_band",
@@ -45,33 +45,33 @@
     {
       "id": "compensation_disclosure",
       "dimension": "compensation",
-      "text": "1 of 12 postings (8%) state pay; 0 carry only an estimate by the job board.",
+      "text": "1 of 27 postings (4%) state pay; 0 carry only an estimate by the job board.",
       "confidence": "Low",
-      "evidence_count": 12,
-      "agreement": 0.083,
-      "confidence_reason": "12 postings, 8% consistency: below the Medium threshold, directional only"
+      "evidence_count": 27,
+      "agreement": 0.037,
+      "confidence_reason": "27 postings, 4% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_top",
       "dimension": "skills",
-      "text": "Most requested skills: SQL (33%), Data visualisation (25%), Python (25%), ETL (17%), Spark (17%), counted once per posting across 12 postings.",
+      "text": "Most requested skills: Data visualisation (15%), Python (15%), SQL (15%), ETL (7%), Spark (7%), counted once per posting across 27 postings.",
       "confidence": "Low",
       "evidence_count": 4,
-      "agreement": 0.333,
-      "confidence_reason": "4 postings, 33% consistency: below the Medium threshold, directional only"
+      "agreement": 0.148,
+      "confidence_reason": "4 postings, 15% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_differentiators",
       "dimension": "skills",
-      "text": "Skills that separate candidates without being universal: SQL (33%), Data visualisation (25%), Python (25%), ETL (17%), Spark (17%).",
+      "text": "Skills that separate candidates without being universal: Data visualisation (15%), Python (15%), SQL (15%).",
       "confidence": "Low",
-      "evidence_count": 12,
-      "agreement": 0.233,
-      "confidence_reason": "12 postings, 23% consistency: below the Medium threshold, directional only"
+      "evidence_count": 27,
+      "agreement": 0.148,
+      "confidence_reason": "27 postings, 15% consistency: below the Medium threshold, directional only"
     }
   ],
   "recommendations": {
-    "job_title": "Data Analyst – Bangalore, India (focus on SQL and visualisation) – because the market shows strong demand for these core skills.",
+    "job_title": "Data Analyst",
     "salary_band": {
       "currency": "INR",
       "period": "year",
@@ -81,47 +81,56 @@
       "note": "No band recommended: neither employers nor the job board supplied enough pay data."
     },
     "skills_to_lead": [
-      "SQL",
       "Data visualisation",
       "Python",
+      "SQL",
       "ETL",
       "Spark"
     ],
-    "rationale": "The band is omitted due to insufficient disclosed pay data, and the listed skills reflect the most frequently requested capabilities across the postings."
+    "rationale": "Titles are being searched as Data Analyst, so the advert should match the title candidates actually search for. Skills listed are the ones most often required in the postings collected."
   },
   "hiring_outlook": {
-    "outlook": "Favourable",
-    "reason": "12 postings from 11 employers is enough depth for candidates to find the role, and no small group of employers dominates it.",
-    "rule": "healthy_supply (n >= 12)"
+    "outlook": "Competitive",
+    "reason": "27 postings from 20 employers means many buyers chasing the same profile, so a standard advert will not stand out.",
+    "rule": "crowded_market (n >= 25 and employers >= 10)"
   },
   "run_notes": {
     "source_mode": "multi",
     "sources": {
       "served": {
         "adzuna": 11,
+        "company-boards": 1,
         "remotive": 0,
         "jobicy": 1,
         "himalayas": 0,
-        "arbeitnow": 0
+        "arbeitnow": 15
       },
       "skipped": {},
-      "cache_hits": 11,
+      "cache_hits": 105,
       "remote_first": false
     },
     "llm_provider": "model",
     "llm_model": "openai/gpt-oss-120b",
     "questions_asked": [],
     "answers_given": [],
-    "postings_fetched": 12,
-    "postings_after_dedupe": 12,
-    "duplicates_removed": 0,
-    "batches": 1,
-    "fetch_attempts": 1,
-    "broaden_notes": [],
+    "postings_fetched": 40,
+    "postings_after_dedupe": 27,
+    "duplicates_removed": 13,
+    "batches": 2,
+    "fetch_attempts": 2,
+    "broaden_notes": [
+      "attempt 1: 13 postings after the last fetch, so the search widened to 60 days, 5 title variants, location 'Bangalore' (was 'Bangalore, Karnataka, India', 45 days)"
+    ],
     "assumptions": [
-      "tool_call: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per minu; deterministic fallback used",
-      "pacing: waited 52s for the 8000 tokens/minute window (2776 tokens requested)",
-      "pacing: waited 5s for the 8000 tokens/minute window (2353 tokens requested)"
+      "intake: no parseable output in 2 attempt(s); deterministic fallback used",
+      "tool_call: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day ; deterministic fallback used",
+      "plan: no parseable output in 2 attempt(s); deterministic fallback used",
+      "tool_call: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day ; deterministic fallback used",
+      "pacing: waited 57s for the 8000 tokens/minute window (5860 tokens requested)",
+      "analyse_batch_0: no parseable output in 2 attempt(s); deterministic fallback used",
+      "analyse_batch_1: no parseable output in 2 attempt(s); deterministic fallback used",
+      "pacing: waited 60s for the 8000 tokens/minute window (5656 tokens requested)",
+      "narrative: no parseable output in 2 attempt(s); deterministic fallback used"
     ],
     "api_errors": [],
     "model_retries": [
@@ -130,28 +139,93 @@
         "provider": "groq",
         "model": "openai/gpt-oss-120b",
         "attempt": 1,
-        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6577, Requested 2105. Please try again in 5.115s. Need more tokens? Upgra (retrying after 6.0s)"
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199198, Requested 2156. Please try again in 9m44.928s. Need more tokens? U (retrying after 60.0s)"
+      },
+      {
+        "stage": "intake",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 2,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199058, Requested 1946. Please try again in 7m13.728s. Need more tokens? U (retrying after 60.0s)"
+      },
+      {
+        "stage": "plan",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 1,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199629, Requested 758. Please try again in 2m47.184s. Need more tokens? Up (retrying after 60.0s)"
+      },
+      {
+        "stage": "plan",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 2,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199490, Requested 638. Please try again in 55.296s. Need more tokens? Upgr (retrying after 56.0s)"
+      },
+      {
+        "stage": "analyse_batch_0",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 1,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199082, Requested 4835. Please try again in 28m12.144s. Need more tokens?  (retrying after 60.0s)"
+      },
+      {
+        "stage": "analyse_batch_0",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 2,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198943, Requested 4749. Please try again in 26m34.944s. Need more tokens?  (retrying after 60.0s)"
+      },
+      {
+        "stage": "analyse_batch_1",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 1,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199221, Requested 1126. Please try again in 2m29.904s. Need more tokens? U (retrying after 60.0s)"
+      },
+      {
+        "stage": "analyse_batch_1",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 2,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199082, Requested 1054. Please try again in 58.752s. Need more tokens? Upg (retrying after 59.0s)"
+      },
+      {
+        "stage": "narrative",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 1,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198803, Requested 2562. Please try again in 9m49.68s. Need more tokens? Up (retrying after 60.0s)"
+      },
+      {
+        "stage": "narrative",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "attempt": 2,
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198664, Requested 2775. Please try again in 10m21.648s. Need more tokens?  (retrying after 60.0s)"
       }
     ],
     "preferences_used": {},
     "preferences_saved": {
       "currency": "INR",
-      "default_location": "Bangalore, India",
-      "run_count": 2
+      "default_location": "Bangalore",
+      "run_count": 1
     },
     "plan": {
       "titles": [
         "Data Analyst",
-        "Business Intelligence Analyst",
-        "Analytics Engineer"
+        "Business Analyst",
+        "BI Analyst",
+        "Analytics Associate",
+        "Insights Analyst"
       ],
-      "location": "Bangalore, Karnataka, India",
+      "location": "Bangalore",
       "country_code": "in",
-      "days_back": 45,
-      "target_postings": 40,
-      "rationale": "These titles capture common synonyms for data analysis roles recruiters use in Bangalore.",
-      "broaden_level": 0
+      "days_back": 60,
+      "target_postings": 80,
+      "rationale": "First pass returned too few relevant postings: widen to 60 days and more title variants.",
+      "broaden_level": 1
     },
-    "duration_seconds": 61.41
+    "duration_seconds": 478.12
   }
 }

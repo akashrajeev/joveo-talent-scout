@@ -6,9 +6,9 @@ Himalayas and Arbeitnow) and real model prose from Groq `openai/gpt-oss-120b`. E
 
 | Folder | Request | Real figures from the run |
 |---|---|---|
-| `clear_request_data_analyst_bangalore` | "Data Analyst, Bangalore" | 15 postings, 14 employers, no clarifying pause, 1 batch, 62.7s. Served by adzuna 14, jobicy 1, arbeitnow 14. Band not quoted: 1 of 15 postings stated pay. Outlook Favourable (`healthy_supply`). Skills: SQL 27%, Data visualisation 20%, Python 20%, ETL 13%, Spark 13%. |
-| `ambiguous_request_engineer_texas` | "Engineer, Texas" | Paused with two questions ("Which engineering discipline", "Which city in Texas"), resumed on the same thread to "Software Engineer, Austin, Texas, United States". 15 postings, 125.5s. Served by adzuna 23, company-boards 50, himalayas 2, arbeitnow 38. Band $197,725 to $242,482 from the job board's own estimates (employer-stated pay was too thin). Outlook Competitive (`concentrated_demand`). Skills: Machine learning 27%, CI/CD 13%, Java 13%, JavaScript 13%, Python 13%. |
-| `plan_review_edited_plan` | "Data Analyst, Bangalore" with the plan pause on | Plan edited to a 45-day window and three title variants before approval; the run notes show the edited plan. 12 postings, 11 employers, 61.4s. Served by adzuna 11, jobicy 1. One 429 from the provider was retried and appears in the run notes. Skills: SQL 33%, Data visualisation 25%, Python 25%, ETL 17%, Spark 17%. |
+| `clear_request_data_analyst_bangalore` | "Data Analyst, Bangalore" | 39 postings, 2 batches, 181s, no clarifying pause. Served adzuna 14, arbeitnow 15, jobicy 1, company-boards 1. Band refused: 1 of 39 postings stated pay. Competitive (`crowded_market`). Skills: SQL 13%, Data visualisation 10%, Python 10%, ETL 5%, Power BI 5%, extractable from 5 of 39 postings. |
+| `ambiguous_request_engineer_texas` | "Engineer, Texas" | Paused with two questions ("Which engineering discipline", "Which city in Texas"), resumed on the same thread to "Software Engineer, Austin, Texas, United States". 40 postings, 2 batches, 302s. Served adzuna 23, company-boards 50, arbeitnow 38, himalayas 2. Band $165,538 to $232,552, labelled as the board's estimates. Competitive (`crowded_market`). Skills: Java 40%, JavaScript 22%, CI/CD 15%, SQL 12%, Git 10%, extractable from 16 of 40 postings. Two provider retries recorded. |
+| `plan_review_edited_plan` | "Data Analyst, Bangalore" with the plan pause on | Plan approved after edit; the first fetch came back thin, so the broaden loop widened it to 60 days and 27 postings, which the run notes show. 2 batches, 478s, ten provider retries (rate limits) recorded. Band refused. Competitive. Skills: Data visualisation 15%, Python 15%, SQL 15%, ETL 7%, Spark 7%, extractable from 4 of 27 postings. |
 
 Reproduce them:
 
@@ -45,7 +45,13 @@ carry four postings with extractable skills. Those employers' India roles are mo
 analytics. Adzuna returns short
 snippets, so there is little to extract; the number is honest about the text, not about the market.
 
-The bigger reason the skill counts look thin is the corpus size. These recordings use `FETCH_LIMIT=15`
-so that each one finishes inside a minute of free-tier tokens; the product default is 40 postings, which
-puts two to three times more descriptions in front of the extractor and takes two to four minutes of
-pacing. The samples show the machinery working, not the best corpus the agent can build.
+These recordings use the product defaults, `FETCH_LIMIT=40` and `MIN_POSTINGS=15`, so the corpus is the
+one the agent would build in normal use. Runs take three to eight minutes on Groq's free tier, and most
+of that is waiting for the 8,000 tokens/minute window; the waits and any rate-limit retries are printed
+in each brief's run notes.
+
+What 40 postings showed: the Austin corpus reached 16 of 40 postings with extractable skills and a
+usable skills list. The Bangalore corpora did not improve with size, 5 of 39 and 4 of 27, because the
+India-eligible postings there come mostly from Adzuna's short snippets rather than from the boards with
+full adverts. That is a corpus fact about Indian data-analyst listings on free sources, not a limit I
+can raise the posting count to fix.

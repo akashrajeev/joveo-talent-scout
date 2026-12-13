@@ -1,37 +1,37 @@
 {
   "role_title": "Data Analyst",
-  "location": "Bangalore, India",
-  "generated_at": "2026-12-13T04:31:33.873600Z",
+  "location": "Bangalore",
+  "generated_at": "2026-12-13T04:41:57.110200Z",
   "currency": "INR",
-  "postings_analysed": 15,
-  "summary": "There are 15 relevant postings for Data Analyst in Bangalore, India, posted by 14 distinct employers. This volume indicates a healthy supply of opportunities, with all postings created in the last 14 days, suggesting an active market.",
+  "postings_analysed": 39,
+  "summary": "There are 39 relevant Data Analyst postings in Bangalore, posted by 27 distinct employers, indicating a sizeable pool of opportunities. All postings are recent, with the newest on 2026-12-12, so the market is actively hiring.",
   "insights": [
     {
       "id": "demand_volume",
       "dimension": "demand",
-      "text": "15 relevant postings for Data Analyst in Bangalore, India, posted by 14 distinct employers.",
-      "confidence": "Medium",
-      "evidence_count": 15,
+      "text": "39 relevant postings for Data Analyst in Bangalore, posted by 27 distinct employers.",
+      "confidence": "High",
+      "evidence_count": 39,
       "agreement": 1.0,
-      "confidence_reason": "15 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+      "confidence_reason": "39 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
     },
     {
       "id": "demand_recency",
       "dimension": "demand",
-      "text": "15 of 15 postings (100%) were created in the last 14 days, so the market is active.",
-      "confidence": "Medium",
-      "evidence_count": 15,
+      "text": "39 of 39 postings (100%) were created in the last 14 days, so the market is active.",
+      "confidence": "High",
+      "evidence_count": 39,
       "agreement": 1.0,
-      "confidence_reason": "15 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+      "confidence_reason": "39 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
     },
     {
       "id": "demand_employers",
       "dimension": "demand",
-      "text": "The three largest hirers (BlackRock (2), Cisco (1), Motive (1)) account for 27% of postings across 14 employers.",
+      "text": "The three largest hirers (capco (8), Cisco (2), BlackRock (2)) account for 31% of postings across 27 employers.",
       "confidence": "Low",
-      "evidence_count": 15,
-      "agreement": 0.267,
-      "confidence_reason": "15 postings, 27% consistency: below the Medium threshold, directional only"
+      "evidence_count": 39,
+      "agreement": 0.308,
+      "confidence_reason": "39 postings, 31% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "compensation_band",
@@ -45,33 +45,33 @@
     {
       "id": "compensation_disclosure",
       "dimension": "compensation",
-      "text": "1 of 15 postings (7%) state pay; 0 carry only an estimate by the job board.",
+      "text": "1 of 39 postings (3%) state pay; 0 carry only an estimate by the job board.",
       "confidence": "Low",
-      "evidence_count": 15,
-      "agreement": 0.067,
-      "confidence_reason": "15 postings, 7% consistency: below the Medium threshold, directional only"
+      "evidence_count": 39,
+      "agreement": 0.026,
+      "confidence_reason": "39 postings, 3% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_top",
       "dimension": "skills",
-      "text": "Most requested skills: SQL (27%), Data visualisation (20%), Python (20%), ETL (13%), Spark (13%), counted once per posting across 15 postings.",
+      "text": "Most requested skills: SQL (13%), Data visualisation (10%), Python (10%), ETL (5%), Power BI (5%), counted once per posting across 39 postings.",
       "confidence": "Low",
-      "evidence_count": 4,
-      "agreement": 0.267,
-      "confidence_reason": "4 postings, 27% consistency: below the Medium threshold, directional only"
+      "evidence_count": 5,
+      "agreement": 0.128,
+      "confidence_reason": "5 postings, 13% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_differentiators",
       "dimension": "skills",
-      "text": "Skills that separate candidates without being universal: SQL (27%), Data visualisation (20%), Python (20%), ETL (13%), Spark (13%).",
+      "text": "Skills that separate candidates without being universal: SQL (13%), Data visualisation (10%), Python (10%).",
       "confidence": "Low",
-      "evidence_count": 15,
-      "agreement": 0.187,
-      "confidence_reason": "15 postings, 19% consistency: below the Medium threshold, directional only"
+      "evidence_count": 39,
+      "agreement": 0.111,
+      "confidence_reason": "39 postings, 11% consistency: below the Medium threshold, directional only"
     }
   ],
   "recommendations": {
-    "job_title": "Data Analyst – Bangalore, India (highlighting strong demand)",
+    "job_title": "Data Analyst – Bangalore; use the standard title to match the majority of postings.",
     "salary_band": {
       "currency": "INR",
       "period": "year",
@@ -85,48 +85,51 @@
       "Data visualisation",
       "Python",
       "ETL",
-      "Spark"
+      "Power BI"
     ],
-    "rationale": "The band aligns with the sole disclosed figure, and the listed skills reflect the most frequently mentioned requirements."
+    "rationale": "The band reflects the only disclosed figure, and the skill list mirrors the most frequently mentioned requirements. This aligns the advert with market expectations."
   },
   "hiring_outlook": {
-    "outlook": "Favourable",
-    "reason": "15 postings from 14 employers is enough depth for candidates to find the role, and no small group of employers dominates it.",
-    "rule": "healthy_supply (n >= 12)"
+    "outlook": "Competitive",
+    "reason": "39 postings from 27 employers means many buyers chasing the same profile, so a standard advert will not stand out.",
+    "rule": "crowded_market (n >= 25 and employers >= 10)"
   },
   "run_notes": {
     "source_mode": "multi",
     "sources": {
       "served": {
         "adzuna": 14,
+        "company-boards": 1,
         "remotive": 0,
         "jobicy": 1,
         "himalayas": 0,
-        "arbeitnow": 14
+        "arbeitnow": 15
       },
       "skipped": {},
-      "cache_hits": 33,
+      "cache_hits": 54,
       "remote_first": false
     },
     "llm_provider": "model",
     "llm_model": "openai/gpt-oss-120b",
     "questions_asked": [],
     "answers_given": [],
-    "postings_fetched": 15,
-    "postings_after_dedupe": 15,
+    "postings_fetched": 39,
+    "postings_after_dedupe": 39,
     "duplicates_removed": 0,
-    "batches": 1,
+    "batches": 2,
     "fetch_attempts": 1,
     "broaden_notes": [],
     "assumptions": [
-      "pacing: waited 58s for the 8000 tokens/minute window (3240 tokens requested)"
+      "pacing: waited 117s for the 8000 tokens/minute window (5521 tokens requested)",
+      "pacing: waited 57s for the 8000 tokens/minute window (3708 tokens requested)",
+      "pacing: waited 57s for the 8000 tokens/minute window (2538 tokens requested)"
     ],
     "api_errors": [],
     "model_retries": [],
     "preferences_used": {},
     "preferences_saved": {
       "currency": "INR",
-      "default_location": "Bangalore, India",
+      "default_location": "Bangalore",
       "run_count": 1
     },
     "plan": {
@@ -136,13 +139,13 @@
         "BI Analyst",
         "Analytics Associate"
       ],
-      "location": "Bangalore, India",
+      "location": "Bangalore",
       "country_code": "IN",
       "days_back": 30,
       "target_postings": 50,
-      "rationale": "These titles cover common synonyms for data analysis roles recruiters use while staying specific to Bangalore.",
+      "rationale": "These titles cover common synonyms for data analysis roles recruiters use while staying specific to the requested function.",
       "broaden_level": 0
     },
-    "duration_seconds": 62.72
+    "duration_seconds": 180.94
   }
 }

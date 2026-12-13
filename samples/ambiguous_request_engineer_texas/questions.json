@@ -2,7 +2,7 @@
   "questions_asked": [
     {
       "id": "q1",
-      "question": "Which engineering discipline are you looking for?",
+      "question": "Which engineering discipline are you looking to hire for?",
       "answer": "Software engineer"
     },
     {
@@ -14,7 +14,7 @@
   "answers_given": [
     {
       "id": "q1",
-      "question": "Which engineering discipline are you looking for?",
+      "question": "Which engineering discipline are you looking to hire for?",
       "answer": "Software engineer"
     },
     {
@@ -30,13 +30,13 @@
       "questions": [
         {
           "id": "q1",
-          "question": "Which engineering discipline are you looking for?",
-          "why_it_matters": "Different engineering disciplines (e.g., civil, mechanical, software) require different talent pools.",
+          "question": "Which engineering discipline are you looking to hire for?",
+          "why_it_matters": "Different engineering disciplines have distinct talent pools and skill requirements.",
           "options": [
-            "Civil",
             "Mechanical",
-            "Software",
             "Electrical",
+            "Software",
+            "Civil",
             "Other"
           ],
           "default_if_unanswered": "Software"
@@ -44,7 +44,7 @@
         {
           "id": "q2",
           "question": "Which city in Texas should the role be based in?",
-          "why_it_matters": "Talent availability and salary expectations vary by city.",
+          "why_it_matters": "Location determines the local talent market and salary expectations.",
           "options": [
             "Austin",
             "Dallas",

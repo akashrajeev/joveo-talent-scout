@@ -68,11 +68,12 @@ These are the ones I know about, not a theoretical list.
   fifteen stated pay, so the band is the job board's own estimate and is labelled as such.
 - **Skill counts are limited by the corpus, and the fix only partly worked.** Sources are interleaved
   round-robin so no single one dominates, plus the employers' own career boards, which lifted the Austin
-  run from one posting with extractable skills to four. For the Bangalore data-analyst query the key-free boards returned almost nothing
+  run from one posting with extractable skills to sixteen of forty. For the Bangalore data-analyst query the key-free boards returned almost nothing
   eligible for India, so the corpus stayed Adzuna-dominated and only four of fifteen postings yielded
-  skills. Adzuna returns short snippets; the number is honest about the text, not about the market. The
-  samples are also recorded at 15 postings to fit a free-tier minute, against a default of 40, which is
-  the larger constraint of the two.
+  skills. Adzuna returns short snippets, and at the default 40 postings the Bangalore runs still found
+  only 5 of 39 and 4 of 27 with extractable skills, while Austin reached 16 of 40. The difference is the
+  corpus, not the pipeline: Indian data-analyst listings on these free sources are mostly short Adzuna
+  snippets. Raising the posting count does not fix it.
 - **Free-tier pacing dominates wall clock.** A 15-posting run takes about a minute on Groq's 8,000
   tokens/minute tier and the ambiguous run about two, most of it waiting for the token window rather
   than thinking.
