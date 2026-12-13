@@ -1,118 +1,132 @@
 {
   "role_title": "Data Analyst",
-  "location": "Bangalore",
-  "generated_at": "2026-12-13T03:51:27.272118Z",
+  "location": "Bangalore, India",
+  "generated_at": "2026-12-13T04:15:47.202510Z",
   "currency": "INR",
-  "postings_analysed": 33,
-  "summary": "There are 33 relevant postings for Data Analyst in Bangalore, from 14 distinct employers. The middle 50% of disclosed pay runs ₹8.8L to ₹14.8L a year, with a median of ₹11.6L. Competitive market: 33 postings from 14 employers means many buyers chasing the same profile, so a standard advert will not stand out.",
+  "postings_analysed": 15,
+  "summary": "There are 15 relevant postings for Data Analyst in Bangalore, India, posted by 14 distinct employers. All postings are recent, with the newest on 2026-12-12, indicating an active market.",
   "insights": [
     {
       "id": "demand_volume",
       "dimension": "demand",
-      "text": "33 relevant postings for Data Analyst in Bangalore, posted by 14 distinct employers.",
-      "confidence": "High",
-      "evidence_count": 33,
+      "text": "15 relevant postings for Data Analyst in Bangalore, India, posted by 14 distinct employers.",
+      "confidence": "Medium",
+      "evidence_count": 15,
       "agreement": 1.0,
-      "confidence_reason": "33 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
+      "confidence_reason": "15 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
     },
     {
       "id": "demand_recency",
       "dimension": "demand",
-      "text": "21 of 33 postings (64%) were created in the last 14 days, so the market is active.",
+      "text": "15 of 15 postings (100%) were created in the last 14 days, so the market is active.",
       "confidence": "Medium",
-      "evidence_count": 33,
-      "agreement": 0.636,
-      "confidence_reason": "33 postings, 64% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+      "evidence_count": 15,
+      "agreement": 1.0,
+      "confidence_reason": "15 postings, 100% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
     },
     {
       "id": "demand_employers",
       "dimension": "demand",
-      "text": "The three largest hirers (Cult.fit (4), Tata Consultancy Services (4), HexaPay (3)) account for 33% of postings across 14 employers.",
+      "text": "The three largest hirers (BlackRock (2), Cisco (1), Future Standard (1)) account for 27% of postings across 14 employers.",
       "confidence": "Low",
-      "evidence_count": 33,
-      "agreement": 0.333,
-      "confidence_reason": "33 postings, 33% consistency: below the Medium threshold, directional only"
+      "evidence_count": 15,
+      "agreement": 0.267,
+      "confidence_reason": "15 postings, 27% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "compensation_band",
       "dimension": "compensation",
-      "text": "Median disclosed pay is ₹11.6L a year, with a middle 50% of ₹8.8L to ₹14.8L (from 28 of 33 postings that state pay).",
-      "confidence": "High",
-      "evidence_count": 28,
-      "agreement": 0.848,
-      "confidence_reason": "28 postings, 85% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
+      "text": "Too few postings stated pay to quote a band; the brief recommends a band only when at least 4 postings disclose it (found 1).",
+      "confidence": "Low",
+      "evidence_count": 1,
+      "agreement": 0.0,
+      "confidence_reason": "1 postings, 0% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "compensation_disclosure",
       "dimension": "compensation",
-      "text": "28 of 33 postings (85%) state pay; 0 carry only an estimate by the job board.",
-      "confidence": "High",
-      "evidence_count": 33,
-      "agreement": 0.848,
-      "confidence_reason": "33 postings, 85% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
+      "text": "1 of 15 postings (7%) state pay; 0 carry only an estimate by the job board.",
+      "confidence": "Low",
+      "evidence_count": 15,
+      "agreement": 0.067,
+      "confidence_reason": "15 postings, 7% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_top",
       "dimension": "skills",
-      "text": "Most requested skills: SQL (100%), Excel (48%), Python (42%), Looker (36%), Power BI (36%), counted once per posting across 33 postings.",
-      "confidence": "High",
-      "evidence_count": 33,
-      "agreement": 1.0,
-      "confidence_reason": "33 postings, 100% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
+      "text": "Most requested skills: SQL (33%), Data visualisation (20%), Python (20%), ETL (13%), Power BI (13%), counted once per posting across 15 postings.",
+      "confidence": "Low",
+      "evidence_count": 5,
+      "agreement": 0.333,
+      "confidence_reason": "5 postings, 33% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_differentiators",
       "dimension": "skills",
-      "text": "Skills that separate candidates without being universal: Python (42%), Looker (36%), Power BI (36%), Stakeholder communication (27%), Data visualisation (24%).",
+      "text": "Skills that separate candidates without being universal: SQL (33%), Data visualisation (20%), Python (20%), ETL (13%), Power BI (13%).",
       "confidence": "Low",
-      "evidence_count": 33,
-      "agreement": 0.333,
-      "confidence_reason": "33 postings, 33% consistency: below the Medium threshold, directional only"
+      "evidence_count": 15,
+      "agreement": 0.2,
+      "confidence_reason": "15 postings, 20% consistency: below the Medium threshold, directional only"
     }
   ],
   "recommendations": {
-    "job_title": "Data Analyst",
+    "job_title": "Data Analyst – Bangalore, India; aligns with the observed role title and location.",
     "salary_band": {
       "currency": "INR",
       "period": "year",
-      "low": 880000.0,
-      "high": 1485000.0,
-      "display": "₹8.8L to ₹14.8L a year",
-      "note": "Band set at the observed interquartile range so the advert is competitive without leading the market."
+      "low": null,
+      "high": null,
+      "display": "not recommended",
+      "note": "No band recommended: neither employers nor the job board supplied enough pay data."
     },
     "skills_to_lead": [
       "SQL",
-      "Excel",
+      "Data visualisation",
       "Python",
-      "Looker",
+      "ETL",
       "Power BI"
     ],
-    "rationale": "Titles are being searched as Data Analyst, so the advert should match the title candidates actually search for. Skills listed are the ones most often required in the postings collected."
+    "rationale": "The recommended band reflects the lack of disclosed pay data, and the skill list mirrors the most frequently mentioned requirements."
   },
   "hiring_outlook": {
-    "outlook": "Competitive",
-    "reason": "33 postings from 14 employers means many buyers chasing the same profile, so a standard advert will not stand out.",
-    "rule": "crowded_market (n >= 25 and employers >= 10)"
+    "outlook": "Favourable",
+    "reason": "15 postings from 14 employers is enough depth for candidates to find the role, and no small group of employers dominates it.",
+    "rule": "healthy_supply (n >= 12)"
   },
   "run_notes": {
-    "source_mode": "fixture",
-    "llm_provider": "offline-rules",
-    "llm_model": "deterministic-offline",
+    "source_mode": "multi",
+    "sources": {
+      "served": {
+        "adzuna": 14,
+        "remotive": 0,
+        "jobicy": 1,
+        "himalayas": 0,
+        "arbeitnow": 14
+      },
+      "skipped": {},
+      "cache_hits": 33,
+      "remote_first": false
+    },
+    "llm_provider": "model",
+    "llm_model": "openai/gpt-oss-120b",
     "questions_asked": [],
     "answers_given": [],
-    "postings_fetched": 76,
-    "postings_after_dedupe": 33,
-    "duplicates_removed": 43,
-    "batches": 2,
+    "postings_fetched": 15,
+    "postings_after_dedupe": 15,
+    "duplicates_removed": 0,
+    "batches": 1,
     "fetch_attempts": 1,
     "broaden_notes": [],
-    "assumptions": [],
+    "assumptions": [
+      "pacing: waited 58s for the 8000 tokens/minute window (3240 tokens requested)"
+    ],
     "api_errors": [],
     "model_retries": [],
     "preferences_used": {},
     "preferences_saved": {
       "currency": "INR",
-      "default_location": "Bangalore",
+      "default_location": "Bangalore, India",
       "run_count": 1
     },
     "plan": {
@@ -120,16 +134,15 @@
         "Data Analyst",
         "Business Analyst",
         "BI Analyst",
-        "Analytics Associate",
-        "Insights Analyst"
+        "Analytics Associate"
       ],
-      "location": "Bangalore",
-      "country_code": "in",
+      "location": "Bangalore, India",
+      "country_code": "IN",
       "days_back": 30,
       "target_postings": 50,
-      "rationale": "Search Data Analyst in Bangalore over the last 30 days, plus close title variants.",
+      "rationale": "These titles cover common synonyms for data analysis roles recruiters use while staying specific to Bangalore.",
       "broaden_level": 0
     },
-    "duration_seconds": 0.04
+    "duration_seconds": 62.68
   }
 }

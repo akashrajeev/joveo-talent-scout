@@ -84,10 +84,12 @@ def fetch_job_postings(
     if cache is not None:
         cache.extend(postings)
 
+    report = getattr(source, "report", None)
     summary = {
         "count": len(postings),
         "query": query,
         "location": location,
+        "sources": report.as_dict() if report is not None and hasattr(report, "as_dict") else {},
         "postings": [
             {
                 "id": p.id,

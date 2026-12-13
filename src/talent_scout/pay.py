@@ -104,6 +104,10 @@ def parse_pay_text(text: str, default_currency: Currency = Currency.USD) -> PayM
     if any(word in lowered for word in ("negotiable", "as per industry", "competitive salary", "doe")):
         return None
 
+    # "70k" style shorthand, common on remote boards: expand before parsing.
+    text = re.sub(r"(?i)(\d+(?:\.\d+)?)\s*k\b", lambda m: str(int(float(m.group(1)) * 1000)), text)
+    lowered = text.lower()
+
     # Lakhs per annum, the common Indian form: "8-12 LPA", "12 LPA".
     lpa = re.search(rf"{_NUM}\s*(?:-|to)\s*{_NUM}\s*lpa", lowered)
     if lpa:
@@ -113,6 +117,10 @@ def parse_pay_text(text: str, default_currency: Currency = Currency.USD) -> PayM
     if single_lpa:
         value = _to_float(single_lpa.group(1)) * 100_000
         return PayMention(value, value, PayPeriod.year, Currency.INR)
+    lakh = re.search(rf"{_NUM}\s*(?:-|to)\s*{_NUM}\s*(?:l|lakh|lakhs)\b", lowered)
+    if lakh:
+        low, high = _to_float(lakh.group(1)) * 100_000, _to_float(lakh.group(2)) * 100_000
+        return PayMention(low, high, PayPeriod.year, Currency.INR)
 
     period = _detect_period(lowered)
     currency = _detect_currency(lowered, default_currency)
@@ -169,6 +177,23 @@ def posting_annual_range(posting: Posting, target: Currency) -> tuple[float, flo
         if mention:
             return mention.annual_range(target)
     return None
+
+
+# Below these annual figures a value cannot be a real salary for the currency, so
+# it is treated as a parsing or data error rather than quoted. Real boards do
+# return figures like "2" for a rupee amount, and a brief must not print them.
+MIN_PLAUSIBLE_ANNUAL: dict[Currency, float] = {
+    Currency.INR: 150_000,
+    Currency.USD: 12_000,
+    Currency.EUR: 12_000,
+    Currency.GBP: 12_000,
+    Currency.AED: 24_000,
+    Currency.SGD: 12_000,
+}
+
+
+def is_plausible_annual(amount: float, currency: Currency) -> bool:
+    return amount >= MIN_PLAUSIBLE_ANNUAL.get(currency, 10_000)
 
 
 def quantile(sorted_values: list[float], q: float) -> float | None:

@@ -17,6 +17,8 @@ def settings(tmp_path) -> Settings:
         min_postings=15,
         max_postings=300,
         batch_size=25,
+        # Tests must never pace: the token window would sleep for real.
+        tpm_limit=10_000_000,
         max_broaden_retries=2,
         store_path=tmp_path / "store.json",
         review_plan=False,

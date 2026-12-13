@@ -18,7 +18,18 @@ from .render import brief_to_markdown
 from .config import Settings
 from .graph import build_graph
 from .models import Brief
-from .sources import AdzunaSource, FixtureSource, JobsSource
+from .sources import (
+    AdzunaSource,
+    ArbeitnowSource,
+    FixtureSource,
+    HimalayasSource,
+    JobicySource,
+    JobsAPIError,
+    JobsSource,
+    MultiSource,
+    RemotiveSource,
+    ResponseCache,
+)
 from .store import JsonFileStore
 from .tools import activate_source
 
@@ -74,22 +85,58 @@ class ScoutService:
 
     # -- source ------------------------------------------------------------
     def source(self) -> JobsSource:
-        if self.settings.jobs_source == "adzuna":
-            return AdzunaSource(
-                self.settings.adzuna_app_id,
-                self.settings.adzuna_app_key,
-                country_code=self.settings.adzuna_country,
-                timeout=self.settings.fetch_timeout_seconds,
+        """Build the jobs layer for this run.
+
+        * ``fixture`` - synthetic, used by the tests only.
+        * ``adzuna`` - Adzuna alone; raises if the key is missing.
+        * ``multi`` (default) - Adzuna first when a key is present (it is the only
+          source that searches by city), then the key-free public boards. Every
+          source that answers contributes, and the run notes name them.
+        """
+        mode = (self.settings.jobs_source or "multi").lower()
+        if mode == "fixture":
+            return FixtureSource()
+
+        cache = ResponseCache(self.settings.jobs_cache_dir)
+        sources: list[JobsSource] = []
+        if self.settings.adzuna_app_id and self.settings.adzuna_app_key:
+            sources.append(
+                AdzunaSource(
+                    self.settings.adzuna_app_id,
+                    self.settings.adzuna_app_key,
+                    country_code=self.settings.adzuna_country,
+                    timeout=self.settings.fetch_timeout_seconds,
+                    cache=cache,
+                )
             )
-        return FixtureSource()
+        elif mode == "adzuna":
+            raise JobsAPIError(
+                "Adzuna credentials missing: set ADZUNA_APP_ID and ADZUNA_APP_KEY, "
+                "or set JOBS_SOURCE=multi to use the key-free boards"
+            )
+
+        if mode in {"multi", "public"}:
+            sources.extend(
+                [
+                    RemotiveSource(cache=cache, timeout=self.settings.fetch_timeout_seconds),
+                    JobicySource(cache=cache, timeout=self.settings.fetch_timeout_seconds),
+                    HimalayasSource(cache=cache, timeout=self.settings.fetch_timeout_seconds),
+                    ArbeitnowSource(cache=cache, timeout=self.settings.fetch_timeout_seconds),
+                ]
+            )
+        if not sources:
+            raise JobsAPIError(f"no jobs source configured for JOBS_SOURCE={mode!r}")
+        if len(sources) == 1:
+            return sources[0]
+        return MultiSource(sources, cache=cache)
 
     # -- runs --------------------------------------------------------------
     def start(self, request_text: str, *, user_id: str = "local", review_plan: bool | None = None) -> RunView:
         review_plan = self.settings.review_plan if review_plan is None else review_plan
         thread_id = uuid.uuid4().hex[:12]
         graph = self.graph(review_plan)
-        activate_source(self.source())
         try:
+            activate_source(self.source())
             result = graph.invoke(
                 {
                     "request_text": request_text,
@@ -111,8 +158,8 @@ class ScoutService:
         if found is None:
             return RunView(thread_id=thread_id, status="error", error="unknown thread_id")
         _, graph, _ = found
-        activate_source(self.source())
         try:
+            activate_source(self.source())
             result = graph.invoke(Command(resume=resume_value), {"configurable": {"thread_id": thread_id}})
         except Exception as exc:
             return RunView(thread_id=thread_id, status="error", error=f"{type(exc).__name__}: {exc}")

@@ -112,6 +112,9 @@ def _postings(count: int) -> list[Posting]:
 
 
 def test_large_corpus_is_batched_with_send_api(settings):
+    from dataclasses import replace
+
+    settings = replace(settings, fetch_limit=240)  # lift the run cap so 240 survive
     service = ScoutService(settings, store=JsonFileStore(settings.store_path))
     service.source = lambda: _StubSource(_postings(240))
     view, _ = run_to_completion(service, "Data Analyst, Bangalore")
@@ -155,3 +158,34 @@ def test_remembered_location_changes_the_next_run(settings):
     assert second.brief.location.startswith("Bangalore")
     assert any("remembered location" in note for note in second.brief.run_notes.assumptions)
     assert second.brief.run_notes.preferences_saved["run_count"] == 2
+
+
+def test_batches_are_sized_by_tokens_not_just_count(settings):
+    """Long descriptions split into more batches instead of overflowing the token cap."""
+    from dataclasses import replace
+
+    tight = replace(settings, batch_token_budget=800, batch_size=25, fetch_limit=50)
+    service = ScoutService(tight, store=JsonFileStore(tight.store_path))
+    long_description = "We need SQL, Python, Power BI and stakeholder communication. " * 40  # ~600 words
+    postings = [
+        Posting(
+            id=f"long{i}",
+            title="Data Analyst",
+            company=f"Employer {i}",
+            location="Bangalore, Karnataka",
+            description=long_description,
+            salary_currency=Currency.INR,
+        )
+        for i in range(12)
+    ]
+    service.source = lambda: _StubSource(postings)
+    view, _ = run_to_completion(service, "Data Analyst, Bangalore")
+    assert view.brief is not None
+    assert view.brief.postings_analysed == 12
+    assert view.brief.run_notes.batches >= 2, "token budget should force more, smaller batches"
+
+    generous = replace(settings, batch_token_budget=50_000, batch_size=25, fetch_limit=50)
+    wide = ScoutService(generous, store=JsonFileStore(generous.store_path))
+    wide.source = lambda: _StubSource(postings)
+    view_wide, _ = run_to_completion(wide, "Data Analyst, Bangalore")
+    assert view_wide.brief.run_notes.batches == 1, "a generous budget should keep one batch"

@@ -76,6 +76,15 @@ def brief_to_markdown(brief: Brief) -> str:
     lines.append("")
     lines.append(f"- Source: {notes.source_mode}; extraction: {notes.llm_provider} "
                  f"({notes.llm_model}); batches: {notes.batches}")
+    if notes.sources:
+        served = notes.sources.get("served") or {}
+        skipped = notes.sources.get("skipped") or {}
+        if served:
+            lines.append("- Postings served by: " + ", ".join(f"{k} ({v})" for k, v in served.items()))
+        if skipped:
+            lines.append("- Sources skipped: " + "; ".join(f"{k}: {v}" for k, v in skipped.items()))
+        if notes.sources.get("cache_hits"):
+            lines.append(f"- Cached responses reused: {notes.sources['cache_hits']}")
     lines.append(
         f"- Postings fetched: {notes.postings_fetched}; after dedupe: {notes.postings_after_dedupe}; "
         f"duplicates removed: {notes.duplicates_removed}; fetch attempts: {notes.fetch_attempts}"

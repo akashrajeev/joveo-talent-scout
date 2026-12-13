@@ -37,18 +37,27 @@ def compose_brief(
     insights = build_insights(analysis, specs, narrative.insight_texts)
 
     pay = analysis.pay
-    has_band = pay.p25 is not None and pay.p75 is not None
+    low, high = (pay.p25, pay.p75) if pay.band_basis == "disclosed" else (pay.predicted_p25, pay.predicted_p75)
+    has_band = low is not None and high is not None
+    band_note = narrative.salary_band_note
+    if pay.band_basis == "predicted":
+        band_note = (
+            "Band built from the job board's own salary estimates: too few employers stated pay for a "
+            "disclosed band, so treat it as indicative. " + (band_note or "")
+        ).strip()
+    elif pay.band_basis == "none":
+        band_note = "No band recommended: neither employers nor the job board supplied enough pay data."
     band = SalaryBand(
         currency=pay.currency,
         period=pay.period,
-        low=pay.p25 if has_band else None,
-        high=pay.p75 if has_band else None,
+        low=low if has_band else None,
+        high=high if has_band else None,
         display=(
-            f"{format_money(pay.p25, pay.currency)} to {format_money(pay.p75, pay.currency)} a year"
+            f"{format_money(low, pay.currency)} to {format_money(high, pay.currency)} a year"
             if has_band
             else "not recommended"
         ),
-        note=narrative.salary_band_note,
+        note=band_note,
     )
 
     skills = narrative.skills_to_lead or [s.skill for s in analysis.skills[:5]]

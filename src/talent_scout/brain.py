@@ -64,6 +64,11 @@ class Brain:
         out, self.degradations = self.degradations, []
         return out
 
+    def drain_pacing(self) -> list[str]:
+        if self.llm is None:
+            return []
+        return self.llm.drain_pacing()
+
     def _note_degradation(self, stage: str, reason: str) -> None:
         message = f"{stage}: {reason}; deterministic fallback used"
         if message not in self.degradations:
@@ -148,6 +153,7 @@ class Brain:
         """
         if self.llm is not None:
             try:
+                self.llm.pace([m.content if isinstance(m.content, str) else str(m.content) for m in messages], 400)
                 bound = self.llm.bind_tools(JOBS_TOOLS)
                 reply = bound.invoke(messages)
                 if isinstance(reply, AIMessage):
@@ -159,7 +165,7 @@ class Brain:
         if turn > 0:
             return AIMessage(content="Enough postings collected.")
         titles = plan.titles[:2] or ["job"]
-        per_call = max(10, plan.target_postings)
+        per_call = max(5, min(self.settings.fetch_limit, plan.target_postings))
         calls = []
         for index, title in enumerate(titles, start=1):
             calls.append(
@@ -185,7 +191,7 @@ class Brain:
                 "posting_id": p.id,
                 "title": p.title,
                 "company": p.company,
-                "description": p.description[:1200],
+                "description": p.description[:900],
             }
             for p in postings
         ]
@@ -202,6 +208,16 @@ class Brain:
             for posting in postings:
                 if posting.id in missing:
                     signals.append(offline.signals(posting))
+            # The model sees a truncated description; the taxonomy scan sees the
+            # whole posting. Union them so a skill named late is not lost.
+            by_id = {s.posting_id: s for s in signals}
+            for posting in postings:
+                extra = offline.signals(posting).skills
+                signal = by_id.get(posting.id)
+                if signal is None:
+                    continue
+                merged = list(dict.fromkeys(list(signal.skills) + extra))
+                signal.skills = merged
             parsed.postings = signals
             parsed.batch_index = batch_index
             return parsed

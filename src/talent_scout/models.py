@@ -221,6 +221,12 @@ class PayStats(BaseModel):
     predicted_only_count: int = 0
     outliers_excluded: int = 0
     period_mix: dict[str, int] = Field(default_factory=dict)
+    # When too few employers state pay, the job board's own estimates are used for
+    # the band instead, and the brief says which basis it used.
+    band_basis: str = Field(default="none", description="disclosed | predicted | none")
+    predicted_median: float | None = None
+    predicted_p25: float | None = None
+    predicted_p75: float | None = None
 
 
 class SkillStat(BaseModel):
@@ -291,6 +297,7 @@ class RunNotes(BaseModel):
     """The audit trail. If a number in the brief is questioned, the answer is here."""
 
     source_mode: str = ""
+    sources: dict[str, Any] = Field(default_factory=dict)
     llm_provider: str = ""
     llm_model: str = ""
     questions_asked: list[QA] = Field(default_factory=list)
@@ -372,6 +379,7 @@ class ScoutState(TypedDict, total=False):
     plan_revisions: int
 
     postings: list[Posting]
+    source_report: dict[str, Any]
     fetch_attempts: int
     fetch_errors: list[str]
     broaden_notes: list[str]

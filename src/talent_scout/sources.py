@@ -1,22 +1,33 @@
 """Job data sources.
 
-``JobsSource`` is the seam the rest of the agent talks to. Two implementations:
+One interface, several providers, so nothing above this file knows or cares which
+board answered:
 
-* ``AdzunaSource`` - the real API, with retries on rate limits and timeouts.
-* ``FixtureSource`` - recorded-shape JSON, so the graph, routing, batching and
-  brief can be run and tested with no key at all.
+* ``RemotiveSource``, ``JobicySource``, ``HimalayasSource``, ``ArbeitnowSource``
+  - public endpoints that need no key, no account and no card. They carry real
+  postings and are the primary path for a live run.
+* ``AdzunaSource`` - real and preferred when its key is present (it searches by
+  city), used as a secondary source because the card-free tier is capped at 25
+  hits a month.
+* ``FixtureSource`` - synthetic postings in the same shape, used only by tests.
+* ``MultiSource`` - tries providers in order, dedupes across them and reports
+  which ones served the run, so the brief's run notes can name them.
 
-Both return the same normalised ``Posting`` objects, so nothing downstream knows
-or cares which one it is talking to.
+Every response is cached on disk keyed by the query, so a re-run or a demo replay
+costs no calls.
 """
 
 from __future__ import annotations
 
+import hashlib
+import html
 import json
+import re
 import time
+from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Callable, Protocol
 
 import httpx
 
@@ -32,6 +43,18 @@ COUNTRY_CURRENCY: dict[str, Currency] = {
     "de": Currency.EUR,
     "ae": Currency.AED,
     "sg": Currency.SGD,
+}
+
+# Words that make a posting eligible for a country, used when a board reports a
+# free-text location instead of a country code.
+COUNTRY_ELIGIBILITY: dict[str, tuple[str, ...]] = {
+    "in": ("india", "apac", "asia", "worldwide", "anywhere", "global", "remote"),
+    "us": ("united states", "usa", "u.s.", "us only", "americas", "north america",
+           "worldwide", "anywhere", "global", "remote"),
+    "gb": ("united kingdom", "uk", "europe", "emea", "worldwide", "anywhere", "global", "remote"),
+    "de": ("germany", "europe", "emea", "worldwide", "anywhere", "global", "remote"),
+    "ae": ("uae", "united arab emirates", "middle east", "worldwide", "anywhere", "global", "remote"),
+    "sg": ("singapore", "apac", "asia", "worldwide", "anywhere", "global", "remote"),
 }
 
 
@@ -53,22 +76,439 @@ class JobsSource(Protocol):
 
 
 # ---------------------------------------------------------------------------
-# Shared parsing
+# Small helpers
+# ---------------------------------------------------------------------------
+
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def strip_html(raw: str | None) -> str:
+    if not raw:
+        return ""
+    text = _TAG_RE.sub(" ", raw)
+    return " ".join(html.unescape(text).split())
+
+
+def _date_from_epoch(value: Any) -> date | None:
+    try:
+        return datetime.utcfromtimestamp(int(value)).date()
+    except (TypeError, ValueError):
+        return None
+
+
+def _date_from_iso(value: Any) -> date | None:
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00")).date()
+    except ValueError:
+        return None
+
+
+def eligible_for_country(place_text: str, country_code: str) -> bool:
+    """True when a posting's own location text does not exclude the target country.
+
+    Boards that do not report a location return True: unknown is not a reason to
+    drop a posting, and the run notes say which boards were remote-first.
+    """
+    text = (place_text or "").strip().lower()
+    if not text:
+        return True
+    words = COUNTRY_ELIGIBILITY.get(country_code.lower(), ("worldwide", "anywhere", "global"))
+    return any(word in text for word in words)
+
+
+_TITLE_STOPWORDS = {"the", "and", "for", "with", "job", "role", "remote"}
+
+
+def title_matches(title: str, query: str) -> bool:
+    """Keep postings whose title actually carries the search, not just one word of it.
+
+    A two-word query needs both words: "Data Analyst" must not match "Data Center
+    Design Lead". Longer queries tolerate one missing word so "senior data analyst"
+    still matches "Data Analyst, Senior".
+    """
+    words = [
+        w for w in re.split(r"[^a-z0-9+#]+", query.lower())
+        if len(w) > 2 and w not in _TITLE_STOPWORDS
+    ]
+    if not words:
+        return True
+    lowered = title.lower()
+    hits = sum(1 for word in words if word in lowered)
+    if len(words) <= 2:
+        return hits == len(words)
+    return hits >= len(words) - 1
+
+
+def relevance(title: str, query: str) -> int:
+    """Order matches so the most on-title postings survive the limit."""
+    words = [w for w in re.split(r"[^a-z0-9+#]+", query.lower()) if len(w) > 2]
+    lowered = title.lower()
+    return sum(1 for word in words if word in lowered)
+
+
+# ---------------------------------------------------------------------------
+# Response cache
 # ---------------------------------------------------------------------------
 
 
-def _parse_date(raw: str | None) -> date | None:
-    """Parse the ISO-8601 timestamps Adzuna returns, and plain dates from fixtures."""
-    if not raw:
-        return None
+class ResponseCache:
+    """Raw responses on disk, keyed by source and query.
+
+    A cached run costs no API calls, which matters for a demo replay and for
+    boards with a monthly cap.
+    """
+
+    def __init__(self, root: Path | str | None):
+        self.root = Path(root) if root else None
+        self.hits = 0
+        self.misses = 0
+
+    def _path(self, source: str, params: dict[str, Any]) -> Path | None:
+        if self.root is None:
+            return None
+        digest = hashlib.sha1(json.dumps(params, sort_keys=True, default=str).encode()).hexdigest()[:16]
+        return self.root / source / f"{digest}.json"
+
+    def get(self, source: str, params: dict[str, Any]) -> Any | None:
+        path = self._path(source, params)
+        if path is None or not path.exists():
+            return None
+        try:
+            payload = json.loads(path.read_text())
+        except (json.JSONDecodeError, OSError):
+            return None
+        self.hits += 1
+        return payload
+
+    def put(self, source: str, params: dict[str, Any], payload: Any) -> None:
+        path = self._path(source, params)
+        if path is None:
+            return
+        self.misses += 1
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(payload))
+        except OSError:
+            pass
+
+
+# ---------------------------------------------------------------------------
+# Shared HTTP base
+# ---------------------------------------------------------------------------
+
+
+class HttpSource:
+    """Base for the public boards: one JSON GET, cached, with retries."""
+
+    name = "http"
+    BASE = ""
+
+    def __init__(
+        self,
+        cache: ResponseCache | None = None,
+        *,
+        timeout: int = 20,
+        max_attempts: int = 3,
+        client: httpx.Client | None = None,
+    ):
+        self.cache = cache or ResponseCache(None)
+        self.max_attempts = max_attempts
+        self._client = client or httpx.Client(timeout=timeout, follow_redirects=True)
+
+    def _get_json(self, url: str, params: dict[str, Any]) -> Any:
+        cache_params = {"url": url, **params}
+        cached = self.cache.get(self.name, cache_params)
+        if cached is not None:
+            return cached
+        last_error: Exception | None = None
+        for attempt in range(1, self.max_attempts + 1):
+            try:
+                response = self._client.get(url, params=params, headers={"accept": "application/json"})
+            except httpx.HTTPError as exc:
+                last_error = exc
+                time.sleep(0.5 * attempt)
+                continue
+            if response.status_code == 200:
+                payload = response.json()
+                self.cache.put(self.name, cache_params, payload)
+                return payload
+            if response.status_code == 429 or response.status_code >= 500:
+                last_error = JobsAPIError(
+                    f"{self.name} returned HTTP {response.status_code}",
+                    status=response.status_code,
+                    retryable=True,
+                )
+                time.sleep(1.0 * attempt)
+                continue
+            raise JobsAPIError(f"{self.name} returned HTTP {response.status_code}: {response.text[:160]}",
+                               status=response.status_code)
+        raise JobsAPIError(f"{self.name} unavailable after {self.max_attempts} attempts: {last_error}",
+                           retryable=True)
+
+
+# ---------------------------------------------------------------------------
+# Public, key-free boards
+# ---------------------------------------------------------------------------
+
+
+class RemotiveSource(HttpSource):
+    """Remotive: https://remotive.com/api/remote-jobs?search=... (no key, no card).
+
+    Searchable by role, and each posting reports the location a candidate must be
+    in, which is what lets an India search stay honest about remote roles.
+    """
+
+    name = "remotive"
+    BASE = "https://remotive.com/api/remote-jobs"
+
+    def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
+        payload = self._get_json(self.BASE, {"search": query, "limit": max(50, limit)})
+        currency = COUNTRY_CURRENCY.get(country_code.lower(), Currency.USD)
+        postings: list[Posting] = []
+        for raw in payload.get("jobs", []):
+            title = (raw.get("title") or "").strip()
+            if not title or not title_matches(title, query):
+                continue
+            place = (raw.get("candidate_required_location") or "").strip()
+            if not eligible_for_country(place, country_code):
+                continue
+            salary_text = (raw.get("salary") or "").strip()
+            mention = parse_pay_text(salary_text, currency) if salary_text else None
+            postings.append(
+                Posting(
+                    id=f"remotive-{raw.get('id')}",
+                    source=self.name,
+                    title=title,
+                    company=(raw.get("company_name") or "Unknown employer").strip(),
+                    location=place or "Remote",
+                    description=strip_html(raw.get("description")),
+                    url=raw.get("url"),
+                    created_at=_date_from_iso(raw.get("publication_date")),
+                    contract_time=raw.get("job_type"),
+                    salary_min=mention.low if mention else None,
+                    salary_max=mention.high if mention else None,
+                    salary_currency=mention.currency if mention else None,
+                    salary_period=mention.period if mention else None,
+                    salary_text=salary_text or None,
+                )
+            )
+        postings.sort(key=lambda p: -relevance(p.title, query))
+        return postings[:limit]
+
+
+class JobicySource(HttpSource):
+    """Jobicy: https://jobicy.com/api/v2/remote-jobs (no key, no card), filterable by geo."""
+
+    name = "jobicy"
+    BASE = "https://jobicy.com/api/v2/remote-jobs"
+    GEO = {"in": "india", "us": "usa", "gb": "uk", "de": "germany", "ae": "uae", "sg": "singapore"}
+
+    def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
+        params: dict[str, Any] = {"count": max(20, min(limit, 50))}
+        geo = self.GEO.get(country_code.lower())
+        if geo:
+            params["geo"] = geo
+        payload = self._get_json(self.BASE, params)
+        postings: list[Posting] = []
+        for raw in payload.get("jobs", []):
+            title = (raw.get("jobTitle") or "").strip()
+            if not title or not title_matches(title, query):
+                continue
+            place = (raw.get("jobGeo") or "").strip()
+            if not eligible_for_country(place, country_code):
+                continue
+            postings.append(
+                Posting(
+                    id=f"jobicy-{raw.get('id')}",
+                    source=self.name,
+                    title=title,
+                    company=(raw.get("companyName") or "Unknown employer").strip(),
+                    location=place or "Remote",
+                    description=strip_html(raw.get("jobDescription") or raw.get("jobExcerpt")),
+                    url=raw.get("url"),
+                    created_at=_date_from_iso(raw.get("pubDate")),
+                    contract_time=", ".join(raw.get("jobType") or []) or None,
+                )
+            )
+        postings.sort(key=lambda p: -relevance(p.title, query))
+        return postings[:limit]
+
+
+class HimalayasSource(HttpSource):
+    """Himalayas: https://himalayas.app/jobs/api (no key, no card).
+
+    Paged, not searchable, so it is filtered client-side by title and by the
+    countries each posting accepts. It is the only key-free board here that
+    reports structured salary, which is worth the extra pages.
+    """
+
+    name = "himalayas"
+    BASE = "https://himalayas.app/jobs/api"
+    PAGE = 20
+    MAX_PAGES = 5
+
+    def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
+        currency = COUNTRY_CURRENCY.get(country_code.lower(), Currency.USD)
+        postings: list[Posting] = []
+        for page in range(self.MAX_PAGES):
+            payload = self._get_json(self.BASE, {"limit": self.PAGE, "offset": page * self.PAGE})
+            jobs = payload.get("jobs", []) if isinstance(payload, dict) else []
+            if not jobs:
+                break
+            for raw in jobs:
+                title = (raw.get("title") or "").strip()
+                if not title or not title_matches(title, query):
+                    continue
+                restrictions = raw.get("locationRestrictions") or []
+                place = ", ".join(restrictions) if isinstance(restrictions, list) else str(restrictions)
+                if not eligible_for_country(place, country_code):
+                    continue
+                low, high, period, cur = _himalayas_salary(raw)
+                postings.append(
+                    Posting(
+                        id=f"himalayas-{(raw.get('guid') or title)[-40:]}",
+                        source=self.name,
+                        title=title,
+                        company=(raw.get("companyName") or "Unknown employer").strip(),
+                        location=place or "Remote",
+                        description=strip_html(raw.get("description") or raw.get("excerpt")),
+                        url=raw.get("applicationLink") or raw.get("guid"),
+                        created_at=_date_from_epoch(raw.get("pubDate")),
+                        contract_time=raw.get("employmentType"),
+                        salary_min=low,
+                        salary_max=high,
+                        salary_currency=cur,
+                        salary_period=period,
+                    )
+                )
+            if len(postings) >= limit:
+                break
+        postings.sort(key=lambda p: -relevance(p.title, query))
+        return postings[:limit]
+
+
+def _himalayas_salary(raw: dict) -> tuple[float | None, float | None, PayPeriod | None, Currency | None]:
     try:
-        return datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
-    except ValueError:
-        pass
+        low = float(raw.get("minSalary")) if raw.get("minSalary") not in (None, "", "0") else None
+        high = float(raw.get("maxSalary")) if raw.get("maxSalary") not in (None, "", "0") else None
+    except (TypeError, ValueError):
+        return None, None, None, None
+    if low is None and high is None:
+        return None, None, None, None
     try:
-        return date.fromisoformat(raw[:10])
+        currency = Currency(str(raw.get("currency") or "USD").upper())
     except ValueError:
-        return None
+        currency = Currency.USD
+    period_word = str(raw.get("salaryPeriod") or "yearly").lower()
+    period = {
+        "hourly": PayPeriod.hour,
+        "daily": PayPeriod.day,
+        "monthly": PayPeriod.month,
+        "yearly": PayPeriod.year,
+        "annual": PayPeriod.year,
+    }.get(period_word, PayPeriod.year)
+    return low, high if high is not None else low, period, currency
+
+
+class ArbeitnowSource(HttpSource):
+    """Arbeitnow: https://www.arbeitnow.com/api/job-board-api (no key, no card).
+
+    A full board, not a search: filtered here by title and location. Europe-heavy,
+    which makes it a useful third opinion rather than a primary source.
+    """
+
+    name = "arbeitnow"
+    BASE = "https://www.arbeitnow.com/api/job-board-api"
+    MAX_PAGES = 3
+
+    def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
+        postings: list[Posting] = []
+        for page in range(1, self.MAX_PAGES + 1):
+            payload = self._get_json(self.BASE, {"page": page})
+            rows = payload.get("data", []) if isinstance(payload, dict) else []
+            if not rows:
+                break
+            for raw in rows:
+                title = (raw.get("title") or "").strip()
+                if not title or not title_matches(title, query):
+                    continue
+                place = (raw.get("location") or "").strip()
+                if not eligible_for_country(place, country_code):
+                    continue
+                postings.append(
+                    Posting(
+                        id=f"arbeitnow-{raw.get('slug')}",
+                        source=self.name,
+                        title=title,
+                        company=(raw.get("company_name") or "Unknown employer").strip(),
+                        location=place or ("Remote" if raw.get("remote") else ""),
+                        description=strip_html(raw.get("description")),
+                        url=raw.get("url"),
+                        created_at=_date_from_epoch(raw.get("created_at")),
+                        contract_time=", ".join(raw.get("job_types") or []) or None,
+                    )
+                )
+            if len(postings) >= limit:
+                break
+        postings.sort(key=lambda p: -relevance(p.title, query))
+        return postings[:limit]
+
+
+# ---------------------------------------------------------------------------
+# Adzuna (real, keyed, capped on the free tier)
+# ---------------------------------------------------------------------------
+
+
+class AdzunaSource(HttpSource):
+    """Adzuna search API: https://developer.adzuna.com/docs/search
+
+    The only source here that searches by city, which is why it is preferred when
+    its key is present. The card-free tier allows 25 hits a month, so it is used
+    as a secondary source and every response is cached.
+    """
+
+    name = "adzuna"
+    BASE = "https://api.adzuna.com/v1/api/jobs/{country}/search/{page}"
+
+    def __init__(self, app_id: str, app_key: str, *, country_code: str = "in", timeout: int = 20,
+                 max_attempts: int = 3, client: httpx.Client | None = None, cache: ResponseCache | None = None):
+        if not app_id or not app_key:
+            raise JobsAPIError("Adzuna credentials missing: set ADZUNA_APP_ID and ADZUNA_APP_KEY")
+        super().__init__(cache=cache, timeout=timeout, max_attempts=max_attempts, client=client)
+        self.app_id = app_id
+        self.app_key = app_key
+        self.country_code = country_code.lower()
+
+    def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
+        country = (country_code or self.country_code).lower()
+        currency = COUNTRY_CURRENCY.get(country, Currency.USD)
+        per_page = min(50, max(1, limit))
+        pages = max(1, min(6, (limit + per_page - 1) // per_page))
+        postings: list[Posting] = []
+        for page in range(1, pages + 1):
+            params: dict[str, Any] = {
+                "app_id": self.app_id,
+                "app_key": self.app_key,
+                "results_per_page": per_page,
+                "what": query,
+                "max_days_old": days_back,
+                "content-type": "application/json",
+                "sort_by": "date",
+            }
+            if location:
+                params["where"] = location
+            payload = self._get_json(self.BASE.format(country=country, page=page), params)
+            results = payload.get("results", []) if isinstance(payload, dict) else []
+            for raw in results:
+                posting = normalise_adzuna_result(raw, currency)
+                if posting and title_matches(posting.title, query):
+                    postings.append(posting)
+            if len(results) < per_page:
+                break
+        postings.sort(key=lambda p: -relevance(p.title, query))
+        return postings[:limit]
 
 
 def _guess_salary_period(amount: float, currency: Currency) -> PayPeriod:
@@ -92,136 +532,39 @@ def normalise_adzuna_result(raw: dict, default_currency: Currency) -> Posting | 
     salary_min = raw.get("salary_min")
     salary_max = raw.get("salary_max")
     predicted = str(raw.get("salary_is_predicted", "0")) == "1"
-    period = None
-    if salary_min is not None:
-        period = _guess_salary_period(float(salary_min), default_currency)
-
-    stated = None
+    period = _guess_salary_period(float(salary_min), default_currency) if salary_min is not None else None
     mention = parse_pay_text(description, default_currency)
-    if mention:
-        stated = description
 
     return Posting(
-        id=str(raw.get("id") or f"{company}-{title}-{location}"),
+        id=f"adzuna-{raw.get('id')}",
         source="adzuna",
         title=title,
         company=company,
         location=location,
         description=description,
         url=raw.get("redirect_url"),
-        created_at=_parse_date(raw.get("created")),
+        created_at=_date_from_iso(raw.get("created")),
         contract_time=raw.get("contract_time"),
         salary_min=float(salary_min) if salary_min is not None else None,
         salary_max=float(salary_max) if salary_max is not None else None,
         salary_currency=default_currency if salary_min is not None else None,
         salary_period=period,
         salary_is_predicted=predicted,
-        salary_text=stated,
+        salary_text=description if mention else None,
     )
 
 
 # ---------------------------------------------------------------------------
-# Adzuna
-# ---------------------------------------------------------------------------
-
-
-class AdzunaSource:
-    """Adzuna search API: https://developer.adzuna.com/docs/search
-
-    Rate limits and transient failures are retried with exponential backoff;
-    anything still failing is raised as ``JobsAPIError`` so the fetch node can
-    record it in the run notes and carry on with what it has.
-    """
-
-    name = "adzuna"
-    BASE = "https://api.adzuna.com/v1/api/jobs/{country}/search/{page}"
-
-    def __init__(
-        self,
-        app_id: str,
-        app_key: str,
-        *,
-        country_code: str = "in",
-        timeout: int = 20,
-        max_attempts: int = 3,
-        client: httpx.Client | None = None,
-    ):
-        if not app_id or not app_key:
-            raise JobsAPIError("Adzuna credentials missing: set ADZUNA_APP_ID and ADZUNA_APP_KEY")
-        self.app_id = app_id
-        self.app_key = app_key
-        self.country_code = country_code.lower()
-        self.max_attempts = max_attempts
-        self._client = client or httpx.Client(timeout=timeout)
-
-    def search(
-        self, *, query: str, location: str, country_code: str, days_back: int, limit: int
-    ) -> list[Posting]:
-        country = (country_code or self.country_code).lower()
-        currency = COUNTRY_CURRENCY.get(country, Currency.USD)
-        per_page = min(50, max(1, limit))
-        pages = max(1, min(6, (limit + per_page - 1) // per_page))
-        postings: list[Posting] = []
-        for page in range(1, pages + 1):
-            payload = self._get(country, page, query, location, days_back, per_page)
-            for raw in payload.get("results", []):
-                posting = normalise_adzuna_result(raw, currency)
-                if posting:
-                    postings.append(posting)
-            if len(payload.get("results", [])) < per_page:
-                break
-        return postings[:limit]
-
-    def _get(self, country: str, page: int, query: str, location: str, days_back: int, per_page: int) -> dict:
-        params = {
-            "app_id": self.app_id,
-            "app_key": self.app_key,
-            "results_per_page": per_page,
-            "what": query,
-            "max_days_old": days_back,
-            "content-type": "application/json",
-            "sort_by": "date",
-        }
-        if location:
-            params["where"] = location
-        url = self.BASE.format(country=country, page=page)
-        last_error: Exception | None = None
-        for attempt in range(1, self.max_attempts + 1):
-            try:
-                response = self._client.get(url, params=params)
-            except httpx.TimeoutException as exc:
-                last_error = exc
-                time.sleep(0.5 * attempt)
-                continue
-            except httpx.HTTPError as exc:
-                raise JobsAPIError(f"Adzuna request failed: {exc}") from exc
-            if response.status_code == 200:
-                return response.json()
-            if response.status_code == 429 or response.status_code >= 500:
-                last_error = JobsAPIError(
-                    f"Adzuna returned HTTP {response.status_code}", status=response.status_code, retryable=True
-                )
-                time.sleep(0.5 * attempt)
-                continue
-            raise JobsAPIError(
-                f"Adzuna returned HTTP {response.status_code}: {response.text[:200]}",
-                status=response.status_code,
-            )
-        raise JobsAPIError(f"Adzuna unavailable after {self.max_attempts} attempts: {last_error}", retryable=True)
-
-
-# ---------------------------------------------------------------------------
-# Fixtures
+# Fixtures (tests only)
 # ---------------------------------------------------------------------------
 
 
 class FixtureSource:
-    """Serves postings from a JSON file that mimics an Adzuna response.
+    """Serves synthetic postings from JSON that mimics an Adzuna response.
 
-    Used for the bundled sample runs and every test, so the whole graph is
-    runnable and reviewable without a key. It filters by title keyword and
-    location the same way a search would, so routing and the broaden loop behave
-    like the real thing.
+    Kept for the test suite only: the live path never falls back to it. It
+    filters by title keyword and location the same way a search would, so routing
+    and the broaden loop can be tested without the network.
     """
 
     name = "fixture"
@@ -235,9 +578,7 @@ class FixtureSource:
             return [self.dir / f"{self.scenario}.json"]
         return sorted(self.dir.glob("*.json"))
 
-    def search(
-        self, *, query: str, location: str, country_code: str, days_back: int, limit: int
-    ) -> list[Posting]:
+    def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
         wanted = [w.lower() for w in query.split() if len(w) > 2]
         place = [p.strip().lower() for p in location.split(",") if p.strip()]
         matches: list[Posting] = []
@@ -255,3 +596,83 @@ class FixtureSource:
                     continue
                 matches.append(posting)
         return matches[:limit]
+
+
+# ---------------------------------------------------------------------------
+# Multi-source
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class SourceReport:
+    served: dict[str, int] = field(default_factory=dict)
+    skipped: dict[str, str] = field(default_factory=dict)
+    cache_hits: int = 0
+    remote_first: bool = False
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "served": self.served,
+            "skipped": self.skipped,
+            "cache_hits": self.cache_hits,
+            "remote_first": self.remote_first,
+        }
+
+    def summary(self) -> str:
+        served = ", ".join(f"{name} {count}" for name, count in self.served.items()) or "nothing"
+        text = f"served by {served}"
+        if self.skipped:
+            text += "; skipped " + ", ".join(f"{name} ({reason})" for name, reason in self.skipped.items())
+        if self.cache_hits:
+            text += f"; {self.cache_hits} cached response(s) reused"
+        return text
+
+
+class MultiSource:
+    """Try each source in order until enough postings, then dedupe across them.
+
+    Order is a preference, not a filter: every source that answers contributes,
+    and a source that fails is recorded rather than fatal.
+    """
+
+    name = "multi"
+
+    def __init__(self, sources: list[JobsSource], *, cache: ResponseCache | None = None):
+        self.sources = sources
+        self.cache = cache
+        self.report = SourceReport()
+
+    def search(self, *, query, location, country_code, days_back, limit) -> list[Posting]:
+        collected: list[Posting] = []
+        report = SourceReport()
+        seen: set[tuple[str, str, str]] = set()
+        for source in self.sources:
+            if len(collected) >= limit:
+                break
+            try:
+                found = source.search(
+                    query=query,
+                    location=location,
+                    country_code=country_code,
+                    days_back=days_back,
+                    limit=limit,
+                )
+            except JobsAPIError as exc:
+                report.skipped[source.name] = str(exc)
+                continue
+            except Exception as exc:  # a broken board must not take the run down
+                report.skipped[source.name] = f"{type(exc).__name__}: {exc}"[:160]
+                continue
+            report.served[source.name] = len(found)
+            for posting in found:
+                key = posting.dedupe_key()
+                if key in seen:
+                    continue
+                seen.add(key)
+                collected.append(posting)
+        if self.cache is not None:
+            report.cache_hits = self.cache.hits
+        report.remote_first = all(s.name in {"remotive", "jobicy", "himalayas", "arbeitnow"}
+                                  for s in self.sources if s.name in report.served)
+        self.report = report
+        return collected[:limit]

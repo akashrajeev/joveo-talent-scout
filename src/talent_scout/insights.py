@@ -138,7 +138,36 @@ def build_insight_specs(analysis: MarketAnalysis, request: HiringRequest) -> lis
     )
 
     # 4. Pay band
-    if pay.median is not None:
+    if pay.band_basis == "predicted":
+        confidence, reason = tag_confidence(pay.predicted_only_count, 1.0)
+        specs.append(
+            {
+                "id": "compensation_band",
+                "dimension": Dimension.compensation.value,
+                "evidence_count": pay.predicted_only_count,
+                "agreement": 1.0,
+                "confidence": confidence.value,
+                "confidence_reason": reason
+                + "; the band is the job board's estimate, not employer-stated pay",
+                "facts": {
+                    "currency": currency.value,
+                    "period": pay.period.value,
+                    "basis": "job board estimate",
+                    "median": pay.predicted_median,
+                    "p25": pay.predicted_p25,
+                    "p75": pay.predicted_p75,
+                    "estimated_postings": pay.predicted_only_count,
+                    "disclosed_postings": pay.disclosed_count,
+                },
+                "fallback_text": (
+                    f"Too few employers state pay ({pay.disclosed_count} of {pay.analysed_count}), so the "
+                    f"indicative band comes from the job board's own estimates: median "
+                    f"{format_money(pay.predicted_median, currency)}, middle 50% "
+                    f"{format_money(pay.predicted_p25, currency)} to {format_money(pay.predicted_p75, currency)}."
+                ),
+            }
+        )
+    elif pay.median is not None and pay.band_basis == "disclosed":
         confidence, reason = tag_confidence(pay.disclosed_count, pay.disclosure_share)
         specs.append(
             {

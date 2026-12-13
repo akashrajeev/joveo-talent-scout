@@ -22,8 +22,13 @@ RUN useradd --create-home --uid 1000 scout \
     && chown -R scout:scout /app
 USER scout
 
-ENV JOBS_SOURCE=fixture \
-    LLM_PROVIDER=offline \
+# Live by default. Set GROQ_API_KEY (and optionally ADZUNA_APP_ID / ADZUNA_APP_KEY)
+# in the Space settings; without them the app reports the missing credential
+# instead of inventing data.
+ENV JOBS_SOURCE=multi \
+    LLM_PROVIDER=groq \
+    LLM_MODEL=openai/gpt-oss-120b \
+    JOBS_CACHE_DIR=/tmp/jobs-cache \
     SCOUT_STORE_PATH=/tmp/store.json
 
 EXPOSE 7860

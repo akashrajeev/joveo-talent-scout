@@ -32,14 +32,16 @@ def _str(name: str, default: str = "") -> str:
 class Settings:
     """Everything the agent needs to run. One place to see every knob."""
 
-    llm_provider: str = "offline"
-    llm_model: str = "gpt-4o-mini"
+    llm_provider: str = "groq"
+    llm_model: str = "openai/gpt-oss-120b"
     llm_fallback_provider: str = ""
     llm_fallback_model: str = ""
+    llm_base_url: str = ""
+    llm_api_key: str = ""
     llm_temperature: float = 0.0
     llm_attempts_per_model: int = 2
 
-    jobs_source: str = "fixture"
+    jobs_source: str = "adzuna"
     adzuna_app_id: str = ""
     adzuna_app_key: str = ""
     adzuna_country: str = "in"
@@ -47,29 +49,41 @@ class Settings:
     min_postings: int = 15
     max_postings: int = 300
     batch_size: int = 25
+    fetch_limit: int = 40
+    batch_token_budget: int = 5000
+    tpm_limit: int = 8000
+    tpm_window_seconds: int = 60
     max_broaden_retries: int = 2
     fetch_timeout_seconds: int = 20
 
     store_path: Path = field(default_factory=lambda: Path(".data/store.json"))
+    jobs_cache_dir: Path = field(default_factory=lambda: Path(".cache/jobs"))
     review_plan: bool = False
 
     @classmethod
     def from_env(cls, **overrides) -> "Settings":
         base = dict(
-            llm_provider=_str("LLM_PROVIDER", "offline").lower(),
-            llm_model=_str("LLM_MODEL", "gpt-4o-mini"),
+            llm_provider=_str("LLM_PROVIDER", "groq").lower(),
+            llm_model=_str("LLM_MODEL", "openai/gpt-oss-120b"),
             llm_fallback_provider=_str("LLM_FALLBACK_PROVIDER").lower(),
             llm_fallback_model=_str("LLM_FALLBACK_MODEL"),
-            jobs_source=_str("JOBS_SOURCE", "fixture").lower(),
+            llm_base_url=_str("LLM_BASE_URL"),
+            llm_api_key=_str("LLM_API_KEY"),
+            jobs_source=_str("JOBS_SOURCE", "adzuna").lower(),
             adzuna_app_id=_str("ADZUNA_APP_ID"),
             adzuna_app_key=_str("ADZUNA_APP_KEY"),
             adzuna_country=_str("ADZUNA_COUNTRY", "in"),
             min_postings=_int("MIN_POSTINGS", 15),
             max_postings=_int("MAX_POSTINGS", 300),
             batch_size=_int("BATCH_SIZE", 25),
+            fetch_limit=_int("FETCH_LIMIT", 40),
+            batch_token_budget=_int("BATCH_TOKEN_BUDGET", 5000),
+            tpm_limit=_int("TPM_LIMIT", 8000),
+            tpm_window_seconds=_int("TPM_WINDOW_SECONDS", 60),
             max_broaden_retries=_int("MAX_BROADEN_RETRIES", 2),
             fetch_timeout_seconds=_int("FETCH_TIMEOUT_SECONDS", 20),
             store_path=Path(_str("SCOUT_STORE_PATH", ".data/store.json")),
+            jobs_cache_dir=Path(_str("JOBS_CACHE_DIR", ".cache/jobs")),
         )
         base.update({k: v for k, v in overrides.items() if v is not None})
         return cls(**base)
@@ -89,5 +103,8 @@ class Settings:
             "jobs_source": self.jobs_source,
             "min_postings": self.min_postings,
             "batch_size": self.batch_size,
+            "fetch_limit": self.fetch_limit,
+            "batch_token_budget": self.batch_token_budget,
+            "tpm_limit": self.tpm_limit,
             "max_broaden_retries": self.max_broaden_retries,
         }

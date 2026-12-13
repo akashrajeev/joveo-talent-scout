@@ -8,6 +8,8 @@ plan review (the second pause), fetch (tool calling), assess (routing), broaden
 from __future__ import annotations
 
 import json
+import os
+import sys
 import time
 from datetime import datetime, timezone
 from typing import Any
@@ -36,10 +38,17 @@ from .models import (
     SearchPlan,
 )
 from .pay import format_money
+from .ratelimit import estimate_tokens
 from .store import load_preferences, save_preferences
 from .tools import fetch_job_postings, take_tool_results
 
-MAX_TOOL_TURNS = 3
+MAX_TOOL_TURNS = 2
+
+
+def debug(message: str) -> None:
+    """Progress lines on stderr when SCOUT_DEBUG is set. Never used for results."""
+    if os.getenv("SCOUT_DEBUG"):
+        print(f"[scout] {message}", file=sys.stderr, flush=True)
 
 SCOUT_SYSTEM = """You are a talent market research agent. You gather real job postings \
 for a role and location using the fetch_job_postings tool, then the run continues to analysis.
@@ -79,12 +88,13 @@ class Nodes:
     # -- helpers -----------------------------------------------------------
     def _notes_from_brain(self, state_retries: list[ModelRetry] | None = None) -> dict:
         retries = self.brain.drain_retries()
-        assumptions = self.brain.drain_degradations()
+        notes = self.brain.drain_degradations()
+        notes += [f"pacing: {line}" for line in self.brain.drain_pacing()]
         out: dict[str, Any] = {}
         if retries:
             out["model_retries"] = retries
-        if assumptions:
-            out["assumptions"] = assumptions
+        if notes:
+            out["assumptions"] = notes
         return out
 
     def _merge(self, base: dict, extra: dict) -> dict:
@@ -93,6 +103,7 @@ class Nodes:
 
     # -- 1. intake ---------------------------------------------------------
     def intake(self, state: ScoutState, runtime: Runtime) -> dict:
+        debug("intake: parsing request")
         store = getattr(runtime, "store", None) or self.store
         user_id = state.get("user_id", "local")
         prefs = load_preferences(store, user_id)
@@ -138,6 +149,7 @@ class Nodes:
 
     # -- 2. clarify (pause 1) ---------------------------------------------
     def clarify(self, state: ScoutState) -> dict:
+        debug("clarify: pausing for questions")
         questions = state.get("questions", [])
         request = state["request"]
         payload = {
@@ -168,6 +180,7 @@ class Nodes:
 
     # -- 3. plan -----------------------------------------------------------
     def plan(self, state: ScoutState) -> dict:
+        debug("plan: drafting search plan")
         request = state["request"]
         feedback = state.get("plan_feedback") or None
         plan = self.brain.plan(request, broaden_level=0, feedback=feedback)
@@ -218,6 +231,7 @@ class Nodes:
 
     # -- 5. fetch (tool calling) ------------------------------------------
     def fetch(self, state: ScoutState) -> dict:
+        debug("fetch: calling the jobs tool")
         plan = state["plan"]
         existing = state.get("postings", [])
         errors: list[str] = []
@@ -237,6 +251,7 @@ class Nodes:
         )
 
         collected: list[Posting] = []
+        reports: list[dict] = []
         new_messages: list[Any] = []
         for turn in range(MAX_TOOL_TURNS):
             reply = self.brain.decide(messages, plan, turn)
@@ -257,21 +272,39 @@ class Nodes:
                     continue
                 if parsed.get("error"):
                     errors.append(f"jobs API: {parsed['error']}")
+                if parsed.get("sources"):
+                    reports.append(parsed["sources"])
                 collected.extend(take_tool_results())
             new_messages.extend(tool_messages)
             messages = messages + [reply] + tool_messages
 
         seen: dict[tuple[str, str, str], Posting] = {}
         duplicates = 0
-        for posting in existing + collected:
+        # The run targets at most ``fetch_limit`` postings, so a chatty tool-calling
+        # turn cannot quietly turn a 15-posting brief into a 60-posting one.
+        cap = max(1, self.settings.fetch_limit)
+        for posting in (existing + collected)[:cap]:
             key = posting.dedupe_key()
             if key in seen:
                 duplicates += 1
                 continue
             seen[key] = posting
 
+        merged_report = dict(state.get("source_report") or {})
+        for report in reports:
+            served = dict(merged_report.get("served") or {})
+            for name, count in (report.get("served") or {}).items():
+                served[name] = max(served.get(name, 0), int(count))
+            merged_report["served"] = served
+            skipped = dict(merged_report.get("skipped") or {})
+            skipped.update(report.get("skipped") or {})
+            merged_report["skipped"] = skipped
+            merged_report["cache_hits"] = int(merged_report.get("cache_hits", 0)) + int(report.get("cache_hits", 0))
+            merged_report["remote_first"] = bool(report.get("remote_first"))
+
         out: dict[str, Any] = {
             "postings": list(seen.values()),
+            "source_report": merged_report,
             "fetch_attempts": state.get("fetch_attempts", 0) + 1,
             "duplicates_removed": state.get("duplicates_removed", 0) + duplicates,
             "messages": new_messages,
@@ -318,8 +351,28 @@ class Nodes:
         return {}
 
     def batches(self, postings: list[Posting]) -> list[list[Posting]]:
-        size = max(1, self.settings.batch_size)
-        return [postings[i : i + size] for i in range(0, len(postings), size)]
+        """Group postings so each batch fits the provider's per-minute token cap.
+
+        Two limits apply: the posting count cap, and an estimated-token budget. The
+        token budget is what keeps a free Groq tier (8k tokens/minute) from
+        rejecting a call; the count cap keeps a batch reviewable. A big corpus
+        becomes more, smaller batches - never fewer postings analysed.
+        """
+        budget = max(500, self.settings.batch_token_budget)
+        cap = max(1, self.settings.batch_size)
+        batches: list[list[Posting]] = []
+        current: list[Posting] = []
+        used = 0
+        for posting in postings:
+            cost = estimate_tokens(f"{posting.title} {posting.company} {posting.description[:900]}") + 12
+            if current and (used + cost > budget or len(current) >= cap):
+                batches.append(current)
+                current, used = [], 0
+            current.append(posting)
+            used += cost
+        if current:
+            batches.append(current)
+        return batches
 
     def route_batches(self, state: ScoutState):
         batches = self.batches(state.get("postings", []))
@@ -331,16 +384,19 @@ class Nodes:
         ]
 
     def analyse_inline(self, state: ScoutState) -> dict:
+        debug(f"analyse_inline: {len(state.get('postings', []))} postings")
         postings = state.get("postings", [])
         signals = self.brain.batch_signals(postings, 0)
         return self._merge({"batch_results": [signals]}, self._notes_from_brain())
 
     def analyse_batch(self, payload: dict) -> dict:
+        debug(f"analyse_batch {payload.get('batch_index')}: {len(payload.get('postings', []))} postings")
         signals = self.brain.batch_signals(payload["postings"], payload.get("batch_index", 0))
         return self._merge({"batch_results": [signals]}, self._notes_from_brain())
 
     # -- 8. write the brief ------------------------------------------------
     def write_brief(self, state: ScoutState, runtime: Runtime) -> dict:
+        debug("write_brief: composing the brief")
         store = getattr(runtime, "store", None) or self.store
         user_id = state.get("user_id", "local")
         request = state["request"]
@@ -395,6 +451,7 @@ class Nodes:
 
         notes = RunNotes(
             source_mode=self.settings.jobs_source,
+            sources=state.get("source_report") or {},
             llm_provider=self.brain.mode,
             llm_model=self.settings.llm_model if self.brain.mode == "model" else "deterministic-offline",
             questions_asked=state.get("questions_asked", []),

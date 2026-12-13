@@ -41,14 +41,25 @@ def _print_interrupt(payload: dict) -> None:
             print(f"  rationale: {plan['rationale']}")
 
 
-def _answer_clarification(payload: dict, preset: dict[str, str] | None) -> dict:
+def _answer_clarification(payload: dict, preset: dict[str, str] | list[str] | None) -> dict:
+    """Collect answers by question id, or by position when a list is supplied.
+
+    Position matters because the live model writes its own question ids, so a
+    recorded answers file keyed by the offline ids would not match.
+    """
+    questions = payload.get("questions", [])
     answers: dict[str, str] = {}
-    for question in payload.get("questions", []):
-        preset_answer = (preset or {}).get(question["id"])
-        if preset_answer is not None:
-            answers[question["id"]] = preset_answer
+    for index, question in enumerate(questions):
+        if isinstance(preset, dict) and preset.get(question["id"]) is not None:
+            answers[question["id"]] = str(preset[question["id"]])
             continue
-        raw = input("  answer (blank accepts the default): ").strip()
+        if isinstance(preset, list) and index < len(preset) and str(preset[index]).strip():
+            answers[question["id"]] = str(preset[index])
+            continue
+        try:
+            raw = input("  answer (blank accepts the default): ").strip()
+        except EOFError:
+            raw = ""
         answers[question["id"]] = raw or question.get("default_if_unanswered", "")
     return {"answers": answers}
 

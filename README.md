@@ -44,10 +44,10 @@ enough postings or should widen the search.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt          # or: pip install -e ".[web]"
-cp .env.example .env                     # defaults to the offline demo, no keys needed
+cp .env.example .env                     # then add GROQ_API_KEY
 ```
 
-Run the demo, no API keys, no network:
+Run it live:
 
 ```bash
 python -m talent_scout.cli run --request "Data Analyst, Bangalore" --out /tmp/run
@@ -76,22 +76,34 @@ ADZUNA_COUNTRY=in
 `pip install langchain-openai` (or the matching provider package) is required for a live model; the
 app runs without any of them in offline mode.
 
-## Two modes, and which one produced the samples
+## Jobs sources
 
-| | offline (default) | live |
+The jobs layer is multi-source behind one LangChain tool, and the run notes name
+which sources served each run.
+
+| Source | Key | What it is good for |
 |---|---|---|
-| Model | deterministic rules in `offline.py` | your provider via `llm.py` |
-| Postings | `data/fixtures/*.json` (synthetic, Adzuna-shaped) | Adzuna search API |
-| Purpose | demo, tests, and a fallback when a provider is down | real briefs |
+| Adzuna | free key | the only source that searches a city directly; the card-free tier allows 25 hits a month, so it is used first when present and every response is cached |
+| Remotive | none | role search, reports the location a candidate must be in |
+| Jobicy | none | geo-filtered remote roles |
+| Himalayas | none | structured salary, filtered client-side by title and country |
+| Arbeitnow | none | a full European board, filtered client-side |
 
-The bundled `samples/` were generated in **offline mode with fixture postings**, because the Adzuna
-key was not available at build time. Every brief states its own source and extraction mode in the run
-notes, so this is never ambiguous. To regenerate with live data:
+Every response is cached under `JOBS_CACHE_DIR` keyed by the query, so a re-run
+or a demo replay costs no calls. `data/fixtures/` and the fixture adapter remain
+for the test suite only; the live path never falls back to them.
 
-```bash
-JOBS_SOURCE=adzuna LLM_PROVIDER=openai python -m talent_scout.cli run \
-  --request "Data Analyst, Bangalore" --out samples/clear_request_data_analyst_bangalore
-```
+The bundled clear-request sample was recorded live: real postings from those
+sources and real model prose from Groq. Each brief states its sources and
+extraction mode in its own run notes. `samples/README.md` records which runs are
+live and how to reproduce the rest.
+
+## Free-tier shaping (Groq: 8,000 tokens/minute)
+
+Batches are sized by estimated tokens, not by a fixed posting count, and calls are
+paced through a rolling one-minute window. A large corpus becomes more, smaller
+batches that wait their turn; **no posting, insight or dimension is dropped to
+fit**. Every wait and every rate-limit retry appears in the brief's run notes.
 
 ## The graph
 
@@ -283,14 +295,20 @@ docs/            write-up, demo script, screenshots
 
 ## Known limitations
 
-- **The samples are fixture data.** Synthetic postings, clearly labelled. With an Adzuna key, the same
-  commands produce real briefs; nothing else changes.
-- **No live-model run has been executed here.** The provider code path is written against
-  `with_structured_output`, with retries and a fallback, and is unit-tested through injected failures,
-  but no key was available to run a real completion end to end.
 - **The Docker image has not been built.** Docker was not available in the build environment. The
   requirements file was verified by installing it into a clean virtualenv, and the app was run under
   uvicorn on port 7860 exactly as the image does.
+- **Free-tier pacing costs wall clock.** A run of 15 to 20 postings takes about a minute on Groq's
+  8,000 tokens/minute tier, and most of that is waiting for the token window rather than thinking.
+- **Pay disclosure is thin outside the US.** Most Indian postings in the sampled sources state no
+  salary, so a Bangalore brief often reports a disclosure share of a few percent and declines to quote
+  a band. That is the data, not a gap in the agent, and the brief says so.
+- **Skill extraction on live postings is sparser than on fixtures.** The model sees the first 900
+  characters of each description, and a taxonomy scan over the full text is unioned in to recover
+  skills named later in the advert.
+- **An optional local model path exists and is unused.** `LLM_PROVIDER=openai_compatible` with
+  `LLM_BASE_URL` points the agent at any OpenAI-compatible endpoint, so a local model could be dropped
+  in. Nothing depends on it, no sample or demo uses it, and it needs `pip install langchain-openai`.
 - **Checkpoints are in memory.** A paused run does not survive a process restart.
 - **FX rates are a fixed table** in `pay.py`, not live rates. A few percent error on a converted band is
   well inside posting-level noise, but it is an assumption, not a measurement.

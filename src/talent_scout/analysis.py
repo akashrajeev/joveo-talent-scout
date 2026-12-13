@@ -24,7 +24,7 @@ from .models import (
     PostingSignal,
     SkillStat,
 )
-from .pay import PERIODS_PER_YEAR, parse_pay_text, posting_annual_range, quantile
+from .pay import PERIODS_PER_YEAR, is_plausible_annual, parse_pay_text, posting_annual_range, quantile
 from .skills import canonicalise, variants_for
 
 
@@ -57,24 +57,50 @@ def demand_stats(postings: list[Posting], today: date | None = None) -> DemandSt
     )
 
 
+def _predicted_range(posting: Posting, currency: Currency) -> tuple[float, float] | None:
+    """The job board's own estimate, used only when too few employers state pay."""
+    if not posting.salary_is_predicted or posting.salary_min is None or posting.salary_max is None:
+        return None
+    period = posting.salary_period or PayPeriod.year
+    from .pay import PayMention  # local import keeps the module graph simple
+
+    mention = PayMention(
+        low=posting.salary_min,
+        high=posting.salary_max,
+        period=period,
+        currency=posting.salary_currency or currency,
+    )
+    return mention.annual_range(currency)
+
+
 def pay_stats(postings: list[Posting], currency: Currency, analysed: int) -> PayStats:
     values: list[float] = []
+    predicted_values: list[float] = []
     disclosed = 0
     predicted_only = 0
+    implausible = 0
+    outliers = 0
     period_mix: Counter[str] = Counter()
 
     for posting in postings:
-        stated_by_employer = bool(posting.salary_text) or (
-            posting.salary_min is not None and not posting.salary_is_predicted
-        )
         annual = posting_annual_range(posting, currency)
         if annual is None:
-            if posting.salary_is_predicted:
-                predicted_only += 1
+            estimate = _predicted_range(posting, currency)
+            if estimate is not None:
+                midpoint = (estimate[0] + estimate[1]) / 2
+                if is_plausible_annual(midpoint, currency):
+                    predicted_only += 1
+                    predicted_values.append(midpoint)
             continue
-        if stated_by_employer:
-            disclosed += 1
-        values.append((annual[0] + annual[1]) / 2)
+        midpoint = (annual[0] + annual[1]) / 2
+        if not is_plausible_annual(midpoint, currency):
+            implausible += 1
+            continue
+        # posting_annual_range only returns a figure the employer or the advert
+        # itself stated (job-board estimates are filtered out), so it counts as
+        # disclosed pay.
+        disclosed += 1
+        values.append(midpoint)
 
         period = posting.salary_period
         if period is None and posting.salary_text:
@@ -84,15 +110,26 @@ def pay_stats(postings: list[Posting], currency: Currency, analysed: int) -> Pay
 
     values.sort()
     median = quantile(values, 0.5)
-    outliers = 0
+    outliers += implausible
     if median and len(values) >= 4:
         kept = [v for v in values if median / 3 <= v <= median * 3]
-        outliers = len(values) - len(kept)
+        outliers += len(values) - len(kept)
         values = kept
+
+    predicted_values.sort()
+    basis = "none"
+    if len(values) >= 4:
+        basis = "disclosed"
+    elif len(predicted_values) >= 4:
+        basis = "predicted"
 
     return PayStats(
         currency=currency,
         period=PayPeriod.year,
+        band_basis=basis,
+        predicted_median=round(quantile(predicted_values, 0.5), 2) if predicted_values else None,
+        predicted_p25=round(quantile(predicted_values, 0.25), 2) if predicted_values else None,
+        predicted_p75=round(quantile(predicted_values, 0.75), 2) if predicted_values else None,
         median=round(quantile(values, 0.5), 2) if values else None,
         p25=round(quantile(values, 0.25), 2) if values else None,
         p75=round(quantile(values, 0.75), 2) if values else None,

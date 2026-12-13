@@ -9,8 +9,9 @@ python-dotenv==1.2.4
 fastapi==0.162.5
 uvicorn[standard]==0.54.0
 
-# Provider package: install the one you use. The app boots without any of them
-# in offline mode, which is the default for the deployed demo.
-# langchain-openai==0.3.2
+# Model providers. Groq is the one this build uses.
+langchain-groq==1.1.3
+# Optional alternatives:
+# langchain-openai==0.3.2        (also needed for LLM_PROVIDER=openai_compatible)
 # langchain-anthropic==0.3.2
 # langchain-google-genai==2.0.9
