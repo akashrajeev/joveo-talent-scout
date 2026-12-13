@@ -1,0 +1,59 @@
+{
+  "questions_asked": [
+    {
+      "id": "role_discipline",
+      "question": "Which kind of engineer do you mean?",
+      "answer": "Software engineer"
+    },
+    {
+      "id": "location_scope",
+      "question": "Texas could mean the whole area or one city. Which should I search?",
+      "answer": "Austin"
+    }
+  ],
+  "answers_given": [
+    {
+      "id": "role_discipline",
+      "question": "Which kind of engineer do you mean?",
+      "answer": "Software engineer"
+    },
+    {
+      "id": "location_scope",
+      "question": "Texas could mean the whole area or one city. Which should I search?",
+      "answer": "Austin"
+    }
+  ],
+  "interrupts": [
+    {
+      "type": "clarification",
+      "request_summary": "Engineer in Texas",
+      "questions": [
+        {
+          "id": "role_discipline",
+          "question": "Which kind of engineer do you mean?",
+          "why_it_matters": "The title changes which postings are relevant and what the pay band looks like.",
+          "options": [
+            "Software engineer",
+            "Mechanical engineer",
+            "Civil engineer",
+            "Electrical engineer"
+          ],
+          "default_if_unanswered": "Software engineer"
+        },
+        {
+          "id": "location_scope",
+          "question": "Texas could mean the whole area or one city. Which should I search?",
+          "why_it_matters": "A state-wide search mixes metros with very different pay and competition.",
+          "options": [
+            "Austin",
+            "Dallas",
+            "Houston",
+            "San Antonio",
+            "Whole state"
+          ],
+          "default_if_unanswered": "Whole state"
+        }
+      ]
+    }
+  ]
+}

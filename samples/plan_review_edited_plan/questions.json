@@ -1,0 +1,25 @@
+{
+  "questions_asked": [],
+  "answers_given": [],
+  "interrupts": [
+    {
+      "type": "plan_review",
+      "plan": {
+        "titles": [
+          "Data Analyst",
+          "Business Analyst",
+          "BI Analyst",
+          "Analytics Associate",
+          "Insights Analyst"
+        ],
+        "location": "Bangalore",
+        "country_code": "in",
+        "days_back": 30,
+        "target_postings": 50,
+        "rationale": "Search Data Analyst in Bangalore over the last 30 days, plus close title variants.",
+        "broaden_level": 0
+      },
+      "summary": "5 title variants, Bangalore, last 30 days, target 50 postings"
+    }
+  ]
+}
