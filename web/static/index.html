@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent market scout</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <h1>Talent market scout</h1>
+      <p>Hiring request in, evidence-backed market brief out</p>
+    </div>
+  </div>
+  <dl class="topmeta" id="topmeta"></dl>
+</header>
+
+<main class="shell">
+  <aside class="rail">
+    <form id="run-form" autocomplete="off">
+      <div class="field">
+        <label class="label" for="request-input">Hiring request</label>
+        <textarea id="request-input" name="request" rows="3" spellcheck="false" required></textarea>
+        <p class="hint">Role and location, for example: Data Analyst, Bangalore</p>
+      </div>
+      <div class="field">
+        <label class="switch">
+          <input type="checkbox" id="review-plan">
+          <span>Pause for plan approval</span>
+        </label>
+        <p class="hint">Adds a second pause so you can edit the search plan before any postings are fetched.</p>
+      </div>
+      <button class="primary" type="submit" id="run-button">Run the agent</button>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="rail-block" id="memory-block">
+      <h2 class="label">Remembered preferences</h2>
+      <div id="memory"></div>
+    </section>
+
+    <section class="rail-block">
+      <h2 class="label">Run settings</h2>
+      <dl class="kv" id="settings-kv"></dl>
+    </section>
+  </aside>
+
+  <section class="stage" aria-live="polite">
+    <nav class="pipeline" id="pipeline" aria-label="Graph stages"></nav>
+    <div id="flow" class="flow">
+      <div class="empty">
+        <p class="empty-title">No run yet</p>
+        <p class="empty-body">Enter a hiring request on the left. The agent decides whether it needs to ask
+          you anything, plans the search, fetches postings through the jobs tool, analyses them in batches
+          and writes the brief here.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
