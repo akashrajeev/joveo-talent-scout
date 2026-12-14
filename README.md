@@ -312,8 +312,8 @@ docs/            write-up, demo script, screenshots
   day; the batch pool of three models gives 600,000. A 40-posting run costs 15,000 to 20,000 tokens, so
   roughly 30 to 40 runs a day across the pool, and fewer after a day of testing. Late in a heavy day the
   primary model's daily cap is spent, stages fail over to the other models, and a run takes longer: the
-  recorded runs range from 195s to 478s, most of it waiting rather than thinking. `FETCH_LIMIT` is the
-  knob that trades corpus size for speed, and the per-minute window is `TPM_LIMIT`.
+  recorded set ran from 61s to 71s on fresh quota, most of it waiting rather than thinking.
+  `FETCH_LIMIT` is the knob that trades corpus size for speed, and the per-minute window is `TPM_LIMIT`.
 - **Pay disclosure is thin outside the US.** Most Indian postings in the sampled sources state no
   salary, so a Bangalore brief often reports a disclosure share of a few percent and declines to quote
   a band. That is the data, not a gap in the agent, and the brief says so.

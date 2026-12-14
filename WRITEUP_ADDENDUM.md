@@ -26,6 +26,6 @@ rather than inventing one. Job-board salary estimates are used for a band only w
 state pay, and the band is then labelled as an estimate. A figure below a plausible annual floor for its
 currency is dropped as a data error instead of being printed.
 
-The tradeoff I would flag in review: a live run of 30 to 40 postings takes three to eight minutes on the
-free tier, and most of that is waiting for the token window. On a paid tier the same run is a few
-seconds.
+The tradeoff I would flag in review: a live run of 30 to 40 postings takes about a minute on fresh
+daily quota, and most of that is one or two waits for the 8,000 tokens/minute window. Late in a heavy day
+the same run takes several minutes. On a paid tier it is a few seconds.

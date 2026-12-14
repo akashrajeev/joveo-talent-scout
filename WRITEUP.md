@@ -38,17 +38,19 @@ assumption, and a run that never starts is worse than both.
   conflates a rare role with one hired off job boards. The reason says so and the insight is tagged Low.
 - **The outlook is a proxy.** Demand volume, employer concentration and posting depth stand in for talent
   scarcity; without supply data it cannot see what it is named after.
-- **Pay disclosure is thin outside the US.** Two of 31 Bangalore postings stated pay in one run and one
-  of 27 in the other, so those briefs refuse a band rather than inventing one. Five of 40 Austin postings
-  stated pay, and that band is built from them; the ten board estimates in the same corpus are left out.
-- **Skill counts are limited by the corpus.** Sources are interleaved round-robin, plus employers' own
-  Greenhouse, Lever and Ashby boards, which lifted Austin to 16 of 40 postings with extractable skills.
-  Bangalore sat at 4 of 31 and 4 of 27: Indian data-analyst listings on free sources are mostly short
-  Adzuna snippets. Raising the posting count does not fix it.
+- **Pay disclosure is thin outside the US.** Two of 37 Bangalore postings stated pay in one run and one
+  of 28 in the other, so those briefs refuse a band rather than inventing one. Five of 40 Austin postings
+  stated pay, and that band is built from them; the nine board estimates in the same corpus are left out.
+- **Skill counts follow the corpus text.** Sources are interleaved round-robin, so a corpus mixes
+  Adzuna's short snippets with the boards' full adverts. Across the recorded set the share of postings
+  naming a recognisable skill ran from 21 of 37 (SQL in 57% of them) to 13 of 40 in Austin to 2 of 28 in
+  the third Bangalore run. The taxonomy scan reads the whole description, so the model's 900-character
+  window is not what limits the count; the adverts' own text is.
 - **Free-tier pacing dominates wall clock, and the binding limit is daily.** Each Groq model allows
-  200,000 tokens a day, 600,000 across the pool; a 40-posting run costs 15,000 to 20,000. Late in a heavy
-  day stages fail over and runs slow down: the recorded runs range from 195s to 478s. `FETCH_LIMIT`
-  trades corpus size for speed.
+  200,000 tokens a day, 600,000 across the pool; a 40-posting run costs 15,000 to 20,000. On fresh quota
+  the recorded set ran from 61s to 71s, with a wait of 38s to 60s inside every run for the 8,000
+  tokens/minute window; late in a heavy day the daily cap turns the same run into several minutes.
+  `FETCH_LIMIT` trades corpus size for speed.
 - **Dedupe can under-count.** Title plus company plus location is conservative: two different adverts
   from one employer for one title collapse into one.
 - **Salary normalisation is an estimate.** Hourly at 2,080 hours, monthly at 12, fixed FX rates.

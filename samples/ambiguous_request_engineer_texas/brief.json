@@ -1,15 +1,15 @@
 {
   "role_title": "Software Engineer",
   "location": "Austin, Texas, United States",
-  "generated_at": "2026-12-13T04:47:01.243577Z",
+  "generated_at": "2026-12-14T00:26:45.694964Z",
   "currency": "USD",
   "postings_analysed": 40,
-  "summary": "There are 40 relevant postings for Software Engineer in Austin, Texas, United States, posted by 17 distinct employers. This volume indicates a competitive market where many buyers are chasing the same profile, and 29 of the postings were created in the last 14 days, showing active demand.",
+  "summary": "There are 40 relevant Software Engineer postings in Austin, Texas, posted by 20 distinct employers, indicating a sizeable pool of opportunities. With 31 postings (78%) created in the last 14 days, the market is actively hiring.",
   "insights": [
     {
       "id": "demand_volume",
       "dimension": "demand",
-      "text": "40 relevant postings for Software Engineer in Austin, Texas, United States, posted by 17 distinct employers.",
+      "text": "40 relevant postings for Software Engineer in Austin, Texas, United States, posted by 20 distinct employers.",
       "confidence": "High",
       "evidence_count": 40,
       "agreement": 1.0,
@@ -18,25 +18,25 @@
     {
       "id": "demand_recency",
       "dimension": "demand",
-      "text": "29 of 40 postings (72%) were created in the last 14 days, so the market is active.",
+      "text": "31 of 40 postings (78%) were created in the last 14 days, so the market is active.",
       "confidence": "High",
       "evidence_count": 40,
-      "agreement": 0.725,
-      "confidence_reason": "40 postings, 72% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
+      "agreement": 0.775,
+      "confidence_reason": "40 postings, 78% consistency: meets the High threshold (20+ postings and 70%+ consistency)"
     },
     {
       "id": "demand_employers",
       "dimension": "demand",
-      "text": "The three largest hirers (Stripe (13), Oracle (5), mozilla (3)) account for 52% of postings across 17 employers.",
+      "text": "The three largest hirers (Stripe (11), Oracle (4), Legion Intelligence (3)) account for 45% of postings across 20 employers.",
       "confidence": "Medium",
       "evidence_count": 40,
-      "agreement": 0.525,
-      "confidence_reason": "40 postings, 52% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
+      "agreement": 0.45,
+      "confidence_reason": "40 postings, 45% consistency: meets the Medium threshold (8+ postings and 45%+ consistency) but not High"
     },
     {
       "id": "compensation_band",
       "dimension": "compensation",
-      "text": "Median disclosed pay is $183,400 a year, with a middle 50% of $165,538 to $232,552 (from 5 of 40 postings that state pay).",
+      "text": "Median disclosed pay is $151,500 a year, with a middle 50% of $132,875 to $158,125 (from 5 of 40 postings that state pay).",
       "confidence": "Low",
       "evidence_count": 5,
       "agreement": 0.125,
@@ -45,7 +45,7 @@
     {
       "id": "compensation_disclosure",
       "dimension": "compensation",
-      "text": "5 of 40 postings (12%) state pay; 10 carry only an estimate by the job board.",
+      "text": "5 of 40 postings (12%) state pay; 9 carry only an estimate by the job board.",
       "confidence": "Low",
       "evidence_count": 40,
       "agreement": 0.125,
@@ -54,59 +54,60 @@
     {
       "id": "skills_top",
       "dimension": "skills",
-      "text": "Most requested skills: Java (40%), JavaScript (22%), CI/CD (15%), SQL (12%), Git (10%), counted once per posting across 40 postings.",
+      "text": "Most requested skills: Java (32%), JavaScript (28%), CI/CD (22%), SQL (20%), Docker (18%), counted once per posting across 40 postings.",
       "confidence": "Low",
-      "evidence_count": 16,
-      "agreement": 0.4,
-      "confidence_reason": "16 postings, 40% consistency: below the Medium threshold, directional only"
+      "evidence_count": 13,
+      "agreement": 0.325,
+      "confidence_reason": "13 postings, 32% consistency: below the Medium threshold, directional only"
     },
     {
       "id": "skills_differentiators",
       "dimension": "skills",
-      "text": "Skills that separate candidates without being universal: Java (40%), JavaScript (22%), CI/CD (15%), SQL (12%), Git (10%).",
+      "text": "Skills that separate candidates without being universal: Java (32%), JavaScript (28%), CI/CD (22%), SQL (20%), Docker (18%).",
       "confidence": "Low",
       "evidence_count": 40,
-      "agreement": 0.2,
-      "confidence_reason": "40 postings, 20% consistency: below the Medium threshold, directional only"
+      "agreement": 0.24,
+      "confidence_reason": "40 postings, 24% consistency: below the Medium threshold, directional only"
     }
   ],
   "recommendations": {
-    "job_title": "Software Engineer – focus on Java and JavaScript expertise, as these dominate the skill demand.",
+    "job_title": "Software Engineer – Austin (mid‑senior) – because the market shows strong demand across many employers.",
     "salary_band": {
       "currency": "USD",
       "period": "year",
-      "low": 165537.5,
-      "high": 232552.5,
-      "display": "$165,538 to $232,552 a year",
-      "note": "Offer a salary around the median disclosed figure of $183,400, noting the typical range from $165,538 to $232,552."
+      "low": 132875.0,
+      "high": 158125.0,
+      "display": "$132,875 to $158,125 a year",
+      "note": "Offer around $151k–$158k to align with the disclosed median and upper quartile."
     },
     "skills_to_lead": [
       "Java",
       "JavaScript",
       "CI/CD",
       "SQL",
-      "Git"
+      "Docker",
+      "Python"
     ],
-    "rationale": "The median pay aligns with the disclosed data, and the top five skills cover the majority of employer requirements, ensuring relevance."
+    "rationale": "The median pay sits near $151,500 and the top‑requested technical skills are Java, JavaScript, CI/CD, SQL and Docker, so targeting these ensures relevance to most postings."
   },
   "hiring_outlook": {
     "outlook": "Competitive",
-    "reason": "40 postings from 17 employers means many buyers chasing the same profile, so a standard advert will not stand out.",
+    "reason": "40 postings from 20 employers means many buyers chasing the same profile, so a standard advert will not stand out.",
     "rule": "crowded_market (n >= 25 and employers >= 10)"
   },
   "run_notes": {
     "source_mode": "multi",
     "sources": {
       "served": {
-        "adzuna": 23,
+        "adzuna": 17,
         "company-boards": 50,
         "remotive": 0,
-        "jobicy": 0,
-        "himalayas": 2,
+        "jobicy": 3,
+        "himalayas": 5,
         "arbeitnow": 38
       },
       "skipped": {},
-      "cache_hits": 18,
+      "cache_hits": 15,
       "remote_first": false
     },
     "llm_provider": "model",
@@ -139,37 +140,31 @@
     "postings_after_dedupe": 40,
     "duplicates_removed": 0,
     "batches": 2,
+    "batch_routing": [
+      "batch 0: groq:qwen/qwen3.8-27b",
+      "batch 1: groq:qwen/qwen3.8-27b"
+    ],
     "fetch_attempts": 1,
     "broaden_notes": [],
     "assumptions": [
-      "tool_call: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day ; deterministic fallback used",
-      "pacing: waited 58s for the 8000 tokens/minute window (6515 tokens requested)",
-      "pacing: waited 60s for the 8000 tokens/minute window (5919 tokens requested)",
-      "analyse_batch_1: no parseable output in 2 attempt(s); deterministic fallback used",
-      "pacing: waited 120s for the 8000 tokens/minute window (4946 tokens requested)"
+      "tool_call: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per minu; deterministic fallback used",
+      "pacing: waited 60s for qwen/qwen3.8-27b's 8000 tokens/minute window"
     ],
     "api_errors": [],
     "model_retries": [
       {
-        "stage": "analyse_batch_1",
+        "stage": "analyse_batch_0",
         "provider": "groq",
-        "model": "openai/gpt-oss-120b",
+        "model": "openai/gpt-oss-20b",
         "attempt": 1,
-        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 195878, Requested 5233. Please try again in 7m59.952s. Need more tokens? U (retrying after 60.0s)"
-      },
-      {
-        "stage": "analyse_batch_1",
-        "provider": "groq",
-        "model": "openai/gpt-oss-120b",
-        "attempt": 2,
-        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 195739, Requested 4584. Please try again in 2m19.536s. Need more tokens? U (retrying after 60.0s)"
+        "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01k6dvgfaqf2ntt9568heshj0q` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4132, Requested 4632. Please try again in 5.73s. Need more tokens? Upgrade (rerouted to another model)"
       }
     ],
     "preferences_used": {},
     "preferences_saved": {
       "currency": "USD",
       "default_location": "Austin, Texas, United States",
-      "run_count": 1
+      "run_count": 2
     },
     "plan": {
       "titles": [
@@ -182,9 +177,9 @@
       "country_code": "in",
       "days_back": 30,
       "target_postings": 50,
-      "rationale": "These titles cover common synonyms and related engineering roles recruiters search for in Austin.",
+      "rationale": "These titles cover common synonyms and related engineering roles recruiters use for software engineering positions.",
       "broaden_level": 0
     },
-    "duration_seconds": 302.22
+    "duration_seconds": 69.98
   }
 }
